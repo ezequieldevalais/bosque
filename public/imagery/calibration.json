@@ -1,0 +1,7 @@
+{
+  "image": "bosque.png",
+  "imageSize": [1126, 893],
+  "cornersPx": [[211, 399], [598, 66], [945, 462], [545, 786]],
+  "perimeterM": 920.85,
+  "centerLatLng": [-41.1499781, -71.32661]
+}
