@@ -1,4 +1,4 @@
-// Downloads AWS Terrarium elevation tiles (open data) and samples a height grid over the parcel's bbox.
+// Downloads AWS Terrarium elevation tiles (open data) and samples a height grid over the whole mosaic.
 // Output: public/imagery/dem.json  { minX, minZ, step, cols, rows, base, heights[] (m above base, row-major over z then x) }
 import fs from 'node:fs';
 import { PNG } from 'pngjs';
@@ -6,7 +6,9 @@ import { localToLatLng, pxToLocal } from '../src/geo.ts';
 
 const Z = 15, STEP = 4, MARGIN = 10;
 const cal = JSON.parse(fs.readFileSync('public/imagery/calibration.json', 'utf8'));
-const loc = cal.cornersPx.map((p) => pxToLocal(cal, p));
+// whole mosaic (not just the parcel quad): the scene shows the surroundings too
+const [W, H] = cal.imageSize;
+const loc = [[0, 0], [W, 0], [W, H], [0, H]].map((p) => pxToLocal(cal, p));
 const minX = Math.floor(Math.min(...loc.map((p) => p[0])) - MARGIN), maxX = Math.ceil(Math.max(...loc.map((p) => p[0])) + MARGIN);
 const minZ = Math.floor(Math.min(...loc.map((p) => p[1])) - MARGIN), maxZ = Math.ceil(Math.max(...loc.map((p) => p[1])) + MARGIN);
 const cols = Math.floor((maxX - minX) / STEP) + 1, rows = Math.floor((maxZ - minZ) / STEP) + 1;
