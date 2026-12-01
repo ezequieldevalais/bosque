@@ -38,7 +38,8 @@
     "spread_m": 0
    }
   ],
-  "note": "posiciones trianguladas desde estaciones (±5-8 m)"
+  "note": "posiciones trianguladas desde estaciones (±5-8 m)",
+  "clearance_note": "las posiciones/grupos que caian sobre la cinta de un camino (o a menos del margen por rol: principal 3, secundario 2,5, tierra 2, peatonal 0,8 m desde el eje) se corren al punto libre mas cercano en tiempo de ejecucion (src/elements/clearance.ts)"
  },
  "species": {
   "common": "Serbal de cazadores",

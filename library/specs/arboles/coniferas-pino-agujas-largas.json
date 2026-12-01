@@ -62,9 +62,20 @@
     ],
     "n": 1,
     "spread_m": 0
+   },
+   {
+    "px": [
+     1743,
+     807
+    ],
+    "n": 1,
+    "spread_m": 0,
+    "tentative": true,
+    "note": "Usuario: falta un pino en la esquina sur del modulo amarillo (S4); ~12 m estimado; 3 m afuera del muro, fuera de calles"
    }
   ],
-  "note": "posiciones trianguladas desde estaciones (±5-8 m)"
+  "note": "posiciones trianguladas desde estaciones (±5-8 m)",
+  "clearance_note": "las posiciones/grupos que caian sobre la cinta de un camino (o a menos del margen por rol: principal 3, secundario 2,5, tierra 2, peatonal 0,8 m desde el eje) se corren al punto libre mas cercano en tiempo de ejecucion (src/elements/clearance.ts)"
  },
  "species": {
   "common": "Pino de agujas largas (fascículos de 5)",
@@ -121,5 +132,8 @@
   ],
   "triangle_budget": 400,
   "variations": 3
- }
+ },
+ "user_facts": [
+  "Usuario: falta un pino en la esquina sur del módulo amarillo"
+ ]
 }

@@ -21,9 +21,14 @@
    {
     "id": "mesa-hierro-s4-sur",
     "px": [
+     1731,
+     789
+    ],
+    "moved_from_px": [
      1712,
      789
-    ]
+    ],
+    "note": "reubicada: estaba sobre la calle (centro a 3 m de la cinta); movida ~3,5 m al cesped, >=1 m del borde, junto al laburno"
    }
   ]
  },
