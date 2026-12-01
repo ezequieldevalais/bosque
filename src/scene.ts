@@ -1,19 +1,23 @@
-import { ArrowHelper, BufferGeometry, CanvasTexture, CapsuleGeometry, Fog, Group, Line, LineBasicMaterial, SphereGeometry, Sprite, SpriteMaterial, Color, DirectionalLight, GridHelper, HemisphereLight, Mesh, MeshBasicMaterial, MeshLambertMaterial, OrthographicCamera, PerspectiveCamera, Scene, SRGBColorSpace, TextureLoader, Vector3, WebGLRenderer } from 'three';
+import { ArrowHelper, BufferGeometry, InstancedMesh, CanvasTexture, CapsuleGeometry, Fog, Group, Line, LineBasicMaterial, SphereGeometry, Sprite, SpriteMaterial, Color, DirectionalLight, GridHelper, HemisphereLight, Mesh, MeshBasicMaterial, MeshLambertMaterial, OrthographicCamera, PerspectiveCamera, Scene, SRGBColorSpace, TextureLoader, Vector3, WebGLRenderer } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { PointerLockControls } from 'three/examples/jsm/controls/PointerLockControls.js';
 import { buildSkirtGeometry, buildTerrainGeometry, parcelOutline } from './parcel';
 import { pushOut, type Box, type House } from './houses';
-import { buildHouse, wingsOf } from './elements/house';
+import { buildHouse, wingsOf, type Wing } from './elements/house';
 import { specsOf } from './elements/specs';
 import { buildGrass } from './elements/grass';
 import { Removibles } from './elements/removibles';
-import { buildPoles, buildProps } from './elements/furniture';
+import { buildPoles, buildProps, poleGeometry } from './elements/furniture';
 import { buildRoads, clearFor, roadSamples } from './elements/road';
-import { buildStones, placeStones } from './elements/stones';
+import { roadAxes } from './elements/clearance';
+import { createBuilder } from './builder/builder';
+import { InstSet } from './builder/instanced';
+import type { Env } from './builder/adapters';
+import { buildStones, placeStones, stoneGeometry } from './elements/stones';
 import { sampleDem, type Dem } from './dem';
 import { imageBounds, latLngToLocal, type Calibration } from './geo';
 import { islandMesh, islandStones } from './elements/island';
-import { buildConstrucciones, pitsOf, discsOf, obstacles, solids } from './elements/construcciones';
+import { buildConstrucciones, pitsOf, discsOf, obstacles, solids, type Footprint } from './elements/construcciones';
 import { buildTrees, type PlacedTree } from './elements/tree';
 
 const EYE = 1.7;
@@ -50,22 +54,32 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   const roads = Object.values(specsOf('camino-terreno')); // whole network, generic by role / surface
   const cesped = specsOf('pasto-suelo')['cesped-diente-de-leon'];
   if (cesped) scene.add(buildGrass(cesped, c, geo, ground, [...roadSamples(roads, c, 0.17, shed), ...obstacles(c).flatMap((f) => discsOf(f, 0.5))]));
-  casas.forEach((s) => scene.add(buildHouse(s, { c, ground })));
+  const houses3 = new Map<string, { mesh: Mesh; wings: (Wing & Footprint)[] }>(); // builder mode: each module moves with all its wings (live collider boxes)
+  casas.forEach((s) => { const mesh = buildHouse(s, { c, ground }); scene.add(mesh); const wings = wingsOf(s, c).map((w) => Object.assign(w, { id: s.id, kind: 'casa', circle: false })); if (wings.length) houses3.set(s.id, { mesh, wings }); });
   scene.add(buildRoads(roads, c, ground, shed));
   // curbstones and light posts only on the main street (role from the spec), clear of the shed and of any other road's ribbon
   const piedras = specsOf('piedras-borde')['canto-rodado-camino-interno'];
   const mains = (role: string) => roads.filter((r) => r.role === role);
   const keepFor = (road: any) => clearFor(roads, c, road, shed);
-  if (piedras) scene.add(buildStones(mains(piedras.applies_to_role ?? 'principal').flatMap((r, i) => placeStones(piedras, r, c, 11 + i, shed, keepFor(r))), ground));
+  const stoneSets: InstSet[] = []; // builder mode: stable ids `<set>:<index>`
+  const keepSet = (im: InstancedMesh, prefix: string) => { im.frustumCulled = false; scene.add(im); return new InstSet(im, Array.from({ length: im.count }, (_, i) => `${prefix}:${i}`), ground); };
+  if (piedras) stoneSets.push(keepSet(buildStones(mains(piedras.applies_to_role ?? 'principal').flatMap((r, i) => placeStones(piedras, r, c, 11 + i, shed, keepFor(r))), ground), 'piedra-borde'));
   const isla = specsOf('pasto-suelo')['isla-empalme-s4'];
-  if (isla) { scene.add(islandMesh(isla, c, ground)); scene.add(buildStones(islandStones(isla, c), ground)); }
+  if (isla) { scene.add(islandMesh(isla, c, ground)); stoneSets.push(keepSet(buildStones(islandStones(isla, c), ground), 'piedra-isla')); }
   const poste = specsOf('mobiliario')['poste-baliza-luz'];
-  if (poste) scene.add(buildPoles(poste, mains(poste.applies_to_role ?? 'principal'), c, ground, shed, keepFor));
+  const poleMesh = poste ? buildPoles(poste, mains(poste.applies_to_role ?? 'principal'), c, ground, shed, keepFor) : new InstancedMesh(poleGeometry({}), new MeshLambertMaterial({ vertexColors: true }), 0);
+  const poles = keepSet(poleMesh, 'poste-baliza-luz');
+  const extra = (geo: BufferGeometry, mat: MeshLambertMaterial, cap: number) => { const im = new InstancedMesh(geo, mat, cap); im.count = 0; im.frustumCulled = false; im.setColorAt(0, new Color()); scene.add(im); return im; }; // spare slots for the stones / posts added in builder mode
+  const stonesExtra = new InstSet(extra(stoneGeometry(), new MeshLambertMaterial(), 800), [], ground), polesExtra = new InstSet(extra(poleGeometry(poste ?? {}), new MeshLambertMaterial({ vertexColors: true }), 200), [], ground);
   const removibles = new Removibles(); // user: games / tables / benches / braziers / road signs can be removed (R toggles all)
-  for (const sp of Object.values(specsOf('mobiliario'))) if (sp.placement?.items) buildProps(sp, c, ground).forEach((p) => (sp.removable === false ? scene.add(p.obj) : removibles.add(p.id, p.category, p.obj)));
-  for (const b of buildConstrucciones({ c, ground })) b.removable ? removibles.add(b.id, 'construcciones', b.obj) : scene.add(b.obj); // trailer = not fixed
+  const props3 = new Map<string, Mesh>();
+  for (const sp of Object.values(specsOf('mobiliario'))) if (sp.placement?.items) buildProps(sp, c, ground).forEach((p) => { props3.set(p.id, p.obj); sp.removable === false ? scene.add(p.obj) : removibles.add(p.id, p.category, p.obj); });
+  const constr3 = new Map<string, { obj: Group; fp?: Footprint }>();
+  for (const b of buildConstrucciones({ c, ground })) { constr3.set(b.id, b); b.removable ? removibles.add(b.id, 'construcciones', b.obj) : scene.add(b.obj); } // trailer = not fixed
   scene.add(removibles.group);
-  const colliders: Box[] = [...casas.flatMap((s) => wingsOf(s, c)), ...solids(c)];
+  // live lists: the builder mode moves the footprints, collisions and the road / plant guard follow
+  const feet: Footprint[] = [...[...constr3.values()].flatMap((b) => (b.fp ? [b.fp] : [])), ...[...houses3.values()].flatMap((h) => h.wings)];
+  const colliders: Box[] = [...[...houses3.values()].flatMap((h) => h.wings), ...[...constr3.values()].flatMap((b) => (b.fp && b.fp.kind !== 'cancha' ? [b.fp] : []))];
 
   // labels (toggle with L): "módulo · casa"
   const labels = houses.map((h) => {
@@ -112,7 +126,10 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   const keys = new Set<string>();
   let walking = false;
   const hud = document.getElementById('hud')!;
-  const setHud = () => (hud.textContent = walking
+  const env: Env = { c, ground, specs: specsOf, scene, removibles, forest, stones: stoneSets, stonesExtra, poles, polesExtra, props: props3, constr: constr3, houses: houses3, feet, colliders };
+  const builder = createBuilder({ renderer, scene, c, ground, getCam: () => cam, orbit, env, specs: specsOf, axes: roadAxes(roads, c), onMode: () => setHud() });
+  builder.load();
+  const setHud = () => (hud.textContent = builder.active ? builder.hudText : walking
     ? `caminata ${keys.has('shift') ? WALK_SPEED * RUN_FACTOR : WALK_SPEED} m/s: WASD (${WALK_SPEED} m/s) · Shift x${RUN_FACTOR} (${WALK_SPEED * RUN_FACTOR} m/s) · mouse mirar · H: persona 1,7 m · F/Esc salir`
     : 'F: caminar · T: cenital · G: grilla · L: etiquetas · R: removibles · H: persona 1,7 m · Q: contorno original · P: fotos');
 
@@ -162,7 +179,10 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   addEventListener('resize', resize); resize(); setHud();
 
   addEventListener('keydown', (e) => {
+    if ((e.target as Element)?.closest?.('#builder')) return; // typing in the builder panel
     const k = e.key.toLowerCase();
+    if (builder.active && builder.onKey(e)) { e.preventDefault(); return; }
+    if (k === 'b' && !fixed) { if (walking) stopWalk(); builder.toggle(); return; }
     keys.add(k);
     if (k === 'g') grid.visible = !grid.visible;
     if (k === 'q') outline.visible = !outline.visible;
@@ -176,7 +196,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   });
   addEventListener('keyup', (e) => { keys.delete(e.key.toLowerCase()); if (e.key === 'Shift' && walking) setHud(); });
 
-  (window as any).__bosque = { renderer, scene, person, outline, walkTo: (x: number, z: number) => { walking = true; orbit.enabled = false; cam = persp; persp.position.set(x, ground(x, z) + EYE, z); }, removibles, persp, ortho, orbit, goPhoto, photos: () => photos }; // debugging / capture helper
+  (window as any).__bosque = { renderer, scene, person, outline, walkTo: (x: number, z: number) => { walking = true; orbit.enabled = false; cam = persp; persp.position.set(x, ground(x, z) + EYE, z); }, removibles, builder, persp, ortho, orbit, goPhoto, photos: () => photos }; // debugging / capture helper
   let last = performance.now();
   renderer.setAnimationLoop((now) => {
     const dt = Math.min((now - last) / 1000, 0.1); last = now;
@@ -195,6 +215,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
     } else if (!fixed) orbit.update();
     placePerson();
     forest.userData.update(persp.position);
+    builder.tick();
     renderer.render(scene, cam);
   });
 }
