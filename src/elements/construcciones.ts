@@ -4,6 +4,7 @@ import { pxToLocal, type Calibration } from '../geo';
 import { beam, paint, ribbed, wingsOf, type Wing } from './house';
 import { mulberry32, num, specsOf } from './specs';
 import type { Box } from '../houses';
+import type { Pit } from '../parcel';
 
 /** Footprint of one construction in local meters: Box (w along rot_deg, ry = -rot) + id/kind; circular ones use the diameter on both sides. */
 export type Footprint = Box & { id: string; kind: string; circle: boolean };
@@ -108,31 +109,39 @@ export function gymGeometry(spec: any): Parts {
   return { opaque: merge(P) };
 }
 
-/** Elevated cylindrical tank (ASSUMED, tentative): 4 legs + braces, platform, tank, vertical ladder on the +x side. Total height = spec height_m (default 4 m). */
+/** Elevated cylindrical tank (tentative): diameter_m (6 m, ambiguous "60" in the user's answer), TOTAL height = spec height_m (5 m, user) including legs/platform; 4 legs + braces, vertical ladder on the NE side (compass direction, whatever the footprint rotation). */
 export function tankGeometry(spec: any): Parts {
-  const H = num(spec.height_m, 4), legH = H * 0.62, tr = 1.5, lg = 1.3, P: BufferGeometry[] = [], steel = '#5d6166', put = (g: BufferGeometry, hex: string, m = new Matrix4()) => P.push(paint(g, hex, m));
-  for (const sx of [1, -1]) for (const sz of [1, -1]) put(new CylinderGeometry(0.07, 0.09, legH, 8), steel, T(sx * lg, legH / 2, sz * lg));
-  for (const y of [legH * 0.35, legH * 0.75]) for (const [a, b] of [[[lg, -lg], [lg, lg]], [[-lg, -lg], [-lg, lg]], [[-lg, lg], [lg, lg]], [[-lg, -lg], [lg, -lg]]]) { const s = beam(new Vector3(a[0], y, a[1]), new Vector3(b[0], y, b[1]), 0.05); put(s.g, steel, s.m); }
-  put(new CylinderGeometry(tr + 0.25, tr + 0.25, 0.1, 20), steel, T(0, legH + 0.05, 0));
-  put(new CylinderGeometry(tr, tr, H - legH - 0.1, 24), '#8a8f94', T(0, legH + 0.1 + (H - legH - 0.1) / 2, 0));
-  const lx = tr + 0.35;
-  for (const sz of [0.22, -0.22]) put(new BoxGeometry(0.05, H, 0.05), steel, T(lx, H / 2, sz));
-  for (let y = 0.3; y < H - 0.1; y += 0.3) put(new BoxGeometry(0.04, 0.04, 0.44), steel, T(lx, y, 0));
+  const H = num(spec.height_m, 5), tr = num(spec.diameter_m, 6) / 2, legH = H * 0.55, lg = tr * 0.72, P: BufferGeometry[] = [], steel = '#5d6166';
+  const ry = (-num(spec.placement?.rot_deg, 0) * Math.PI) / 180, ne = [Math.SQRT1_2, -Math.SQRT1_2]; // world NE = (+x, -z)
+  const dx = ne[0] * Math.cos(ry) - ne[1] * Math.sin(ry), dz = ne[0] * Math.sin(ry) + ne[1] * Math.cos(ry); // world -> footprint local (inverse of the group rotation)
+  const L = new Matrix4().makeRotationY(-Math.atan2(dz, dx)); // +x axis -> ladder direction
+  const put = (g: BufferGeometry, hex: string, m = new Matrix4()) => P.push(paint(g, hex, m));
+  for (const sx of [1, -1]) for (const sz of [1, -1]) put(new CylinderGeometry(0.09, 0.11, legH, 8), steel, T(sx * lg, legH / 2, sz * lg));
+  for (const y of [legH * 0.35, legH * 0.75]) for (const [a, b] of [[[lg, -lg], [lg, lg]], [[-lg, -lg], [-lg, lg]], [[-lg, lg], [lg, lg]], [[-lg, -lg], [lg, -lg]]]) { const s = beam(new Vector3(a[0], y, a[1]), new Vector3(b[0], y, b[1]), 0.06); put(s.g, steel, s.m); }
+  put(new CylinderGeometry(tr + 0.2, tr + 0.2, 0.12, 32), steel, T(0, legH + 0.06, 0));
+  put(new CylinderGeometry(tr, tr, H - legH - 0.12, 40), '#8a8f94', T(0, legH + 0.12 + (H - legH - 0.12) / 2, 0));
+  const lx = tr + 0.3;
+  for (const sz of [0.22, -0.22]) put(new BoxGeometry(0.05, H, 0.05), steel, L.clone().multiply(T(lx, H / 2, sz)));
+  for (let y = 0.3; y < H - 0.1; y += 0.3) put(new BoxGeometry(0.04, 0.04, 0.44), steel, L.clone().multiply(T(lx, y, 0)));
   return { opaque: merge(P) };
 }
 
-/** Concrete well: low ring (rim 0.3 m above the highest ground on the ring, wall 0.3 m), inner wall + floor down to `depth_m` below the center ground, plus a dark floor disc at ground level (the terrain is NOT excavated, so the real floor would be hidden under it). `rel` = ground height relative to the center. */
+/** Pit of a concrete well, for the terrain mesh: floor `depth_m` below the ground at its center; r = mid-wall of the ring (outer face R + 0.2, inner face R - 0.4). */
+export const wellRing = (spec: any) => { const R = num(spec.diameter_m, 10.4) / 2; return { R, r: R - 0.1, ri: R - 0.4, ro: R + 0.2, depth: num(spec.depth_m, 1) }; };
+export function pitsOf(c: Calibration, ground: (x: number, z: number) => number): Pit[] {
+  return Object.values(specsOf('construcciones')).filter((s) => s.kind === 'pozo').map((s) => { const f = footprintOf(s, c)!, w = wellRing(s); return { x: f.x, z: f.z, r: w.r, depth: w.depth, y0: ground(f.x, f.z) }; });
+}
+
+/** Concrete well, REAL excavation (terrain.ts digs the terrain mesh, see `pitsOf`): concrete ring (inner face ri, outer face ro, rim 0.3 m above the highest ground around) from below the floor up, and a slab 3 cm over the excavated floor (floor = depth_m under the center ground). `rel` = ground height relative to the center. */
 export function wellGeometry(spec: any, rel: (lx: number, lz: number) => number = () => 0): Parts {
-  const R = num(spec.diameter_m, 10.4) / 2, Ri = R - 0.3, depth = num(spec.depth_m, 1), P: BufferGeometry[] = [], conc = '#9a9a96';
-  let gmax = -1e9, gmin = 1e9;
-  for (let i = 0; i < 24; i++) { const a = (i / 24) * 2 * Math.PI, h = rel(R * Math.cos(a), R * Math.sin(a)); gmax = Math.max(gmax, h); gmin = Math.min(gmin, h); }
-  gmax = Math.max(gmax, rel(0, 0)); gmin = Math.min(gmin, rel(0, 0));
-  const top = gmax + 0.3, bot = Math.min(gmin, rel(0, 0) - depth) - 0.05, hh = top - bot, cy = (top + bot) / 2;
-  P.push(paint(new CylinderGeometry(R, R, hh, 48, 1, true), conc, T(0, cy, 0)));
-  P.push(paint(new CylinderGeometry(Ri, Ri, hh, 48, 1, true), '#6a6a66', T(0, cy, 0)));
-  P.push(paint(new RingGeometry(Ri, R, 48).rotateX(-Math.PI / 2), '#b0b0aa', T(0, top, 0)));
-  P.push(paint(new CircleGeometry(Ri, 48).rotateX(-Math.PI / 2), '#2b2b28', T(0, bot + 0.01, 0))); // real floor (hidden by the terrain)
-  P.push(paint(new CircleGeometry(Ri, 48).rotateX(-Math.PI / 2), '#34332f', T(0, gmax + 0.02, 0))); // visible dark bottom, at ground level
+  const { ri, ro, depth } = wellRing(spec), P: BufferGeometry[] = [], conc = '#9a9a96';
+  let gmax = rel(0, 0);
+  for (let i = 0; i < 24; i++) { const a = (i / 24) * 2 * Math.PI; gmax = Math.max(gmax, rel(ro * Math.cos(a), ro * Math.sin(a))); }
+  const top = gmax + 0.3, bot = -depth - 0.15, hh = top - bot, cy = (top + bot) / 2;
+  P.push(paint(new CylinderGeometry(ro, ro, hh, 48, 1, true), conc, T(0, cy, 0)));
+  P.push(paint(new CylinderGeometry(ri, ri, hh, 48, 1, true).scale(-1, 1, 1), '#6a6a66', T(0, cy, 0)));
+  P.push(paint(new RingGeometry(ri, ro, 48).rotateX(-Math.PI / 2), '#b0b0aa', T(0, top, 0)));
+  P.push(paint(new CircleGeometry(ri, 48).rotateX(-Math.PI / 2), '#8d8c86', T(0, -depth + 0.03, 0))); // concrete floor slab
   return { opaque: merge(P) };
 }
 

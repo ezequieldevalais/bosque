@@ -2,11 +2,12 @@ import { it, expect } from 'vitest';
 import { Group, Mesh } from 'three';
 import calibration from '../../public/imagery/calibration.json';
 import { specsOf } from './specs';
-import { buildConstrucciones, clearOf, corridorPath, corridorGeometry, discsOf, distTo, footprintOf, footprints, gableGeometry, greenhouseGeometry, gymGeometry, northEnd, obstacles, pitchGeometry, solids, tankGeometry, trailerGeometry, wellGeometry } from './construcciones';
+import { buildConstrucciones, clearOf, corridorPath, corridorGeometry, discsOf, distTo, footprintOf, footprints, gableGeometry, greenhouseGeometry, gymGeometry, northEnd, obstacles, pitsOf, pitchGeometry, solids, tankGeometry, trailerGeometry, wellGeometry } from './construcciones';
 import { wingsOf } from './house';
 import { roadSamples } from './road';
 import { lawnPoints } from './grass';
-import { pxToLocal, type Calibration } from '../geo';
+import { imageBounds, pxToLocal, type Calibration } from '../geo';
+import { buildTerrainGeometry } from '../parcel';
 
 const c = calibration as unknown as Calibration, S = specsOf('construcciones'), ground = () => 0;
 const bb = (g: any) => { g.computeBoundingBox(); return g.boundingBox!; };
@@ -47,14 +48,33 @@ it('greenhouse: ~14.3 x 11.5 m tunnel, 3 m high, translucent cover as a separate
   expect(mesh.some((m) => (m.material as any).transparent)).toBe(true);
 });
 
-it('gym: circular, 9.5 m diameter, 3.5 m high; well: 10.4 m ring, rim 0.3 m, 1 m deep; tank: 4 m high with a ladder', () => {
+it('gym: circular, 9.5 m diameter, 3.5 m high; well: ring (faces R-0.4 / R+0.2), rim 0.3 m, floor slab 1 m deep; tank: 6 m diameter, 5 m total height, ladder on the NE side', () => {
   const gy = size(gymGeometry(S['gimnasio']).opaque);
   expect(gy.w).toBeGreaterThanOrEqual(9.5); expect(gy.w).toBeLessThan(9.5 + 1); expect(gy.h).toBeCloseTo(3.5, 2);
   const w = size(wellGeometry(S['pozo-concreto']).opaque);
-  expect(w.w).toBeCloseTo(10.4, 1); expect(w.h).toBeCloseTo(0.3, 2); expect(w.lo).toBeLessThanOrEqual(-1);
-  const tk = size(tankGeometry(S['tanque-agua']).opaque);
-  expect(tk.h).toBeCloseTo(4, 2); expect(tk.w).toBeLessThanOrEqual(6.5); expect(tk.d).toBeLessThanOrEqual(5.2);
-  expect(S['tanque-agua'].status).toBe('tentative');
+  expect(w.w).toBeCloseTo(10.4 + 0.4, 1); expect(w.h).toBeCloseTo(0.3, 2); expect(w.lo).toBeLessThanOrEqual(-1);
+  const tkSpec = S['tanque-agua'], tk = size(tankGeometry(tkSpec).opaque);
+  expect(tkSpec.diameter_m.ambiguous).toBe(true);
+  expect(tk.h).toBeCloseTo(5, 2); expect(tk.w).toBeGreaterThanOrEqual(6); expect(tk.w).toBeLessThanOrEqual(7.2);
+  expect(tkSpec.status).toBe('tentative');
+  // ladder: the point farthest from the axis lies NE in world coordinates
+  const p = tankGeometry(tkSpec).opaque.getAttribute('position'), ry = (-tkSpec.placement.rot_deg * Math.PI) / 180;
+  let best = 0, bx = 0, bz = 0; for (let i = 0; i < p.count; i++) { const r = Math.hypot(p.getX(i), p.getZ(i)); if (r > best) { best = r; bx = p.getX(i); bz = p.getZ(i); } }
+  const wx = bx * Math.cos(ry) + bz * Math.sin(ry), wz = -bx * Math.sin(ry) + bz * Math.cos(ry); // local -> world (north = -z)
+  expect(wx).toBeGreaterThan(0); expect(wz).toBeLessThan(0);
+});
+
+it('well pit: terrain floor 1 m under the surrounding ground at the center, no cracks', () => {
+  const pits = pitsOf(c, ground), g = buildTerrainGeometry(c, undefined, 4, pits), p = g.getAttribute('position'), pit = pits[0];
+  expect(pits).toHaveLength(1);
+  let floor = 1e9, ring = -1e9; for (let i = 0; i < p.count; i++) { const r = Math.hypot(p.getX(i) - pit.x, p.getZ(i) - pit.z); if (r < pit.r - 0.5) floor = Math.min(floor, p.getY(i)); if (r > pit.r + 0.4 && r < pit.r + 1) ring = Math.max(ring, p.getY(i)); }
+  expect(floor).toBeCloseTo(pit.y0 - 1, 5); expect(ring - floor).toBeCloseTo(1, 5);
+  // watertight: every edge used by one triangle lies on a coarse grid line (cell borders / mosaic border), i.e. there are no holes inside the dense block
+  const idx = g.index!, E = new Map<string, number>(), key = (a: number, b: number) => (a < b ? `${a}_${b}` : `${b}_${a}`);
+  for (let t = 0; t < idx.count; t += 3) for (let k = 0; k < 3; k++) { const kk = key(idx.getX(t + k), idx.getX(t + ((k + 1) % 3))); E.set(kk, (E.get(kk) ?? 0) + 1); }
+  const { x0, x1, z0, z1 } = imageBounds(c), nx = Math.ceil((x1 - x0) / 4), nz = Math.ceil((z1 - z0) / 4), onLine = (v: number, a: number, s: number) => Math.abs(((v - a) / s) - Math.round((v - a) / s)) < 1e-3;
+  let bad = 0; for (const [k, n] of E) if (n === 1) { const [a, b] = k.split('_').map(Number); const sx = (x1 - x0) / nx, sz = (z1 - z0) / nz; if (!((onLine(p.getX(a), x0, sx) && onLine(p.getX(b), x0, sx) && Math.abs(p.getX(a) - p.getX(b)) < 1e-3) || (onLine(p.getZ(a), z0, sz) && onLine(p.getZ(b), z0, sz) && Math.abs(p.getZ(a) - p.getZ(b)) < 1e-3))) bad++; }
+  expect(bad).toBe(0);
 });
 
 it('pitch: ONE goal (3 x 2 m) at the northern short end; the southern end has none', () => {

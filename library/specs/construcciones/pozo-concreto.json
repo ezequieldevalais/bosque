@@ -26,7 +26,7 @@
  ],
  "render_hints": {
   "technique": "mesh",
-  "note": "hueco en el terreno: usar cilindro hundido/anillo de borde, no excavar el terreno"
+  "note": "el terreno SE EXCAVA de verdad (usuario): malla densificada localmente y piso a -1 m; anillo de concreto"
  },
  "kind": "pozo",
  "shape": "circular",
@@ -44,8 +44,9 @@
  },
  "material": "concreto",
  "user_facts": [
-  "Usuario: amarillo = un pozo redondo de 1 m de profundidad, de concreto."
+  "Usuario: amarillo = un pozo redondo de 1 m de profundidad, de concreto.",
+  "Usuario: quiere que el fondo del pozo se vea hundido de verdad (excavar el terreno)."
  ],
- "modeled_as": "anillo de concreto (pared 0,3 m, borde 0,3 m sobre el terreno) con pared interior y fondo hasta 1 m bajo el centro; el terreno NO se excava, así que se ve un fondo oscuro a nivel del suelo dentro del anillo",
+ "modeled_as": "excavación real del terreno (src/parcel.ts: vértices dentro del anillo bajan a -1 m, celdas de 0,2 m) + anillo de concreto (cara interior R-0,4, exterior R+0,2, borde 0,3 m sobre el terreno) + losa de piso a -1 m",
  "doubt": "la marca amarilla mide ~10,4 m (rango real probable 3–10,4 m); se modeló con el diámetro del spec (10,4 m). Confirmar el diámetro real con el usuario."
 }

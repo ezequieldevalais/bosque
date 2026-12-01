@@ -22,7 +22,7 @@ it('applies DEM heights', () => {
   expect(buildTerrainGeometry(c, dem, 10).getAttribute('position').getY(0)).toBe(7);
 });
 it('skirt shares the terrain border, goes far out and faces up', () => {
-  const t = buildTerrainGeometry(c, undefined, 10), s = buildSkirtGeometry(t, c, 8, 10);
+  const t = buildTerrainGeometry(c, undefined, 10), s = buildSkirtGeometry(t, c, 8);
   s.computeBoundingBox(); t.computeBoundingBox();
   expect(s.boundingBox!.max.x).toBeGreaterThan(t.boundingBox!.max.x * 5);
   for (let i = 0; i < s.getAttribute('normal').count; i++) expect(s.getAttribute('normal').getY(i)).toBeGreaterThan(0);

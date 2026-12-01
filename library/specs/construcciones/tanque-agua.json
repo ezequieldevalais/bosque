@@ -20,11 +20,10 @@
   "rot_deg": 45.0
  },
  "unknown": [
-  "altura del tanque",
   "si es elevado o apoyado",
   "material",
   "forma (cilíndrico)",
-  "posición de la escalera"
+  "diámetro: 60 cm o 6 m (se usa 6 m)"
  ],
  "render_hints": {
   "technique": "mesh",
@@ -32,24 +31,32 @@
  },
  "kind": "tanque",
  "user_facts": [
-  "Usuario: gris, en la esquina del mapa = un tanque de agua al que se puede subir por una escalera."
+  "Usuario: gris, en la esquina del mapa = un tanque de agua al que se puede subir por una escalera.",
+  "Usuario: la escalera del tanque está en el lado NORESTE; altura total 5 m; diámetro \"60\" (ambiguo, se usa 6 m)."
  ],
  "features": [
   "escalera para subir"
  ],
  "height_m": {
-  "value": 4.0,
+  "value": 5,
   "range": [
-   3,
-   6
+   5,
+   5
   ],
-  "how": "ASUMIDO (usuario: tanque cilíndrico elevado ~4 m sobre estructura simple con escalera vertical); altura total hasta la tapa",
-  "tentative": true
+  "how": "usuario: altura total 5 m (incluye patas/estructura)",
+  "tentative": false
  },
  "assumed": {
   "tentative": true,
-  "shape": "cilíndrico elevado, diámetro 3 m, 4 patas de acero con travesaños, plataforma",
-  "ladder": "escalera vertical por el lado +w (posición no conocida)",
+  "shape": "cilíndrico elevado, diámetro 6 m, 4 patas de acero con travesaños, plataforma; 5 m de alto total",
+  "ladder": "escalera vertical en el lado NORESTE (usuario)",
   "colors": "tanque #8a8f94, estructura #5d6166 (gris, único dato del usuario)"
+ },
+ "shape": "circular",
+ "diameter_m": {
+  "value": 6,
+  "tentative": true,
+  "ambiguous": true,
+  "how": "usuario respondió \"60\": ambiguo (60 cm vs 6 m); se usa 6 m, coherente con la marca de ~6,5 x 5,2 m. PEDIR CONFIRMACION."
  }
 }

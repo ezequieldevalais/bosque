@@ -22,8 +22,7 @@
   "color de paredes (#d9c9a8 en features.json es neutro por defecto)",
   "altura",
   "si tiene chimenea",
-  "largo real de cada ala (solapadas en la vista cenital/oblicua)",
-  "anexos de un piso: el usuario dice que existen pero no los marcó; ninguno modelado"
+  "largo real de cada ala (solapadas en la vista cenital/oblicua)"
  ],
  "placement": {
   "px": [
@@ -128,8 +127,9 @@
  "user_facts": [
   "Usuario: paredes rojas igual que las otras rojas.",
   "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta.",
-  "Usuario: es UNA sola casa grande con anexos (no un módulo de 4 casas); no tiene calle que la rodee.",
-  "Usuario: es la única casa de 2 pisos, solo en el volumen principal (cuadrado marcado); anexos de un piso."
+  "Usuario: es UNA sola casa grande (sin anexos, ver abajo) (no un módulo de 4 casas); no tiene calle que la rodee.",
+  "Usuario: es la única casa de 2 pisos, solo en el volumen principal (cuadrado marcado); SIN anexos de un piso (usuario).",
+  "Usuario: la casa de tejas NO tiene anexos de 1 piso: es solo el volumen cuadrado de 2 pisos."
  ],
  "facade_details": {
   "evidence_level": "analogía",
@@ -237,5 +237,6 @@
   "value": 2.6,
   "unit": "m",
   "how": "neutro, igual al resto de las casas (alero = pisos x 2,6 = 5,2 m)"
- }
+ },
+ "annexes": "ninguno"
 }

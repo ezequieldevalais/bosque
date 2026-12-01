@@ -13,7 +13,7 @@ import { buildStones, placeStones } from './elements/stones';
 import { sampleDem, type Dem } from './dem';
 import { imageBounds, latLngToLocal, type Calibration } from './geo';
 import { islandMesh, islandStones } from './elements/island';
-import { buildConstrucciones, discsOf, obstacles, solids } from './elements/construcciones';
+import { buildConstrucciones, pitsOf, discsOf, obstacles, solids } from './elements/construcciones';
 import { buildTrees, type PlacedTree } from './elements/tree';
 
 const EYE = 1.7;
@@ -38,7 +38,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   const tex = new TextureLoader().load(textureUrl);
   tex.colorSpace = SRGBColorSpace;
   tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const geo = buildTerrainGeometry(c, dem); // whole mosaic, UV = px / image size
+  const geo = buildTerrainGeometry(c, dem, 4, pitsOf(c, ground)); // real excavation of the concrete well; whole mosaic, UV = px / image size
   scene.add(new Mesh(geo, new MeshLambertMaterial({ map: tex, color: 0xb0b0b0 }))); // procedural spring ground (see scripts/make-ground.py)
   const skirt = new Mesh(buildSkirtGeometry(geo, c), new MeshLambertMaterial({ color: 0x3a5230 })); // forest-green apron, same palette as the ground: no hard edge
   skirt.name = 'falda'; scene.add(skirt);
