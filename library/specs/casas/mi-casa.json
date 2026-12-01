@@ -68,32 +68,32 @@
   {
    "name": "ala NE",
    "center_px": [
-    1798,
-    693
+    1792.4,
+    689.1
    ],
-   "w_m": 9.9,
+   "w_m": 11.5,
    "d_m": 8.5,
    "rot_deg": 62,
    "ridge_bearing_deg": 152,
    "ridge_dir": "caballete a lo largo de w, rumbo SSE-NNO (152 deg desde el N, eje sin sentido)",
    "note": "visible solo desde el aire; analogía",
    "tentative": false,
-   "fit_residual_m_approx": 1.0
+   "fit_residual_m_approx": 1
   },
   {
    "name": "ala O",
    "center_px": [
-    1730,
-    708
+    1735,
+    706.1
    ],
-   "w_m": 9,
+   "w_m": 13.5,
    "d_m": 7,
-   "rot_deg": -27,
+   "rot_deg": -28,
    "ridge_bearing_deg": 63,
    "ridge_dir": "caballete a lo largo de w, rumbo ENE-OSO (63 deg desde el N, eje sin sentido)",
    "note": "lateral con frontón y marquesina vista en foto-004 (a confirmar cuál ala)",
    "tentative": false,
-   "fit_residual_m_approx": 1.0,
+   "fit_residual_m_approx": 1,
    "shed_roof": {
     "high_side_bearing_deg": 270,
     "high_wall_m": 5.25,
@@ -104,32 +104,32 @@
   {
    "name": "ala SO",
    "center_px": [
-    1752,
-    768
+    1749.6,
+    764.8
    ],
-   "w_m": 10.5,
+   "w_m": 15,
    "d_m": 8,
    "rot_deg": 62,
    "ridge_bearing_deg": 152,
    "ridge_dir": "caballete a lo largo de w, rumbo SSE-NNO (152 deg desde el N, eje sin sentido)",
    "note": "frente de foto-003: frontón de entrada con cabios mirando al S, puerta retranqueada a su izquierda (O)",
    "tentative": false,
-   "fit_residual_m_approx": 1.0
+   "fit_residual_m_approx": 1
   },
   {
    "name": "ala SE",
    "center_px": [
-    1815,
-    754
+    1810.7,
+    754.9
    ],
-   "w_m": 10,
+   "w_m": 14,
    "d_m": 7.5,
-   "rot_deg": -27,
+   "rot_deg": -28,
    "ridge_bearing_deg": 63,
    "ridge_dir": "caballete a lo largo de w, rumbo ENE-OSO (63 deg desde el N, eje sin sentido)",
    "note": "continuación E de la fachada de foto-003 (ventana grande, zócalo, caño de chimenea al borde derecho)",
    "tentative": false,
-   "fit_residual_m_approx": 1.0
+   "fit_residual_m_approx": 1
   }
  ],
  "footprint_m": {
@@ -192,7 +192,7 @@
    "value": 2.6,
    "range": [
     2.4,
-    3.0
+    3
    ],
    "unit": "m",
    "how": "puerta ~2 m en 003; alero ~1,3 puertas"
@@ -232,7 +232,7 @@
   {
    "kind": "ventana grande de frente (4 paños, vidrio oscuro)",
    "w_m": {
-    "value": 2.0,
+    "value": 2,
     "range": [
      1.7,
      2.3
@@ -256,7 +256,7 @@
   {
    "kind": "puerta de entrada (hueco oscuro, retranqueado)",
    "w_m": {
-    "value": 1.0,
+    "value": 1,
     "range": [
      0.8,
      1.2
@@ -267,7 +267,7 @@
    "h_m": {
     "value": 2.1,
     "range": [
-     2.0,
+     2,
      2.3
     ],
     "unit": "m",
@@ -320,7 +320,8 @@
   "Usuario: el módulo amarillo tiene 4 casas (los 4 'alas' del molinete son las 4 casas); sin medidas.",
   "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta.",
   "Usuario: todas las casas tienen el mismo techo, chapa acanalada galvanizada gris (base ~#6b7078).",
-  "Usuario: los caños finos sobre los techos son tiros balanceados de estufas (no chimeneas); se modelan como tubos cortos de ~0,6 m. Posición en el techo aproximada (ala por la estación de la foto)."
+  "Usuario: los caños finos sobre los techos son tiros balanceados de estufas (no chimeneas); se modelan como tubos cortos de ~0,6 m. Posición en el techo aproximada (ala por la estación de la foto).",
+  "Usuario: las 4 casas del modulo comparten paredes y rodean un patio central con UN solo pasillo (~3 m) entre dos casas; en S4 el pasillo esta entre las dos casas mas al este."
  ],
  "module_confirmed_by_user": true,
  "facade_details": {
@@ -425,7 +426,7 @@
    "curtains": "cortinas blancas en ventanas laterales (foto-004/007)",
    "size_m": {
     "frontal_grande": [
-     2.0,
+     2,
      1.2
     ],
     "lateral": [
@@ -434,7 +435,7 @@
     ]
    },
    "sill_height_m": {
-    "value": 1.0,
+    "value": 1,
     "range": [
      0.9,
      1.1
@@ -523,10 +524,10 @@
    "how": "foto-003: alero a ~225 px sobre el suelo / 87 px/m"
   },
   "ridge_height_m": {
-   "value": 5.0,
+   "value": 5,
    "range": [
     4.2,
-    6.0
+    6
    ],
    "unit": "m",
    "how": "estimado de 003/004 con pendiente 30 deg y d=7 m; tentativo"
@@ -548,8 +549,9 @@
  },
  "wings_fit": {
   "method": "rectángulos rotados dibujados sobre bosque.png (library/aerial/casas-overlay.png, no versionado) y ajustados a ojo con zoom 4x",
-  "tolerance_m": 1.0,
-  "note": "rot_deg medido en px con y hacia abajo: eje w = (cos rot, sin rot); el caballete corre a lo largo de w"
+  "tolerance_m": 1,
+  "note": "rot_deg medido en px con y hacia abajo: eje w = (cos rot, sin rot); el caballete corre a lo largo de w",
+  "shared_walls": "alas reajustadas (scripts/fit-modules.mjs) en molinete de 22.0 m de lado: casas contiguas comparten muro y techo, pasillo de 3 m; medidas originales desplazadas <= unos metros"
  },
  "photo_evidence": [
   "S4: amarillo limón #d8dc30; muro oeste ciego ~5,5 m (E08-E); mástil de antena ~9 m en el patio (mobiliario)"
@@ -562,5 +564,15 @@
    "cap_hex": null,
    "tentative": true
   }
- ]
+ ],
+ "passage": {
+  "side": "E",
+  "between": [
+   "ala NE",
+   "ala SE"
+  ],
+  "width_m": 3,
+  "inferred": false,
+  "how": "confirmado por el usuario: entre las dos casas mas al este"
+ }
 }

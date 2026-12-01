@@ -42,62 +42,62 @@
   {
    "name": "ala N",
    "center_px": [
-    1809,
-    987
+    1784.4,
+    980.7
    ],
-   "w_m": 9,
+   "w_m": 15,
    "d_m": 7,
    "rot_deg": -20,
    "ridge_bearing_deg": 70,
    "ridge_dir": "caballete a lo largo de w, rumbo ENE-OSO (70 deg desde el N, eje sin sentido)",
    "note": "",
    "tentative": true,
-   "fit_residual_m_approx": 2.0
+   "fit_residual_m_approx": 2
   },
   {
    "name": "ala E",
    "center_px": [
-    1857,
-    1000
+    1850.2,
+    982.3
    ],
-   "w_m": 12,
+   "w_m": 16,
    "d_m": 8,
    "rot_deg": 70,
    "ridge_bearing_deg": 160,
    "ridge_dir": "caballete a lo largo de w, rumbo SSE-NNO (160 deg desde el N, eje sin sentido)",
    "note": "",
    "tentative": true,
-   "fit_residual_m_approx": 2.0
+   "fit_residual_m_approx": 2
   },
   {
    "name": "ala S",
    "center_px": [
-    1835,
-    1042
+    1856.1,
+    1045.4
    ],
-   "w_m": 10,
+   "w_m": 14,
    "d_m": 7,
    "rot_deg": -20,
    "ridge_bearing_deg": 70,
    "ridge_dir": "caballete a lo largo de w, rumbo ENE-OSO (70 deg desde el N, eje sin sentido)",
    "note": "",
    "tentative": true,
-   "fit_residual_m_approx": 2.0
+   "fit_residual_m_approx": 2
   },
   {
    "name": "ala O",
    "center_px": [
-    1775,
-    1025
+    1793,
+    1051.3
    ],
-   "w_m": 12,
+   "w_m": 13,
    "d_m": 9,
-   "rot_deg": -20,
+   "rot_deg": 70,
    "ridge_bearing_deg": 70,
    "ridge_dir": "caballete a lo largo de w, rumbo ENE-OSO (70 deg desde el N, eje sin sentido)",
    "note": "",
    "tentative": true,
-   "fit_residual_m_approx": 2.0
+   "fit_residual_m_approx": 2
   }
  ],
  "footprint_m": {
@@ -158,7 +158,7 @@
    "value": 2.6,
    "range": [
     2.4,
-    3.0
+    3
    ],
    "unit": "m",
    "how": "puerta ~2 m en 003; alero ~1,3 puertas"
@@ -260,7 +260,8 @@
   "Usuario cree que casa 5 es verde (por satelital); sin confirmar.",
   "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta.",
   "Usuario: todas las casas tienen el mismo techo, chapa acanalada galvanizada gris (base ~#6b7078).",
-  "Usuario: S5 = verde medio."
+  "Usuario: S5 = verde medio.",
+  "Usuario: las 4 casas del modulo comparten paredes y rodean un patio central con UN solo pasillo (~3 m) entre dos casas; el lado del pasillo no esta confirmado."
  ],
  "facade_details": {
   "evidence_level": "analogía",
@@ -362,7 +363,7 @@
    "curtains": "cortinas blancas en ventanas laterales (foto-004/007)",
    "size_m": {
     "frontal_grande": [
-     2.0,
+     2,
      1.2
     ],
     "lateral": [
@@ -371,7 +372,7 @@
     ]
    },
    "sill_height_m": {
-    "value": 1.0,
+    "value": 1,
     "range": [
      0.9,
      1.1
@@ -442,10 +443,10 @@
    "how": "foto-003: alero a ~225 px sobre el suelo / 87 px/m"
   },
   "ridge_height_m": {
-   "value": 5.0,
+   "value": 5,
    "range": [
     4.2,
-    6.0
+    6
    ],
    "unit": "m",
    "how": "estimado de 003/004 con pendiente 30 deg y d=7 m; tentativo"
@@ -468,9 +469,20 @@
  "wings_fit": {
   "method": "rectángulos rotados dibujados sobre bosque.png (library/aerial/casas-overlay.png, no versionado) y ajustados a ojo con zoom 4x",
   "tolerance_m": 2.5,
-  "note": "rot_deg medido en px con y hacia abajo: eje w = (cos rot, sin rot); el caballete corre a lo largo de w"
+  "note": "rot_deg medido en px con y hacia abajo: eje w = (cos rot, sin rot); el caballete corre a lo largo de w",
+  "shared_walls": "alas reajustadas (scripts/fit-modules.mjs) en molinete de 23.0 m de lado: casas contiguas comparten muro y techo, pasillo de 3 m; medidas originales desplazadas <= unos metros"
  },
  "photo_evidence": [
   "S5: verde medio #3a8450 visto a ~28 m (tentativo)"
- ]
+ ],
+ "passage": {
+  "side": "O",
+  "between": [
+   "ala O",
+   "ala N"
+  ],
+  "width_m": 3,
+  "inferred": true,
+  "how": "inferido: lado cuyo hueco mira a la calle principal mas cercana (aro/cruce); el usuario no lo confirmo"
+ }
 }

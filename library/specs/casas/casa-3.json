@@ -67,17 +67,17 @@
   {
    "name": "ala N",
    "center_px": [
-    1703,
-    511
+    1710.7,
+    513.7
    ],
-   "w_m": 11,
+   "w_m": 13.5,
    "d_m": 7.5,
    "rot_deg": 35,
    "ridge_bearing_deg": 125,
    "ridge_dir": "caballete a lo largo de w, rumbo SE-NO (125 deg desde el N, eje sin sentido)",
    "note": "",
    "tentative": true,
-   "fit_residual_m_approx": 1.0,
+   "fit_residual_m_approx": 1,
    "shed_roof": {
     "high_side_bearing_deg": 0,
     "high_wall_m": 5.25,
@@ -88,47 +88,47 @@
   {
    "name": "ala E",
    "center_px": [
-    1750,
-    561
+    1747.7,
+    560.8
    ],
-   "w_m": 11,
+   "w_m": 14,
    "d_m": 8,
-   "rot_deg": 35,
+   "rot_deg": -55,
    "ridge_bearing_deg": 125,
    "ridge_dir": "caballete a lo largo de w, rumbo SE-NO (125 deg desde el N, eje sin sentido)",
    "note": "",
    "tentative": true,
-   "fit_residual_m_approx": 1.0
+   "fit_residual_m_approx": 1
   },
   {
    "name": "ala S",
    "center_px": [
-    1707,
-    602
+    1708.3,
+    603.1
    ],
-   "w_m": 10,
+   "w_m": 11,
    "d_m": 7.5,
    "rot_deg": 35,
    "ridge_bearing_deg": 125,
    "ridge_dir": "caballete a lo largo de w, rumbo SE-NO (125 deg desde el N, eje sin sentido)",
    "note": "",
    "tentative": true,
-   "fit_residual_m_approx": 1.0
+   "fit_residual_m_approx": 1
   },
   {
    "name": "ala O",
    "center_px": [
-    1667,
-    552
+    1664.7,
+    551.5
    ],
-   "w_m": 12,
+   "w_m": 14,
    "d_m": 7.5,
-   "rot_deg": 35,
+   "rot_deg": -55,
    "ridge_bearing_deg": 125,
    "ridge_dir": "caballete a lo largo de w, rumbo SE-NO (125 deg desde el N, eje sin sentido)",
    "note": "",
    "tentative": true,
-   "fit_residual_m_approx": 1.0
+   "fit_residual_m_approx": 1
   }
  ],
  "footprint_m": {
@@ -189,7 +189,7 @@
    "value": 2.6,
    "range": [
     2.4,
-    3.0
+    3
    ],
    "unit": "m",
    "how": "puerta ~2 m en 003; alero ~1,3 puertas"
@@ -289,7 +289,8 @@
   "Usuario: casa 3 es naranja claro (S3).",
   "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta.",
   "Usuario: todas las casas tienen el mismo techo, chapa acanalada galvanizada gris (base ~#6b7078).",
-  "Usuario: los caños finos sobre los techos son tiros balanceados de estufas (no chimeneas); se modelan como tubos cortos de ~0,6 m. Posición en el techo aproximada (ala por la estación de la foto)."
+  "Usuario: los caños finos sobre los techos son tiros balanceados de estufas (no chimeneas); se modelan como tubos cortos de ~0,6 m. Posición en el techo aproximada (ala por la estación de la foto).",
+  "Usuario: las 4 casas del modulo comparten paredes y rodean un patio central con UN solo pasillo (~3 m) entre dos casas; el lado del pasillo no esta confirmado."
  ],
  "module_confirmed_by_user": true,
  "facade_details": {
@@ -393,7 +394,7 @@
    "curtains": "cortinas blancas en ventanas laterales (foto-004/007)",
    "size_m": {
     "frontal_grande": [
-     2.0,
+     2,
      1.2
     ],
     "lateral": [
@@ -402,7 +403,7 @@
     ]
    },
    "sill_height_m": {
-    "value": 1.0,
+    "value": 1,
     "range": [
      0.9,
      1.1
@@ -473,10 +474,10 @@
    "how": "foto-003: alero a ~225 px sobre el suelo / 87 px/m"
   },
   "ridge_height_m": {
-   "value": 5.0,
+   "value": 5,
    "range": [
     4.2,
-    6.0
+    6
    ],
    "unit": "m",
    "how": "estimado de 003/004 con pendiente 30 deg y d=7 m; tentativo"
@@ -498,8 +499,9 @@
  },
  "wings_fit": {
   "method": "rectángulos rotados dibujados sobre bosque.png (library/aerial/casas-overlay.png, no versionado) y ajustados a ojo con zoom 4x",
-  "tolerance_m": 1.0,
-  "note": "rot_deg medido en px con y hacia abajo: eje w = (cos rot, sin rot); el caballete corre a lo largo de w"
+  "tolerance_m": 1,
+  "note": "rot_deg medido en px con y hacia abajo: eje w = (cos rot, sin rot); el caballete corre a lo largo de w",
+  "shared_walls": "alas reajustadas (scripts/fit-modules.mjs) en molinete de 21.5 m de lado: casas contiguas comparten muro y techo, pasillo de 3 m; medidas originales desplazadas <= unos metros"
  },
  "photo_evidence": [
   "S3: dos tonos (naranja #e08a2a y crema #e8c080); frontones 35-40°; muro norte ciego ~5 m (E05-S); caños sobre el techo NO modelados (pregunta pendiente)"
@@ -512,5 +514,15 @@
    "cap_hex": "#b3261e",
    "tentative": true
   }
- ]
+ ],
+ "passage": {
+  "side": "SO",
+  "between": [
+   "ala S",
+   "ala O"
+  ],
+  "width_m": 3,
+  "inferred": true,
+  "how": "inferido: lado cuyo hueco mira a la calle principal mas cercana (aro/cruce); el usuario no lo confirmo"
+ }
 }
