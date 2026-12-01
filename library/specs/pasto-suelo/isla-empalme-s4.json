@@ -9,7 +9,7 @@
   {"photo": "E09-N", "region": "al fondo, a ~20-25 m", "note": "la misma isla vista desde el sur (confirma que el GPS de E08 era erróneo)"}
  ],
  "unknown": ["forma exacta (triangular vs elíptica)", "posición ±4 m (triangulada desde la posición planificada de E08)", "si el abeto azul es joven o viejo (5 m, copa 3,5-4 m)"],
- "placement": {"px": [1682, 700], "rot_deg": 20, "note": "rot_deg: eje largo respecto del norte, horario"},
+ "placement": {"px": [1678, 672], "rot_deg": 10, "note": "rot_deg: eje largo respecto del norte, horario"},
  "size_m": {"length": 8, "width": 5},
  "height_cm": 8,
  "colors_hex": ["#6b8f3c", "#7a9a45"],
