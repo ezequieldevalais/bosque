@@ -71,10 +71,9 @@
    "unit": "deg",
    "how": "foto-007 tentativo"
   },
-  "material": "chapa acanalada oscura",
+  "material": "chapa acanalada galvanizada gris",
   "color_hex": [
-   "#8d949a",
-   "#a3aab0"
+   "#6b7078"
   ],
   "overhang_m": {
    "value": 0.5,
@@ -170,7 +169,8 @@
  "same_as": "casa-2",
  "module_confirmed_by_user": true,
  "user_facts": [
-  "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta."
+  "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta.",
+  "Usuario: todas las casas tienen el mismo techo, chapa acanalada galvanizada gris (base ~#6b7078)."
  ],
  "photo_evidence": [
   "S1 galvanizado gris claro (E07-N, E05-O, E06-O)"

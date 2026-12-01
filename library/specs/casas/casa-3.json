@@ -172,10 +172,9 @@
    "unit": "deg",
    "how": "fotos de estación: frontones/faldones de 35-40° (el usuario había dicho ~30° para el techo principal: pregunta pendiente)"
   },
-  "material": "chapa acanalada",
+  "material": "chapa acanalada galvanizada gris",
   "color_hex": [
-   "#44474d",
-   "#33363b"
+   "#6b7078"
   ],
   "overhang_m": {
    "value": 0.5,
@@ -288,7 +287,9 @@
  "houses_in_module": 4,
  "user_facts": [
   "Usuario: casa 3 es naranja claro (S3).",
-  "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta."
+  "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta.",
+  "Usuario: todas las casas tienen el mismo techo, chapa acanalada galvanizada gris (base ~#6b7078).",
+  "Usuario: los caños finos sobre los techos son tiros balanceados de estufas (no chimeneas); se modelan como tubos cortos de ~0,6 m. Posición en el techo aproximada (ala por la estación de la foto)."
  ],
  "module_confirmed_by_user": true,
  "facade_details": {
@@ -502,5 +503,14 @@
  },
  "photo_evidence": [
   "S3: dos tonos (naranja #e08a2a y crema #e8c080); frontones 35-40°; muro norte ciego ~5 m (E05-S); caños sobre el techo NO modelados (pregunta pendiente)"
+ ],
+ "balanced_flues": [
+  {
+   "wing": "ala O",
+   "u": 0.2,
+   "v": 0.25,
+   "cap_hex": "#b3261e",
+   "tentative": true
+  }
  ]
 }

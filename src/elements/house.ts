@@ -147,6 +147,13 @@ export function houseGeometry(spec: any, ctx: Ctx): BufferGeometry {
       }
     }
 
+    // balanced-flue stove outlets (user: NOT chimneys): short thin tube + cap on the roof slope
+    for (const f of (spec.balanced_flues ?? []).filter((q: any) => q.wing === wg.name)) {
+      const fx = f.u * w, fz = f.v * d, fy = eave + (d / 2 - Math.abs(fz)) * Math.tan(pitch);
+      add(new CylinderGeometry(0.04, 0.04, 0.6, 6), '#b5b8bb', T(fx, fy + 0.25, fz));
+      add(new CylinderGeometry(0.08, 0.06, 0.1, 6), f.cap_hex ?? '#8a8d90', T(fx, fy + 0.6, fz));
+    }
+
     // windows (spec size, dark frame, stone sill) on both long faces; nothing if the spec lists no windows
     if (win) {
       const n = Math.max(1, Math.floor(w / 4.5));

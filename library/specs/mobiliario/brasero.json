@@ -1,0 +1,92 @@
+{
+ "id": "brasero",
+ "type": "mobiliario",
+ "name": "Brasero / fogón oxidado",
+ "status": "tentative",
+ "confidence": 0.35,
+ "category": "braseros",
+ "removable": true,
+ "sources": [
+  {
+   "photo": "E05-E",
+   "region": "ver notas de la estación",
+   "note": "brasero/fogón oxidado con taburete a ~9 m"
+  },
+  {
+   "photo": "E05-O",
+   "region": "ver notas de la estación",
+   "note": "brasero con parrilla oxidado frente a S2 a ~25 m"
+  }
+ ],
+ "unknown": [
+  "posiciones ±6 m / ±12 m"
+ ],
+ "placement": {
+  "items": [
+   {
+    "id": "brasero-s2-s3",
+    "px": [
+     1729,
+     476
+    ]
+   },
+   {
+    "id": "brasero-s2",
+    "px": [
+     1550,
+     464
+    ]
+   }
+  ]
+ },
+ "model_parts": [
+  {
+   "shape": "cyl",
+   "size": [
+    0.4,
+    0.5
+   ],
+   "at": [
+    0,
+    0.45,
+    0
+   ],
+   "color": "#7a4a2a"
+  },
+  {
+   "shape": "cyl",
+   "size": [
+    0.04,
+    0.25
+   ],
+   "at": [
+    0.3,
+    0.12,
+    0.3
+   ],
+   "color": "#4a3a2a"
+  },
+  {
+   "shape": "cyl",
+   "size": [
+    0.04,
+    0.25
+   ],
+   "at": [
+    -0.3,
+    0.12,
+    -0.3
+   ],
+   "color": "#4a3a2a"
+  }
+ ],
+ "render_hints": {
+  "technique": "mesh por item (removible por id)",
+  "lod": [],
+  "triangle_budget": 200,
+  "variations": 1
+ },
+ "user_facts": [
+  "Usuario: objeto no fijo -> removible (registro `removibles`, tecla R)."
+ ]
+}

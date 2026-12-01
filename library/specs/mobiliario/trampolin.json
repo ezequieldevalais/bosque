@@ -1,0 +1,219 @@
+{
+ "id": "trampolin",
+ "type": "mobiliario",
+ "name": "Trampolín redondo con postes (red no modelada)",
+ "status": "tentative",
+ "confidence": 0.45,
+ "category": "juegos",
+ "removable": true,
+ "sources": [
+  {
+   "photo": "E06-E",
+   "region": "ver notas de la estación",
+   "note": "patio entre S3 y S4, ~3 m, red negra, postes azules"
+  },
+  {
+   "photo": "E07-E",
+   "region": "ver notas de la estación",
+   "note": "mismo trampolín"
+  },
+  {
+   "photo": "E08-N",
+   "region": "ver notas de la estación",
+   "note": "mismo, desde el oeste"
+  },
+  {
+   "photo": "E02-N",
+   "region": "ver notas de la estación",
+   "note": "patio oeste de S1"
+  },
+  {
+   "photo": "E09-S",
+   "region": "ver notas de la estación",
+   "note": "patio de S5, postes azules"
+  }
+ ],
+ "unknown": [
+  "la red negra (cilindro de ~1,4 m) no se modela",
+  "posiciones ±5 m (triangulación por distancia estimada)"
+ ],
+ "placement": {
+  "items": [
+   {
+    "id": "trampolin-s3-s4",
+    "px": [
+     1743,
+     674
+    ]
+   },
+   {
+    "id": "trampolin-s1-oeste",
+    "px": [
+     1340,
+     475
+    ]
+   },
+   {
+    "id": "trampolin-s5",
+    "px": [
+     1690,
+     898
+    ]
+   }
+  ]
+ },
+ "model_parts": [
+  {
+   "shape": "cyl",
+   "size": [
+    1.5,
+    0.12
+   ],
+   "at": [
+    0,
+    0.8,
+    0
+   ],
+   "color": "#1a1a1a"
+  },
+  {
+   "shape": "cyl",
+   "size": [
+    1.55,
+    0.05
+   ],
+   "at": [
+    0,
+    0.72,
+    0
+   ],
+   "color": "#2a4a9a"
+  },
+  {
+   "shape": "cyl",
+   "size": [
+    0.035,
+    2.3
+   ],
+   "at": [
+    1.5,
+    1.15,
+    0.0
+   ],
+   "color": "#2a4a9a"
+  },
+  {
+   "shape": "cyl",
+   "size": [
+    0.035,
+    2.3
+   ],
+   "at": [
+    0.7500000000000002,
+    1.15,
+    1.299038105676658
+   ],
+   "color": "#2a4a9a"
+  },
+  {
+   "shape": "cyl",
+   "size": [
+    0.035,
+    2.3
+   ],
+   "at": [
+    -0.7499999999999998,
+    1.15,
+    1.299038105676658
+   ],
+   "color": "#2a4a9a"
+  },
+  {
+   "shape": "cyl",
+   "size": [
+    0.035,
+    2.3
+   ],
+   "at": [
+    -1.5,
+    1.15,
+    1.8369701987210297e-16
+   ],
+   "color": "#2a4a9a"
+  },
+  {
+   "shape": "cyl",
+   "size": [
+    0.035,
+    2.3
+   ],
+   "at": [
+    -0.7500000000000007,
+    1.15,
+    -1.2990381056766576
+   ],
+   "color": "#2a4a9a"
+  },
+  {
+   "shape": "cyl",
+   "size": [
+    0.035,
+    2.3
+   ],
+   "at": [
+    0.7500000000000002,
+    1.15,
+    -1.299038105676658
+   ],
+   "color": "#2a4a9a"
+  },
+  {
+   "shape": "cyl",
+   "size": [
+    0.05,
+    0.8
+   ],
+   "at": [
+    1.0530990742684472,
+    0.4,
+    0.5753106463250436
+   ],
+   "color": "#555555"
+  },
+  {
+   "shape": "cyl",
+   "size": [
+    0.05,
+    0.8
+   ],
+   "at": [
+    -1.0282665040427368,
+    0.4,
+    0.618601646185757
+   ],
+   "color": "#555555"
+  },
+  {
+   "shape": "cyl",
+   "size": [
+    0.05,
+    0.8
+   ],
+   "at": [
+    -0.014866396155468671,
+    0.4,
+    -1.199907909076921
+   ],
+   "color": "#555555"
+  }
+ ],
+ "render_hints": {
+  "technique": "mesh por item (removible por id)",
+  "lod": [],
+  "triangle_budget": 200,
+  "variations": 1
+ },
+ "user_facts": [
+  "Usuario: objeto no fijo -> removible (registro `removibles`, tecla R)."
+ ]
+}

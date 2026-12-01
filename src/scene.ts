@@ -6,7 +6,8 @@ import { pushOut, type Box, type House } from './houses';
 import { buildHouse, wingsOf } from './elements/house';
 import { specsOf } from './elements/specs';
 import { buildGrass } from './elements/grass';
-import { buildPoles } from './elements/furniture';
+import { Removibles } from './elements/removibles';
+import { buildPoles, buildProps } from './elements/furniture';
 import { buildRoads, roadSamples, withClosedRings } from './elements/road';
 import { buildStones, placeStones } from './elements/stones';
 import { sampleDem, type Dem } from './dem';
@@ -49,6 +50,9 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   if (isla) { scene.add(islandMesh(isla, c, ground)); scene.add(buildStones(islandStones(isla, c), ground)); }
   const poste = specsOf('mobiliario')['poste-baliza-luz'];
   if (poste && camino) scene.add(buildPoles(poste, camino, c, ground));
+  const removibles = new Removibles(); // user: games / tables / benches / braziers / road signs can be removed (R toggles all)
+  for (const sp of Object.values(specsOf('mobiliario'))) if (sp.placement?.items) buildProps(sp, c, ground).forEach((p) => (sp.removable === false ? scene.add(p.obj) : removibles.add(p.id, p.category, p.obj)));
+  scene.add(removibles.group);
   const colliders: Box[] = casas.flatMap((s) => wingsOf(s, c));
 
   // labels (toggle with L): "módulo · casa"
@@ -94,7 +98,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   const keys = new Set<string>();
   let walking = false;
   const hud = document.getElementById('hud')!;
-  const setHud = () => (hud.textContent = walking ? 'caminata: WASD · Shift correr · mouse mirar · F/Esc salir' : 'F: caminar · T: cenital · G: grilla · L: etiquetas');
+  const setHud = () => (hud.textContent = walking ? 'caminata: WASD · Shift correr · mouse mirar · F/Esc salir' : 'F: caminar · T: cenital · G: grilla · L: etiquetas · R: objetos removibles');
 
   const startWalk = () => {
     walking = true; orbit.enabled = false; cam = persp;
@@ -133,6 +137,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
     const k = e.key.toLowerCase();
     keys.add(k);
     if (k === 'g') grid.visible = !grid.visible;
+    if (k === 'r') removibles.toggle();
     if (k === 'l') labels.forEach((l) => (l.visible = !l.visible));
     if (k === 't' && !walking) { cam = cam === persp ? ortho : persp; orbit.enabled = cam === persp; }
     if (k === 'p' && photos.length) goPhoto(photoIdx + 1 < photos.length ? photoIdx + 1 : -1);
@@ -140,7 +145,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   });
   addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
 
-  (window as any).__bosque = { renderer, scene, goPhoto, photos: () => photos }; // debugging / capture helper
+  (window as any).__bosque = { renderer, scene, removibles, goPhoto, photos: () => photos }; // debugging / capture helper
   let last = performance.now();
   renderer.setAnimationLoop((now) => {
     const dt = Math.min((now - last) / 1000, 0.1); last = now;

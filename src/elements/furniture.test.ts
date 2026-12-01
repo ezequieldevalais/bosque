@@ -13,3 +13,11 @@ it('post is 1.2 m tall', () => {
   const g = poleGeometry({ dimensions_m: { height: { value: 1.2 }, diameter: { value: 0.18 } } }); g.computeBoundingBox();
   expect(g.boundingBox!.max.y).toBeGreaterThan(1.2); expect(g.boundingBox!.max.y).toBeLessThan(1.4);
 });
+
+import { propGeometry } from './furniture';
+it('prop geometry merges its model parts', () => {
+  const g = propGeometry({ model_parts: [{ shape: 'box', size: [1, 1, 1], at: [0, 0.5, 0], color: '#ffffff' }, { shape: 'cyl', size: [0.1, 1], at: [0, 1, 0], color: '#000000', rot_z_deg: 45 }] });
+  g.computeBoundingBox();
+  expect(g.boundingBox!.min.y).toBeGreaterThanOrEqual(-0.01);
+  expect(g.getAttribute('color').count).toBe(g.getAttribute('position').count);
+});

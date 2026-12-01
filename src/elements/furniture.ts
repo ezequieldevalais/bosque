@@ -1,6 +1,6 @@
-import { BufferGeometry, BoxGeometry, Color, CylinderGeometry, Float32BufferAttribute, InstancedMesh, Matrix4, MeshLambertMaterial, SphereGeometry, Quaternion, Vector3 } from 'three';
+import { BufferGeometry, BoxGeometry, Color, CylinderGeometry, Float32BufferAttribute, InstancedMesh, Matrix4, Mesh, MeshLambertMaterial, SphereGeometry, Quaternion, Vector3 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import type { Calibration } from '../geo';
+import { pxToLocal, type Calibration } from '../geo';
 import { asLines, runs } from './polyline';
 import { num } from './specs';
 import { widthFn } from './road';
@@ -40,4 +40,29 @@ export function buildPoles(spec: any, road: any, c: Calibration, ground: (x: num
   pts.forEach(([x, z], i) => { m.compose(new Vector3(x, ground(x, z), z), new Quaternion(), new Vector3(1, 1, 1)); im.setMatrixAt(i, m); });
   im.name = spec.id;
   return im;
+}
+
+/** Generic prop (spec.model_parts: box / cyl) -> one vertex-colored geometry at the origin. */
+export function propGeometry(spec: any): BufferGeometry {
+  const parts = (spec.model_parts ?? []).map((p: any) => {
+    const g = p.shape === 'box' ? new BoxGeometry(...(p.size as [number, number, number])) : new CylinderGeometry(p.size[0], p.size[0], p.size[1], 10);
+    g.rotateZ(((p.rot_z_deg ?? 0) * Math.PI) / 180); g.translate(...(p.at as [number, number, number]));
+    const ng = g.toNonIndexed(); ng.deleteAttribute('uv');
+    const col = new Color(p.color), a: number[] = [];
+    for (let i = 0; i < ng.getAttribute('position').count; i++) a.push(col.r, col.g, col.b);
+    ng.setAttribute('color', new Float32BufferAttribute(a, 3));
+    return ng;
+  });
+  return mergeGeometries(parts)!;
+}
+
+const propMat = new MeshLambertMaterial({ vertexColors: true });
+/** One Mesh per item (own id, shared geometry/material) so each can be removed. */
+export function buildProps(spec: any, c: Calibration, ground: (x: number, z: number) => number): { id: string; category: string; obj: Mesh }[] {
+  const g = propGeometry(spec);
+  return (spec.placement.items as any[]).map((it) => {
+    const [x, z] = pxToLocal(c, it.px), m = new Mesh(g, propMat);
+    m.position.set(x, ground(x, z), z); m.rotation.y = ((it.rot_deg ?? 0) * Math.PI) / 180; m.name = it.id;
+    return { id: it.id, category: spec.category, obj: m };
+  });
 }

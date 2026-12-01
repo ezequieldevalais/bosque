@@ -141,10 +141,9 @@
    "unit": "deg",
    "how": "fotos 003/004/007: pendiente moderada, frontones ~60-65° de ángulo en cumbrera"
   },
-  "material": "chapa acanalada",
+  "material": "chapa acanalada galvanizada gris",
   "color_hex": [
-   "#44474d",
-   "#33363b"
+   "#6b7078"
   ],
   "overhang_m": {
    "value": 0.5,
@@ -259,7 +258,9 @@
  "houses_in_module": 4,
  "user_facts": [
   "Usuario cree que casa 5 es verde (por satelital); sin confirmar.",
-  "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta."
+  "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta.",
+  "Usuario: todas las casas tienen el mismo techo, chapa acanalada galvanizada gris (base ~#6b7078).",
+  "Usuario: S5 = verde medio."
  ],
  "facade_details": {
   "evidence_level": "analogía",

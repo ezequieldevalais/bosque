@@ -1,0 +1,95 @@
+{
+ "id": "mesa-hierro",
+ "type": "mobiliario",
+ "name": "Mesa redonda de hierro con 2 sillas",
+ "status": "tentative",
+ "confidence": 0.45,
+ "category": "mesas",
+ "removable": true,
+ "sources": [
+  {
+   "photo": "E08-S",
+   "region": "ver notas de la estación",
+   "note": "mesa redonda de hierro con 2 sillas en el césped, a ~10 m"
+  }
+ ],
+ "unknown": [
+  "posición ±5 m"
+ ],
+ "placement": {
+  "items": [
+   {
+    "id": "mesa-hierro-s4-sur",
+    "px": [
+     1712,
+     789
+    ]
+   }
+  ]
+ },
+ "model_parts": [
+  {
+   "shape": "cyl",
+   "size": [
+    0.45,
+    0.04
+   ],
+   "at": [
+    0,
+    0.75,
+    0
+   ],
+   "color": "#3a3a3a"
+  },
+  {
+   "shape": "cyl",
+   "size": [
+    0.04,
+    0.75
+   ],
+   "at": [
+    0,
+    0.37,
+    0
+   ],
+   "color": "#3a3a3a"
+  },
+  {
+   "shape": "box",
+   "size": [
+    0.4,
+    0.04,
+    0.4
+   ],
+   "at": [
+    -0.8,
+    0.45,
+    0
+   ],
+   "color": "#3a3a3a"
+  },
+  {
+   "shape": "box",
+   "size": [
+    0.4,
+    0.04,
+    0.4
+   ],
+   "at": [
+    0.8,
+    0.45,
+    0
+   ],
+   "color": "#3a3a3a"
+  }
+ ],
+ "render_hints": {
+  "technique": "mesh por item (removible por id)",
+  "lod": [],
+  "triangle_budget": 200,
+  "variations": 1
+ },
+ "user_facts": [
+  "Usuario: objeto no fijo -> removible (registro `removibles`, tecla R)."
+ ]
+}

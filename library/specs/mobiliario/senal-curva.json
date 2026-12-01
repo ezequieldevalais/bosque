@@ -1,0 +1,88 @@
+{
+ "id": "senal-curva",
+ "type": "mobiliario",
+ "name": "Señal vial de curva (rombo amarillo)",
+ "status": "tentative",
+ "confidence": 0.45,
+ "category": "señales-viales",
+ "removable": true,
+ "sources": [
+  {
+   "photo": "E06-N",
+   "region": "ver notas de la estación",
+   "note": "señales de curva izquierda y derecha (rombos amarillos) a 12-14 m"
+  },
+  {
+   "photo": "E07-N",
+   "region": "ver notas de la estación",
+   "note": "vistas a ~35 m"
+  },
+  {
+   "photo": "E08-N",
+   "region": "ver notas de la estación",
+   "note": "vista a ~40 m"
+  }
+ ],
+ "unknown": [
+  "se excluyen los carteles de contramano (el usuario pidió sacarlos)",
+  "el pictograma de la curva no se modela",
+  "posición ±5 m"
+ ],
+ "placement": {
+  "items": [
+   {
+    "id": "senal-curva-izq",
+    "px": [
+     1612,
+     611
+    ]
+   },
+   {
+    "id": "senal-curva-der",
+    "px": [
+     1654,
+     590
+    ]
+   }
+  ]
+ },
+ "model_parts": [
+  {
+   "shape": "cyl",
+   "size": [
+    0.04,
+    2.2
+   ],
+   "at": [
+    0,
+    1.1,
+    0
+   ],
+   "color": "#8a8d90"
+  },
+  {
+   "shape": "box",
+   "size": [
+    0.6,
+    0.6,
+    0.03
+   ],
+   "at": [
+    0,
+    2.0,
+    0.04
+   ],
+   "color": "#f2c200",
+   "rot_z_deg": 45
+  }
+ ],
+ "render_hints": {
+  "technique": "mesh por item (removible por id)",
+  "lod": [],
+  "triangle_budget": 200,
+  "variations": 1
+ },
+ "user_facts": [
+  "Usuario: objeto no fijo -> removible (registro `removibles`, tecla R)."
+ ]
+}

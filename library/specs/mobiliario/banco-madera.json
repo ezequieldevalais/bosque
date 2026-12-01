@@ -1,0 +1,109 @@
+{
+ "id": "banco-madera",
+ "type": "mobiliario",
+ "name": "Banco de madera clara con respaldo",
+ "status": "tentative",
+ "confidence": 0.35,
+ "category": "bancos",
+ "removable": true,
+ "sources": [
+  {
+   "photo": "E04-S",
+   "region": "ver notas de la estación",
+   "note": "banco de madera clara con respaldo a ~6 m"
+  },
+  {
+   "photo": "E05-N",
+   "region": "ver notas de la estación",
+   "note": "banco/silla de madera pintada naranja a ~3 m"
+  }
+ ],
+ "unknown": [
+  "el de E05-N es naranja y más chico: aquí se usa el mismo modelo"
+ ],
+ "placement": {
+  "items": [
+   {
+    "id": "banco-ne-s2",
+    "px": [
+     1625,
+     387
+    ]
+   },
+   {
+    "id": "banco-entre-s2-s3",
+    "px": [
+     1691,
+     450
+    ]
+   }
+  ]
+ },
+ "model_parts": [
+  {
+   "shape": "box",
+   "size": [
+    1.5,
+    0.06,
+    0.45
+   ],
+   "at": [
+    0,
+    0.45,
+    0
+   ],
+   "color": "#d1b07a"
+  },
+  {
+   "shape": "box",
+   "size": [
+    1.5,
+    0.4,
+    0.05
+   ],
+   "at": [
+    0,
+    0.75,
+    -0.22
+   ],
+   "color": "#d1b07a"
+  },
+  {
+   "shape": "box",
+   "size": [
+    0.08,
+    0.45,
+    0.4
+   ],
+   "at": [
+    -0.65,
+    0.22,
+    0
+   ],
+   "color": "#8a6540"
+  },
+  {
+   "shape": "box",
+   "size": [
+    0.08,
+    0.45,
+    0.4
+   ],
+   "at": [
+    0.65,
+    0.22,
+    0
+   ],
+   "color": "#8a6540"
+  }
+ ],
+ "render_hints": {
+  "technique": "mesh por item (removible por id)",
+  "lod": [],
+  "triangle_budget": 200,
+  "variations": 1
+ },
+ "user_facts": [
+  "Usuario: objeto no fijo -> removible (registro `removibles`, tecla R)."
+ ]
+}

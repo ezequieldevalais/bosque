@@ -50,3 +50,11 @@ it('shed (one-slope) wing: high wall reaches high_wall_m on the requested side o
   expect(hiWest).toBeGreaterThan(0);
   expect(hiEast).toBe(0);
 });
+
+it('balanced flue adds a thin tube above the roof of its wing only', () => {
+  const base = { ...spec, wings: [{ name: 'a', center_px: [50, 50], w_m: 12, d_m: 6, rot_deg: 0 }] };
+  const n0 = houseGeometry(base, ctx).getAttribute('position').count;
+  const n1 = houseGeometry({ ...base, balanced_flues: [{ wing: 'a', u: 0.2, v: 0.25 }] }, ctx).getAttribute('position').count;
+  const n2 = houseGeometry({ ...base, balanced_flues: [{ wing: 'otra', u: 0.2, v: 0.25 }] }, ctx).getAttribute('position').count;
+  expect(n1).toBeGreaterThan(n0); expect(n2).toBe(n0);
+});

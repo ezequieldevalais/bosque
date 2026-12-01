@@ -147,9 +147,8 @@
  "walls": {
   "material": "revoque grueso (por analogía con mi casa y foto-007)",
   "color_hex": [
-   "#7a1f1f",
-   "#8a2a26",
-   "#b04a3a"
+   "#8e2a26",
+   "#7a1f1f"
   ],
   "texture": "no visible; asumida rugosa como mi casa"
  },
@@ -164,10 +163,9 @@
    "unit": "deg",
    "how": "fotos de estación: frontones/faldones de 35-40° (el usuario había dicho ~30° para el techo principal: pregunta pendiente)"
   },
-  "material": "chapa acanalada",
+  "material": "chapa acanalada galvanizada gris",
   "color_hex": [
-   "#44474d",
-   "#33363b"
+   "#6b7078"
   ],
   "overhang_m": {
    "value": 0.5,
@@ -280,7 +278,10 @@
  "houses_in_module": 4,
  "user_facts": [
   "Usuario: casa 1 es roja (S2). Cada marcador del mapa es un módulo de 4 casas.",
-  "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta."
+  "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta.",
+  "Usuario: todas las casas tienen el mismo techo, chapa acanalada galvanizada gris (base ~#6b7078).",
+  "Usuario: los caños finos sobre los techos son tiros balanceados de estufas (no chimeneas); se modelan como tubos cortos de ~0,6 m. Posición en el techo aproximada (ala por la estación de la foto).",
+  "Usuario: S2 = rojo oscuro (extremo oscuro #8e2a26, no el vivo #c22b1c)."
  ],
  "module_confirmed_by_user": true,
  "facade_details": {
@@ -495,5 +496,21 @@
  },
  "photo_evidence": [
   "S2: techo gris carbón; frontones 35-40°; muro este ciego de ~6 m con cubierta de una agua (E04-S); zócalo más gris que rojizo (sin aplicar: el usuario dijo laja rojiza en todas)"
+ ],
+ "balanced_flues": [
+  {
+   "wing": "ala NE",
+   "u": 0.15,
+   "v": 0.25,
+   "cap_hex": null,
+   "tentative": true
+  },
+  {
+   "wing": "ala S",
+   "u": -0.2,
+   "v": 0.25,
+   "cap_hex": null,
+   "tentative": true
+  }
  ]
 }

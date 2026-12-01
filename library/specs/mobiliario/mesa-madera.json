@@ -1,0 +1,112 @@
+{
+ "id": "mesa-madera",
+ "type": "mobiliario",
+ "name": "Mesa de madera con sillas plegables",
+ "status": "tentative",
+ "confidence": 0.35,
+ "category": "mesas",
+ "removable": true,
+ "sources": [
+  {
+   "photo": "E01-E",
+   "region": "ver notas de la estación",
+   "note": "mesa y sillas plegables de madera en el patio, a ~25 m"
+  }
+ ],
+ "unknown": [
+  "sillas no modeladas",
+  "posición ±8 m (distancia estimada 25 m)"
+ ],
+ "placement": {
+  "items": [
+   {
+    "id": "mesa-madera-s2-s3",
+    "px": [
+     1659,
+     532
+    ]
+   }
+  ]
+ },
+ "model_parts": [
+  {
+   "shape": "box",
+   "size": [
+    1.8,
+    0.06,
+    0.9
+   ],
+   "at": [
+    0,
+    0.75,
+    0
+   ],
+   "color": "#b98a55"
+  },
+  {
+   "shape": "box",
+   "size": [
+    0.08,
+    0.75,
+    0.08
+   ],
+   "at": [
+    -0.8,
+    0.37,
+    -0.38
+   ],
+   "color": "#8a6540"
+  },
+  {
+   "shape": "box",
+   "size": [
+    0.08,
+    0.75,
+    0.08
+   ],
+   "at": [
+    -0.8,
+    0.37,
+    0.38
+   ],
+   "color": "#8a6540"
+  },
+  {
+   "shape": "box",
+   "size": [
+    0.08,
+    0.75,
+    0.08
+   ],
+   "at": [
+    0.8,
+    0.37,
+    -0.38
+   ],
+   "color": "#8a6540"
+  },
+  {
+   "shape": "box",
+   "size": [
+    0.08,
+    0.75,
+    0.08
+   ],
+   "at": [
+    0.8,
+    0.37,
+    0.38
+   ],
+   "color": "#8a6540"
+  }
+ ],
+ "render_hints": {
+  "technique": "mesh por item (removible por id)",
+  "lod": [],
+  "triangle_budget": 200,
+  "variations": 1
+ },
+ "user_facts": [
+  "Usuario: objeto no fijo -> removible (registro `removibles`, tecla R)."
+ ]
+}

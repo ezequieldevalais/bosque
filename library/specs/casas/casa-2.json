@@ -173,10 +173,9 @@
    "unit": "deg",
    "how": "fotos 003/004/007: pendiente moderada, frontones ~60-65° de ángulo en cumbrera"
   },
-  "material": "chapa acanalada",
+  "material": "chapa acanalada galvanizada gris",
   "color_hex": [
-   "#8d949a",
-   "#a3aab0"
+   "#6b7078"
   ],
   "overhang_m": {
    "value": 0.5,
@@ -291,7 +290,9 @@
  "houses_in_module": 4,
  "user_facts": [
   "Usuario: casa 2 es verde (S1); es la casa verde de foto-007.",
-  "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta."
+  "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta.",
+  "Usuario: todas las casas tienen el mismo techo, chapa acanalada galvanizada gris (base ~#6b7078).",
+  "Usuario: los caños finos sobre los techos son tiros balanceados de estufas (no chimeneas); se modelan como tubos cortos de ~0,6 m. Posición en el techo aproximada (ala por la estación de la foto)."
  ],
  "module_confirmed_by_user": true,
  "facade_details": {
@@ -506,5 +507,14 @@
  },
  "photo_evidence": [
   "S1: chapa galvanizada gris claro; muro oeste ciego de ~5,5 m con cubierta de una agua (E02-E); zócalo más gris (sin aplicar)"
+ ],
+ "balanced_flues": [
+  {
+   "wing": "ala O",
+   "u": 0.2,
+   "v": 0.25,
+   "cap_hex": null,
+   "tentative": true
+  }
  ]
 }

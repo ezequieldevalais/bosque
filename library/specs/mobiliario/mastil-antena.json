@@ -1,0 +1,82 @@
+{
+ "id": "mastil-antena",
+ "type": "mobiliario",
+ "name": "Mástil de antena junto a S4",
+ "status": "tentative",
+ "confidence": 0.35,
+ "category": "fijos",
+ "removable": false,
+ "sources": [
+  {
+   "photo": "E06-E",
+   "region": "derecha",
+   "note": "mástil delgado ~9 m amarillo y blanco"
+  },
+  {
+   "photo": "E07-E",
+   "region": "sobre S4",
+   "note": "antena ~9 m"
+  }
+ ],
+ "unknown": [
+  "posición ±10 m (a 35 m de la estación; se ubica en el patio de S4)",
+  "tirantes/riendas no vistos"
+ ],
+ "dimensions_m": {
+  "height": {
+   "value": 9,
+   "range": [
+    8,
+    10
+   ],
+   "unit": "m",
+   "how": "comparado con el techo de S4 (~5 m)"
+  },
+  "diameter": 0.12
+ },
+ "placement": {
+  "items": [
+   {
+    "id": "mastil-s4",
+    "px": [
+     1773,
+     731
+    ]
+   }
+  ]
+ },
+ "model_parts": [
+  {
+   "shape": "cyl",
+   "size": [
+    0.06,
+    9
+   ],
+   "at": [
+    0,
+    4.5,
+    0
+   ],
+   "color": "#e8e6d8"
+  },
+  {
+   "shape": "cyl",
+   "size": [
+    0.065,
+    1.5
+   ],
+   "at": [
+    0,
+    1.5,
+    0
+   ],
+   "color": "#d4b020"
+  }
+ ],
+ "render_hints": {
+  "technique": "mesh",
+  "lod": [],
+  "triangle_budget": 60,
+  "variations": 1
+ }
+}
