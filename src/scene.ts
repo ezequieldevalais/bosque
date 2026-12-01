@@ -1,23 +1,47 @@
-import { ArrowHelper, Color, GridHelper, Mesh, MeshBasicMaterial, OrthographicCamera, PerspectiveCamera, Scene, SRGBColorSpace, TextureLoader, Vector3, WebGLRenderer } from 'three';
+import { ArrowHelper, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, GridHelper, HemisphereLight, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, OrthographicCamera, PerspectiveCamera, Scene, SRGBColorSpace, TextureLoader, Vector3, WebGLRenderer } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { PointerLockControls } from 'three/examples/jsm/controls/PointerLockControls.js';
 import { buildParcelGeometry } from './parcel';
+import { houseMesh, pushOut, type House } from './houses';
+import { sampleDem, type Dem } from './dem';
 import type { Calibration } from './geo';
-import type { Dem } from './dem';
+import type { Tree } from './trees';
 
-export function startScene(container: HTMLElement, c: Calibration, dem: Dem | undefined, textureUrl: string): void {
+const EYE = 1.7;
+
+export function startScene(container: HTMLElement, c: Calibration, dem: Dem | undefined, textureUrl: string, houses: House[], trees: Tree[]): void {
+  const ground = (x: number, z: number) => (dem ? sampleDem(dem, x, z) : 0);
   const renderer = new WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   container.appendChild(renderer.domElement);
 
   const scene = new Scene();
-  scene.background = new Color(0x111111);
+  scene.background = new Color(0x9fc3e8);
+  scene.add(new HemisphereLight(0xffffff, 0x445533, 1.6));
+  const sun = new DirectionalLight(0xfff2d6, 1.2);
+  sun.position.set(-100, 200, 80);
+  scene.add(sun);
 
   const tex = new TextureLoader().load(textureUrl);
   tex.colorSpace = SRGBColorSpace;
   tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
   const geo = buildParcelGeometry(c, dem);
-  const mesh = new Mesh(geo, new MeshBasicMaterial({ map: tex })); // no lights: the photo already has shadows
-  scene.add(mesh);
+  scene.add(new Mesh(geo, new MeshBasicMaterial({ map: tex }))); // no lights: the photo already has shadows
+
+  houses.forEach((h) => scene.add(houseMesh(h, ground(h.x, h.z))));
+
+  // trees: one instanced trunk + one instanced crown (unit tree is 1 m tall, scaled to tree.h)
+  const trunkG: BufferGeometry = new CylinderGeometry(0.03, 0.04, 0.3, 6).translate(0, 0.15, 0);
+  const crownG: BufferGeometry = new ConeGeometry(0.2, 0.85, 8).translate(0, 0.575, 0);
+  const trunks = new InstancedMesh(trunkG, new MeshLambertMaterial({ color: 0x4a3626 }), trees.length);
+  const crowns = new InstancedMesh(crownG, new MeshLambertMaterial({ color: 0x2f5a3a }), trees.length);
+  const m = new Matrix4();
+  trees.forEach((t, i) => {
+    m.makeScale(t.h, t.h, t.h).setPosition(t.x, ground(t.x, t.z), t.z);
+    trunks.setMatrixAt(i, m);
+    crowns.setMatrixAt(i, m);
+  });
+  scene.add(trunks, crowns);
 
   geo.computeBoundingBox();
   const bb = geo.boundingBox!;
@@ -27,7 +51,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   scene.add(grid);
   scene.add(new ArrowHelper(new Vector3(0, 0, -1), new Vector3(center.x, bb.max.y + 2, bb.min.z - 20), 25, 0xff4040)); // north
 
-  const persp = new PerspectiveCamera(50, 1, 1, 5000);
+  const persp = new PerspectiveCamera(50, 1, 0.3, 5000);
   persp.position.set(center.x, center.y + 220, center.z + 260);
   const ortho = new OrthographicCamera(-1, 1, 1, -1, 1, 5000);
   ortho.position.set(center.x, 1000, center.z);
@@ -35,11 +59,25 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   ortho.lookAt(center);
   let cam: PerspectiveCamera | OrthographicCamera = persp;
 
-  const controls = new OrbitControls(persp, renderer.domElement);
-  controls.target.copy(center);
-  controls.maxPolarAngle = Math.PI / 2 - 0.05;
-  controls.minDistance = 5;
-  controls.maxDistance = 800;
+  const orbit = new OrbitControls(persp, renderer.domElement);
+  orbit.target.copy(center);
+  orbit.maxPolarAngle = Math.PI / 2 - 0.05;
+  orbit.minDistance = 5;
+  orbit.maxDistance = 800;
+  const look = new PointerLockControls(persp, renderer.domElement);
+  const keys = new Set<string>();
+  let walking = false;
+  const hud = document.getElementById('hud')!;
+  const setHud = () => (hud.textContent = walking ? 'caminata: WASD · Shift correr · mouse mirar · F/Esc salir' : 'F: caminar · T: cenital · G: grilla');
+
+  const startWalk = () => {
+    walking = true; orbit.enabled = false; cam = persp;
+    persp.position.set(center.x, ground(center.x, center.z) + EYE, center.z);
+    persp.rotation.set(0, 0, 0);
+    look.lock(); setHud();
+  };
+  const stopWalk = () => { walking = false; orbit.enabled = true; look.unlock(); persp.position.set(center.x, center.y + 220, center.z + 260); orbit.target.copy(center); setHud(); };
+  look.addEventListener('unlock', () => { if (walking) stopWalk(); });
 
   const resize = () => {
     const w = container.clientWidth, h = container.clientHeight, half = 200;
@@ -47,12 +85,29 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
     persp.aspect = w / h; persp.updateProjectionMatrix();
     ortho.left = -half * (w / h); ortho.right = half * (w / h); ortho.top = half; ortho.bottom = -half; ortho.updateProjectionMatrix();
   };
-  addEventListener('resize', resize); resize();
+  addEventListener('resize', resize); resize(); setHud();
 
   addEventListener('keydown', (e) => {
-    if (e.key === 'g') grid.visible = !grid.visible;
-    if (e.key === 't') { cam = cam === persp ? ortho : persp; controls.enabled = cam === persp; }
+    const k = e.key.toLowerCase();
+    keys.add(k);
+    if (k === 'g') grid.visible = !grid.visible;
+    if (k === 't' && !walking) { cam = cam === persp ? ortho : persp; orbit.enabled = cam === persp; }
+    if (k === 'f') (walking ? stopWalk : startWalk)();
   });
+  addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
 
-  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, cam); });
+  let last = performance.now();
+  renderer.setAnimationLoop((now) => {
+    const dt = Math.min((now - last) / 1000, 0.1); last = now;
+    if (walking) {
+      const v = (keys.has('shift') ? 6 : 2.5) * dt;
+      const fwd = (keys.has('w') ? 1 : 0) - (keys.has('s') ? 1 : 0), side = (keys.has('d') ? 1 : 0) - (keys.has('a') ? 1 : 0);
+      if (fwd) look.moveForward(fwd * v);
+      if (side) look.moveRight(side * v);
+      let { x, z } = persp.position;
+      for (const h of houses) [x, z] = pushOut(h, x, z, 0.4);
+      persp.position.set(x, ground(x, z) + EYE, z);
+    } else orbit.update();
+    renderer.render(scene, cam);
+  });
 }
