@@ -101,7 +101,7 @@
   "timber_color_hex": "#b07a4a"
  },
  "base": {
-  "material": "piedra clara (vista abajo a la derecha)",
+  "material": "laja rojiza (confirmado por el usuario: todas las casas)",
   "height_m": null,
   "color_hex": [
    "#b9b2a5"
@@ -155,7 +155,6 @@
    "frame_color_hex": "#2a2a2a"
   }
  ],
- "chimney": null,
  "extras": [
   "delante, tuyas/cipreses de follaje amarillo-dorado (no son parte de la casa)"
  ],
@@ -169,5 +168,8 @@
   "variations": 1
  },
  "same_as": "casa-2",
- "module_confirmed_by_user": true
+ "module_confirmed_by_user": true,
+ "user_facts": [
+  "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta."
+ ]
 }

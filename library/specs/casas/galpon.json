@@ -116,7 +116,6 @@
  "gables": null,
  "base": null,
  "openings": [],
- "chimney": null,
  "extras": [],
  "render_hints": {
   "technique": "mesh",

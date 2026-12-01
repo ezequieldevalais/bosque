@@ -106,5 +106,7 @@
   "alineación fina de postes y carteles",
   "no se asigna módulo a casas por este camino; el vínculo módulo-anillo viene de la posición de los marcadores de features.json"
  ],
- "status": "tentative"
+ "status": "tentative",
+ "closed": true,
+ "closed_note": "Usuario: todas las casas/módulos (S1–S6) tienen una calle que los rodea (anillo completo); el cierre fuera de lo visible es inferido."
 }

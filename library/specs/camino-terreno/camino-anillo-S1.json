@@ -158,5 +158,6 @@
   "alineación fina de postes y carteles",
   "no se asigna módulo a casas por este camino; el vínculo módulo-anillo viene de la posición de los marcadores de features.json"
  ],
- "status": "tentative"
+ "status": "tentative",
+ "closed": true
 }

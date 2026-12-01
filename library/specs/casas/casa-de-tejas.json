@@ -171,7 +171,6 @@
  "gables": null,
  "base": null,
  "openings": [],
- "chimney": null,
  "extras": [
   "aislada en el bosque, al O del conjunto",
   "entrada con piso de grava clara y camino de acceso curvo hacia el este"
@@ -186,7 +185,9 @@
   "variations": 1
  },
  "user_facts": [
-  "Usuario: paredes rojas igual que las otras rojas."
+  "Usuario: paredes rojas igual que las otras rojas.",
+  "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta.",
+  "Usuario: es UNA sola casa grande con anexos (no un módulo de 4 casas); no tiene calle que la rodee."
  ],
  "facade_details": {
   "evidence_level": "analogía",
@@ -210,7 +211,6 @@
   "canopies": "unknown",
   "gutters_downspouts": "unknown: no se ven canaletas ni bajadas en 003/004/007",
   "antennas": "unknown",
-  "chimney": "unknown",
   "windows": "unknown",
   "doors": "unknown",
   "openings_per_wing": [

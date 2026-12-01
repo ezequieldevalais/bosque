@@ -226,5 +226,8 @@
   "alineación fina de postes y carteles",
   "tramo ~(1790-1840,1200-1275) bajo copas: eje interpolado"
  ],
- "status": "tentative"
+ "status": "tentative",
+ "user_facts": [
+  "Usuario: el galpón no está sobre el camino."
+ ]
 }

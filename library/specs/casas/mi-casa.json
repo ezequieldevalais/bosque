@@ -186,7 +186,7 @@
   "timber_color_hex": "#8a4a2c"
  },
  "base": {
-  "material": "piedra laja rojiza en zócalo",
+  "material": "laja rojiza (confirmado por el usuario: todas las casas)",
   "height_m": {
    "value": 0.5,
    "range": [
@@ -274,19 +274,6 @@
    "frame_color_hex": "#222222"
   }
  ],
- "chimney": {
-  "kind": "caño metálico plateado, redondo, sobre faldón del ala derecha",
-  "diameter_m": {
-   "value": 0.25,
-   "range": [
-    0.2,
-    0.3
-   ],
-   "unit": "m",
-   "how": "foto-003"
-  },
-  "tentative": true
- },
  "extras": [
   "antena delgada sobre el techo izquierdo (foto-003)",
   "alero tipo marquesina de chapa sobre ventanal lateral",
@@ -304,7 +291,8 @@
  },
  "houses_in_module": 4,
  "user_facts": [
-  "Usuario: el módulo amarillo tiene 4 casas (los 4 'alas' del molinete son las 4 casas); sin medidas."
+  "Usuario: el módulo amarillo tiene 4 casas (los 4 'alas' del molinete son las 4 casas); sin medidas.",
+  "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta."
  ],
  "module_confirmed_by_user": true,
  "facade_details": {
@@ -403,7 +391,6 @@
   },
   "gutters_downspouts": "unknown: no se ven canaletas ni bajadas en 003/004/007",
   "antennas": "mi casa: mástil blanco fino sobre el techo izquierdo (~1 m sobre el faldón) en foto-003; antena menor en foto-004. Otras casas: unknown",
-  "chimney": "caño metálico plateado, redondo, ~0,25 m de diámetro, asoma sobre un faldón del ala derecha de foto-003 (solo confirmado en mi casa). Otras casas: unknown",
   "windows": {
    "frame_color_hex": "#2a2a2a",
    "frame": "marco oscuro (marrón-negro) de ~6 cm, hoja doble o fija con travesaño central, vidrio oscuro",
