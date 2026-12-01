@@ -7,7 +7,8 @@
    "name": "Camino de ripio",
    "detail": "grava gris con charcos, ancho ~4-5 m",
    "photos": [
-    "foto-004-camino-desde-mi-casa"
+    "foto-004-camino-desde-mi-casa",
+    "foto-007-camino-hacia-sureste"
    ],
    "confirmed": false
   },
@@ -18,7 +19,8 @@
    "detail": "piedras claras de 20-40 cm a lo largo del camino",
    "photos": [
     "foto-004-camino-desde-mi-casa",
-    "foto-006-parque-hacia-sur"
+    "foto-006-parque-hacia-sur",
+    "foto-007-camino-hacia-sureste"
    ],
    "confirmed": false
   },
@@ -57,7 +59,8 @@
    "name": "Coníferas verde oscuro de fondo (especie por definir)",
    "photos": [
     "foto-004-camino-desde-mi-casa",
-    "foto-006-parque-hacia-sur"
+    "foto-006-parque-hacia-sur",
+    "foto-007-camino-hacia-sureste"
    ],
    "confirmed": false
   },
@@ -138,6 +141,34 @@
    ],
    "confirmed": false,
    "detail": "~1,5 m"
+  },
+  {
+   "id": "casa-verde",
+   "category": "casa",
+   "name": "Casa verde (revoque verde oscuro, techo chapa oscura, frontón de madera)",
+   "photos": [
+    "foto-007-camino-hacia-sureste"
+   ],
+   "confirmed": false
+  },
+  {
+   "id": "conifera-dorada",
+   "category": "arbol",
+   "name": "Conífera de follaje amarillo-dorado (¿tuya/ciprés dorado?)",
+   "detail": "~1,5-2,5 m, forma columnar irregular",
+   "photos": [
+    "foto-007-camino-hacia-sureste"
+   ],
+   "confirmed": false
+  },
+  {
+   "id": "arbusto-redondo-verde",
+   "category": "planta",
+   "name": "Arbustos redondeados verdes bajos",
+   "photos": [
+    "foto-007-camino-hacia-sureste"
+   ],
+   "confirmed": false
   }
  ]
 }
