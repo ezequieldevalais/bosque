@@ -1,0 +1,130 @@
+{
+ "id": "galpon",
+ "type": "casas",
+ "name": "Galpón",
+ "status": "tentative",
+ "confidence": 0.25,
+ "module": "no aplica",
+ "sources": [
+  {
+   "photo": "aerial-005-cenital-alternativa",
+   "region": [
+    1600,
+    970,
+    1660,
+    1030
+   ],
+   "note": "franja rectangular rojiza/naranja de techo, junto al camino, entre casa 5 y el camino"
+  },
+  {
+   "photo": "oblicua-3d",
+   "region": "oblicua-3d: volumen bajo alargado de techo rojo-naranja",
+   "note": "aerial/oblicua-3d.png"
+  }
+ ],
+ "unknown": [
+  "material de pared y techo (el techo se ve rojo-naranja desde arriba: chapa pintada o teja, no se sabe)",
+  "altura, aberturas, puertas",
+  "uso"
+ ],
+ "placement": {
+  "px": [
+   1627,
+   994
+  ],
+  "rot_deg": 30,
+  "note": "rot_deg de features.json (aprox.; en el cenital las alas son ortogonales a ese rumbo)"
+ },
+ "wings": [
+  {
+   "name": "cuerpo único",
+   "center_px": [
+    1627,
+    994
+   ],
+   "w_m": 11,
+   "d_m": 5,
+   "rot_deg": 30,
+   "tentative": true
+  }
+ ],
+ "footprint_m": {
+  "overall": {
+   "w": {
+    "value": 11,
+    "range": [
+     9,
+     13
+    ],
+    "unit": "m",
+    "how": "cenital ~60x25 px"
+   },
+   "d": {
+    "value": 5,
+    "range": [
+     4,
+     6.5
+    ],
+    "unit": "m",
+    "how": "idem"
+   }
+  }
+ },
+ "walls": {
+  "material": "desconocido",
+  "color_hex": [
+   "#cfc6b5"
+  ],
+  "texture": "desconocida"
+ },
+ "roof": {
+  "type": "una o dos aguas, bajo",
+  "pitch_deg": {
+   "value": 15,
+   "range": [
+    8,
+    25
+   ],
+   "unit": "deg",
+   "how": "tentativo"
+  },
+  "material": "chapa o teja (desconocido)",
+  "color_hex": [
+   "#a0482e",
+   "#b85c3c"
+  ],
+  "overhang_m": null,
+  "eave_height_m": {
+   "value": 2.5,
+   "range": [
+    2,
+    3.2
+   ],
+   "unit": "m",
+   "how": "estimado"
+  },
+  "ridge_height_m": {
+   "value": 3.3,
+   "range": [
+    2.6,
+    4.2
+   ],
+   "unit": "m",
+   "how": "estimado"
+  }
+ },
+ "gables": null,
+ "base": null,
+ "openings": [],
+ "chimney": null,
+ "extras": [],
+ "render_hints": {
+  "technique": "mesh",
+  "lod": [
+   "volúmenes simples por ala + techo a dos aguas",
+   "detalle: frontones, zócalo, ventanas"
+  ],
+  "triangle_budget": 3000,
+  "variations": 1
+ }
+}

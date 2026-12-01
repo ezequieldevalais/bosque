@@ -1,0 +1,97 @@
+{
+ "id": "arbol-caducifolio-grande",
+ "type": "arboles",
+ "name": "Caducifolio grande de copa redonda (parque)",
+ "confidence": 0.25,
+ "sources": [
+  {
+   "photo": "foto-006-parque-hacia-sur",
+   "region": "[330,270,640,760] árbol alto central; [540,150,725,520] más a la derecha",
+   "note": "hojas verde claro, copa de ramas ascendentes"
+  }
+ ],
+ "species": {
+  "common": "Caducifolio (especie sin determinar)",
+  "scientific": "Prunus / Salix / Populus / Fraxinus ?",
+  "confidence": 0.2,
+  "alternatives": [
+   "cerezo (Prunus avium)",
+   "álamo o sauce",
+   "fresno (Fraxinus excelsior)",
+   "ñire (Nothofagus antarctica) menos probable por el porte"
+  ],
+  "distinguishing_features": [
+   "follaje verde claro fresco, hojas ovadas apiladas (primavera)",
+   "copa ovoide ascendente, ramas con hojas grandes visibles en el borde izquierdo",
+   "a la derecha otro árbol más oscuro de copa grande (no identificado)"
+  ]
+ },
+ "form": "ovoide-redondeado, ramas ascendentes",
+ "dimensions": {
+  "height_m": {
+   "value": 10,
+   "range": [
+    7,
+    14
+   ],
+   "unit": "m",
+   "how": "poste 1,2 m en primer plano y árbol a ~25 m; catalog.json sugiere ~10 m"
+  },
+  "crown_diameter_m": {
+   "value": 6,
+   "range": [
+    4,
+    8
+   ],
+   "unit": "m",
+   "how": "relación ancho/alto en foto-006"
+  },
+  "trunk_diameter_m": {
+   "value": 0.3,
+   "range": [
+    0.2,
+    0.45
+   ],
+   "unit": "m",
+   "how": "no visible, estimado"
+  }
+ },
+ "foliage": {
+  "colors_hex": [
+   "#7bb050",
+   "#5f9a3c",
+   "#3f7a2e"
+  ],
+  "texture": "hojas medianas, copa llena con sombra interna",
+  "density": "medio-denso",
+  "season": "primavera/verano (verde); pierde hoja en otoño"
+ },
+ "trunk": {
+  "color_hex": "#6a5a4a",
+  "bark": "no visible"
+ },
+ "branching": "ramas ascendentes, ahorquillado alto",
+ "flowers_fruits": "no visible",
+ "placement": {
+  "note": "parque común al norte/este del camino; en la cenital cae en la mancha verde claro al sur del parque; px aprox.",
+  "px": [
+   1560,
+   720
+  ],
+  "rot_deg": 0
+ },
+ "unknown": [
+  "especie",
+  "posición exacta"
+ ],
+ "render_hints": {
+  "technique": "instanced",
+  "lod": [
+   "copa de 3 esferas deformadas",
+   "billboard"
+  ],
+  "triangle_budget": 600,
+  "variations": 3
+ },
+ "status": "tentative"
+}

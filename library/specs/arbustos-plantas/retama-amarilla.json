@@ -1,0 +1,86 @@
+{
+ "id": "retama-amarilla",
+ "type": "arbustos-plantas",
+ "name": "Arbusto de flores amarillas (retama/gorse)",
+ "confidence": 0.4,
+ "sources": [
+  {
+   "photo": "foto-006-parque-hacia-sur",
+   "region": "[540,690,725,800] derecha; [310,690,420,770] izquierda con flores más tenues",
+   "note": "montículos densos, flores amarillo intenso"
+  }
+ ],
+ "species": {
+  "common": "Retama / Tojo",
+  "scientific": "Cytisus scoparius o Ulex europaeus / Spartium junceum",
+  "confidence": 0.35,
+  "alternatives": [
+   "Cytisus scoparius (retama, ramas verdes erectas)",
+   "Ulex europaeus (tojo, espinoso)",
+   "Berberis (michay amarillo, flores diferentes)"
+  ],
+  "distinguishing_features": [
+   "flores pequeñas amarillo intenso (pea-like), cubren todo el arbusto",
+   "porte de montículo denso con ramas muy finas",
+   "época: floración de primavera"
+  ]
+ },
+ "form": "montículo denso redondeado",
+ "dimensions": {
+  "height_m": {
+   "value": 1.5,
+   "range": [
+    0.8,
+    2.2
+   ],
+   "unit": "m",
+   "how": "catalog ~1,5 m; comparado con el poste de 1,2 m a profundidad similar"
+  },
+  "crown_diameter_m": {
+   "value": 2,
+   "range": [
+    1,
+    3
+   ],
+   "unit": "m",
+   "how": "ancho ~ 1,3x la altura"
+  }
+ },
+ "foliage": {
+  "colors_hex": [
+   "#f2c91c",
+   "#e0a812",
+   "#6a8a3a"
+  ],
+  "texture": "ramas finas verdes con masa de flores",
+  "density": "muy denso",
+  "season": "floración primavera"
+ },
+ "trunk": {
+  "color_hex": "#5a6a30",
+  "bark": "ramas verdes finas"
+ },
+ "branching": "muy ramificado",
+ "flowers_fruits": "flores amarillas ~1,5 cm; vainas posibles",
+ "placement": {
+  "note": "al fondo del parque común; 2-3 montículos juntos al borde sur del parque",
+  "px": [
+   1590,
+   810
+  ],
+  "rot_deg": 0
+ },
+ "unknown": [
+  "especie (retama/tojo/otra)",
+  "cantidad"
+ ],
+ "render_hints": {
+  "technique": "instanced",
+  "lod": [
+   "esfera de ruido + sprites flores"
+  ],
+  "triangle_budget": 250,
+  "variations": 3
+ },
+ "status": "tentative"
+}

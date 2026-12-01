@@ -1,0 +1,97 @@
+{
+ "id": "espino-rojo",
+ "type": "arboles",
+ "name": "Árbol de flor rojo-rosada (¿espino?)",
+ "confidence": 0.55,
+ "sources": [
+  {
+   "photo": "foto-006-parque-hacia-sur",
+   "region": "[110,530,300,740]",
+   "note": "copa redonda con mezcla de flores/frutos rojo-carmín y hojas verdes, noviembre-diciembre"
+  }
+ ],
+ "species": {
+  "common": "Espino de flor roja",
+  "scientific": "Crataegus laevigata 'Paul's Scarlet' (o C. x media)",
+  "confidence": 0.5,
+  "alternatives": [
+   "Prunus cerasifera 'Pissardii' (ciruelo de hoja roja; follaje, no flores)",
+   "Malus (manzano de flor)",
+   "Prunus (cerezo ornamental)"
+  ],
+  "distinguishing_features": [
+   "copa globosa densa con manchas rojo-carmín (flores dobles) sobre hojas verdes",
+   "porte bajo y ramificado desde abajo",
+   "época de floración tardía de primavera"
+  ]
+ },
+ "form": "globoso, ramificado desde la base",
+ "dimensions": {
+  "height_m": {
+   "value": 5.5,
+   "range": [
+    4,
+    7
+   ],
+   "unit": "m",
+   "how": "catalog ~5-6 m; comparación con el poste (1,2 m) a distinta profundidad"
+  },
+  "crown_diameter_m": {
+   "value": 5,
+   "range": [
+    3.5,
+    6
+   ],
+   "unit": "m",
+   "how": "ancho similar a altura"
+  },
+  "trunk_diameter_m": {
+   "value": 0.2,
+   "range": [
+    0.12,
+    0.3
+   ],
+   "unit": "m",
+   "how": "no visible"
+  }
+ },
+ "foliage": {
+  "colors_hex": [
+   "#b01e45",
+   "#d24a6a",
+   "#5f9a3c",
+   "#3f7a2e"
+  ],
+  "texture": "racimos de flores sobre hojas lobuladas",
+  "density": "denso",
+  "season": "floración primaveral; en verano baya roja; caduco"
+ },
+ "trunk": {
+  "color_hex": "#5a4a3a",
+  "bark": "no visible"
+ },
+ "branching": "muchas ramas desde cerca del suelo",
+ "flowers_fruits": "flores rojo carmín dobles en corimbos (¿)",
+ "placement": {
+  "note": "al fondo suroeste del parque común; px aprox. cerca del borde sur del parque",
+  "px": [
+   1540,
+   790
+  ],
+  "rot_deg": 0
+ },
+ "unknown": [
+  "especie confirmada",
+  "posición exacta"
+ ],
+ "render_hints": {
+  "technique": "instanced",
+  "lod": [
+   "esfera deformada con ruido",
+   "billboard"
+  ],
+  "triangle_budget": 500,
+  "variations": 2
+ },
+ "status": "tentative"
+}

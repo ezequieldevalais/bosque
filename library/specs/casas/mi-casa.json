@@ -1,0 +1,289 @@
+{
+ "id": "mi-casa",
+ "type": "casas",
+ "name": "Mi casa (módulo S4 amarillo)",
+ "status": "confirmed",
+ "confidence": 0.7,
+ "module": "S4 amarillo",
+ "sources": [
+  {
+   "photo": "foto-003-fachada-mi-casa",
+   "region": "foto-003: toda la imagen",
+   "note": "fachada completa a ras de suelo: revoque amarillo, frontón, zócalo, ventana, chimenea"
+  },
+  {
+   "photo": "foto-004-camino-desde-mi-casa",
+   "region": "foto-004: derecha",
+   "note": "lateral con frontón de entrada y alero tipo marquesina; auto Ford Fiesta (4 m) como escala"
+  },
+  {
+   "photo": "aerial-005-cenital-alternativa",
+   "region": [
+    1705,
+    660,
+    1855,
+    800
+   ],
+   "note": "planta en molinete de 3-4 alas, techos oscuros"
+  }
+ ],
+ "unknown": [
+  "alas exactas y sus largos (planta aproximada desde el aire)",
+  "interior / lado trasero no visto",
+  "cantidad total de ventanas",
+  "altura exacta de cumbrera",
+  "orientación exacta del frente (foto-003 mira ~N, 15° E, estimado)",
+  "tipo de chimenea más allá de un caño metálico"
+ ],
+ "placement": {
+  "px": [
+   1780,
+   718
+  ],
+  "rot_deg": 25,
+  "note": "rot_deg de features.json (aprox.; en el cenital las alas son ortogonales a ese rumbo)"
+ },
+ "wings": [
+  {
+   "name": "ala frente (la de foto-003, con frontón central)",
+   "center_px": [
+    1770,
+    735
+   ],
+   "w_m": 13,
+   "d_m": 7,
+   "rot_deg": 25,
+   "tentative": true
+  },
+  {
+   "name": "ala NE",
+   "center_px": [
+    1790,
+    690
+   ],
+   "w_m": 11,
+   "d_m": 7,
+   "rot_deg": 25,
+   "tentative": true
+  },
+  {
+   "name": "ala este/atrás",
+   "center_px": [
+    1825,
+    735
+   ],
+   "w_m": 10,
+   "d_m": 7,
+   "rot_deg": 25,
+   "tentative": true
+  },
+  {
+   "name": "ala oeste (entrada, techo bajo)",
+   "center_px": [
+    1735,
+    705
+   ],
+   "w_m": 9,
+   "d_m": 7,
+   "rot_deg": 25,
+   "tentative": true
+  }
+ ],
+ "footprint_m": {
+  "overall": {
+   "w": {
+    "value": 28,
+    "range": [
+     24,
+     31
+    ],
+    "unit": "m",
+    "how": "cenital 150 px / 5,3"
+   },
+   "d": {
+    "value": 26,
+    "range": [
+     22,
+     29
+    ],
+    "unit": "m",
+    "how": "cenital 140 px / 5,3"
+   }
+  },
+  "note": "planta en molinete; 4 alas aprox."
+ },
+ "walls": {
+  "material": "revoque grueso a la llana (estuco rústico)",
+  "color_hex": [
+   "#c9cf3a",
+   "#b9c43c",
+   "#a8b030"
+  ],
+  "texture": "rugosa, irregular, con 'mordidos' y parches; sombras de árboles en 003 (tonos más oscuros #a8b030 en sombra, #d6dc4a al sol)"
+ },
+ "roof": {
+  "type": "dos aguas por ala, con faldón de entrada bajo y marquesina de chapa sobre ventanal lateral (foto-004)",
+  "pitch_deg": {
+   "value": 30,
+   "range": [
+    22,
+    38
+   ],
+   "unit": "deg",
+   "how": "fotos 003/004/007: pendiente moderada, frontones ~60-65° de ángulo en cumbrera"
+  },
+  "material": "chapa acanalada",
+  "color_hex": [
+   "#2f3a52",
+   "#3a4558"
+  ],
+  "overhang_m": {
+   "value": 0.5,
+   "range": [
+    0.3,
+    0.8
+   ],
+   "unit": "m",
+   "how": "alero visible en 003/004"
+  },
+  "eave_height_m": {
+   "value": 2.6,
+   "range": [
+    2.4,
+    3.0
+   ],
+   "unit": "m",
+   "how": "puerta ~2 m en 003; alero ~1,3 puertas"
+  },
+  "ridge_height_m": {
+   "value": 5,
+   "range": [
+    4.2,
+    6
+   ],
+   "unit": "m",
+   "how": "estimado de 003/004, tentativo"
+  }
+ },
+ "gables": {
+  "style": "frontón de madera: cabios marrones a la vista en cruz/K con relleno de revoque del color de la pared",
+  "timber_color_hex": "#8a4a2c"
+ },
+ "base": {
+  "material": "piedra laja rojiza en zócalo",
+  "height_m": {
+   "value": 0.5,
+   "range": [
+    0.4,
+    0.7
+   ],
+   "unit": "m",
+   "how": "foto-003, ~1/4 de puerta"
+  },
+  "color_hex": [
+   "#b0705a",
+   "#8c5a4a",
+   "#c08a78"
+  ]
+ },
+ "openings": [
+  {
+   "kind": "ventana grande de frente (4 paños, vidrio oscuro)",
+   "w_m": {
+    "value": 2.0,
+    "range": [
+     1.7,
+     2.3
+    ],
+    "unit": "m",
+    "how": "foto-003, vs puerta de entrada ~2 m de alto"
+   },
+   "h_m": {
+    "value": 1.1,
+    "range": [
+     0.9,
+     1.3
+    ],
+    "unit": "m",
+    "how": "foto-003"
+   },
+   "count": 1,
+   "frame_color_hex": "#2a2a2a",
+   "note": "con antepecho de piedra clara"
+  },
+  {
+   "kind": "puerta de entrada (hueco oscuro, retranqueado)",
+   "w_m": {
+    "value": 1.0,
+    "range": [
+     0.8,
+     1.2
+    ],
+    "unit": "m",
+    "how": "foto-003"
+   },
+   "h_m": {
+    "value": 2.1,
+    "range": [
+     2.0,
+     2.3
+    ],
+    "unit": "m",
+    "how": "estimado"
+   },
+   "count": 1,
+   "frame_color_hex": "#2a2a2a"
+  },
+  {
+   "kind": "ventana lateral con cortinas blancas (2 hojas)",
+   "w_m": {
+    "value": 1.8,
+    "range": [
+     1.5,
+     2.1
+    ],
+    "unit": "m",
+    "how": "foto-004 vs auto"
+   },
+   "h_m": {
+    "value": 1.3,
+    "range": [
+     1.1,
+     1.5
+    ],
+    "unit": "m",
+    "how": "foto-004"
+   },
+   "count": 1,
+   "frame_color_hex": "#222222"
+  }
+ ],
+ "chimney": {
+  "kind": "caño metálico plateado, redondo, sobre faldón del ala derecha",
+  "diameter_m": {
+   "value": 0.25,
+   "range": [
+    0.2,
+    0.3
+   ],
+   "unit": "m",
+   "how": "foto-003"
+  },
+  "tentative": true
+ },
+ "extras": [
+  "antena delgada sobre el techo izquierdo (foto-003)",
+  "alero tipo marquesina de chapa sobre ventanal lateral",
+  "cabios del frontón sobresalen como 'cuernos' en la punta",
+  "auto azul estacionado a la izquierda (no es parte de la casa)"
+ ],
+ "render_hints": {
+  "technique": "mesh",
+  "lod": [
+   "volúmenes simples por ala + techo a dos aguas",
+   "detalle: frontones, zócalo, ventanas"
+  ],
+  "triangle_budget": 3000,
+  "variations": 1
+ }
+}

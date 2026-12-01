@@ -1,0 +1,99 @@
+{
+ "id": "canto-rodado-camino-interno",
+ "type": "piedras-borde",
+ "name": "Borde de canto rodado del camino interno",
+ "confidence": 0.6,
+ "sources": [
+  {
+   "photo": "foto-004-camino-desde-mi-casa",
+   "region": "izquierda [0,500,570,950] y derecha [1300,700,2250,1318]",
+   "note": "hilera casi continua en ambos lados; piedras más chicas y hundidas a la izquierda"
+  },
+  {
+   "photo": "foto-006-parque-hacia-sur",
+   "region": "[0,930,660,1288]",
+   "note": "piedras de ~35-50 cm, grises claras, redondeadas"
+  },
+  {
+   "photo": "foto-007-camino-hacia-sureste",
+   "region": "[0,740,170,900]",
+   "note": "hilera a la izquierda del ripio"
+  }
+ ],
+ "size_cm": {
+  "min": {
+   "value": 15,
+   "range": [
+    10,
+    20
+   ],
+   "unit": "cm",
+   "how": "chicas del tramo izquierdo en foto-004"
+  },
+  "typical": {
+   "value": 35,
+   "range": [
+    25,
+    45
+   ],
+   "unit": "cm",
+   "how": "ancho ~100 px en foto-006 con cámara a 1,5 m y ~1,5 m de distancia; compara con rueda del auto (0,65 m)"
+  },
+  "max": {
+   "value": 55,
+   "range": [
+    45,
+    70
+   ],
+   "unit": "cm",
+   "how": "grandes de la derecha en foto-004"
+  }
+ },
+ "shape": "elipsoides achatados, cantos redondeados, algunos angulosos-redondeados; apoyados en su cara más ancha",
+ "colors_hex": [
+  "#b9b9b3",
+  "#9d9d99",
+  "#7a7a78",
+  "#c8bfae",
+  "#5c5c5c"
+ ],
+ "color_note": "tonos grises claros dominantes (granito), algunos oscuros y beige; piedras mojadas más oscuras",
+ "spacing_m": {
+  "value": 0.1,
+  "range": [
+   0,
+   0.3
+  ],
+  "unit": "m",
+  "how": "casi en contacto formando cordón; algunos huecos de ~30 cm"
+ },
+ "along": "camino-interno-ripio",
+ "side": "ambos (izquierda y derecha respecto de quien sube hacia el norte); tramo con mi casa tiene hilera a la derecha continua",
+ "embed_depth": {
+  "value": 0.5,
+  "range": [
+   0.3,
+   0.7
+  ],
+  "unit": "fracción de altura",
+  "how": "parcialmente enterradas; solo ~50% visible"
+ },
+ "placement": {
+  "polyline_px": "usar el eje del camino interno y desplazar +/-2,5 m (13 px) en cada lado",
+  "ref": "camino-interno-ripio"
+ },
+ "unknown": [
+  "largo total de hilera",
+  "tramos donde faltan piedras"
+ ],
+ "render_hints": {
+  "technique": "instanced",
+  "lod": [
+   "icosaedro deformado",
+   "caja"
+  ],
+  "triangle_budget": 80,
+  "variations": 6
+ },
+ "status": "tentative"
+}

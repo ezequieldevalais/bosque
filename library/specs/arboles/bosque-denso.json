@@ -1,0 +1,196 @@
+{
+ "id": "bosque-denso",
+ "type": "arboles",
+ "name": "Bosque denso general del recorte",
+ "confidence": 0.35,
+ "sources": [
+  {
+   "photo": "aerial-008-satellites-pro-limpia-z19",
+   "region": "todo el recorte excepto casas, caminos y claros",
+   "note": "verde claro = caducifolios (retama/arbustos+ñire?), verde oscuro = coníferas, gris azulado = abetos azules"
+  }
+ ],
+ "species": {
+  "common": "Mezcla de caducifolios (arbustales) y coníferas",
+  "scientific": "especies mixtas, sin determinar",
+  "confidence": 0.25,
+  "alternatives": [
+   "ñire/espino/retama en arbustal (verde claro)",
+   "pinos/cipreses (verde oscuro)",
+   "Picea pungens (gris-azulado)"
+  ],
+  "distinguishing_features": [
+   "tono por color en cenital"
+  ]
+ },
+ "form": "mezcla de alturas",
+ "dimensions": {
+  "height_m": {
+   "value": 7,
+   "range": [
+    3,
+    14
+   ],
+   "unit": "m",
+   "how": "sombras en la cenital y comparación con fotos"
+  },
+  "crown_diameter_m": {
+   "value": 4,
+   "range": [
+    2.5,
+    6
+   ],
+   "unit": "m",
+   "how": "copas en cenital 15-30 px"
+  }
+ },
+ "foliage": {
+  "colors_hex": [
+   "#3f6f35",
+   "#2b4a2a",
+   "#5a8a40",
+   "#7f9fb0"
+  ],
+  "texture": "masa continua",
+  "density": "alta",
+  "season": "verano"
+ },
+ "trunk": {
+  "color_hex": "#5a4a3a",
+  "bark": "no visible"
+ },
+ "mix": {
+  "caducifolios_verde_claro": 0.45,
+  "coniferas_verde_oscuro": 0.4,
+  "abetos_azules": 0.1,
+  "otros": 0.05
+ },
+ "placement": {
+  "polygons_px": {
+   "noroeste": [
+    [
+     0,
+     0
+    ],
+    [
+     1140,
+     0
+    ],
+    [
+     1150,
+     430
+    ],
+    [
+     0,
+     1560
+    ]
+   ],
+   "sur_oeste": [
+    [
+     30,
+     1640
+    ],
+    [
+     800,
+     1560
+    ],
+    [
+     1300,
+     1420
+    ],
+    [
+     1500,
+     1100
+    ],
+    [
+     900,
+     950
+    ],
+    [
+     0,
+     1500
+    ]
+   ],
+   "centro_conifero": [
+    [
+     734,
+     1022
+    ],
+    [
+     1310,
+     1100
+    ],
+    [
+     1742,
+     1179
+    ],
+    [
+     1860,
+     1376
+    ],
+    [
+     1703,
+     1507
+    ],
+    [
+     1310,
+     1703
+    ],
+    [
+     1048,
+     1768
+    ],
+    [
+     917,
+     1441
+    ],
+    [
+     786,
+     1179
+    ]
+   ],
+   "noreste_entre_hileras_y_camino_tierra": [
+    [
+     1800,
+     350
+    ],
+    [
+     2200,
+     450
+    ],
+    [
+     2400,
+     750
+    ],
+    [
+     2150,
+     800
+    ],
+    [
+     1900,
+     600
+    ]
+   ]
+  },
+  "density_per_100m2": 6,
+  "density_range": [
+   4,
+   9
+  ],
+  "rule": "cada polígono: 6 árboles/100 m2 (copa ~4 m) excepto claros: dejar libres los polígonos de pasto-suelo/pasto-seco-tierra y los caminos con margen de 2 m; usar mix; agregar sotobosque 40% de arbustos"
+ },
+ "unknown": [
+  "límites finos de cada polígono (coarse)",
+  "especies"
+ ],
+ "render_hints": {
+  "technique": "instanced",
+  "lod": [
+   "instancias + billboards a distancia",
+   "densidad por celdas"
+  ],
+  "triangle_budget": 600,
+  "variations": 5
+ },
+ "status": "tentative"
+}

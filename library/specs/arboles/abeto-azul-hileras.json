@@ -1,0 +1,186 @@
+{
+ "id": "abeto-azul-hileras",
+ "type": "arboles",
+ "name": "Hileras de abetos azules (cortina)",
+ "confidence": 0.55,
+ "sources": [
+  {
+   "photo": "aerial-008-satellites-pro-limpia-z19",
+   "region": "[1690,340,2420,1120] hileras en el borde este del recorte",
+   "note": "copas gris-azuladas alineadas, 2-3 filas paralelas"
+  },
+  {
+   "photo": "foto-004-camino-desde-mi-casa",
+   "region": "abeto grande izquierda",
+   "note": "identifica el tipo"
+  }
+ ],
+ "species": {
+  "common": "Abeto azul",
+  "scientific": "Picea pungens",
+  "confidence": 0.55,
+  "alternatives": [
+   "Picea pungens 'Glauca'",
+   "mezcla con Abies/Pinus de color similar"
+  ],
+  "distinguishing_features": [
+   "tono gris-azulado claro distinto del verde oscuro vecino en la cenital",
+   "alineación regular tipo cortina cortaviento"
+  ]
+ },
+ "form": "cónico, plantados en fila",
+ "dimensions": {
+  "height_m": {
+   "value": 9,
+   "range": [
+    6,
+    12
+   ],
+   "unit": "m",
+   "how": "extrapolado del ejemplar de foto-004; sombra larga en cenital"
+  },
+  "crown_diameter_m": {
+   "value": 4.5,
+   "range": [
+    3.5,
+    6
+   ],
+   "unit": "m",
+   "how": "copas en cenital ~24 px/5,3"
+  },
+  "spacing_m": {
+   "value": 3.5,
+   "range": [
+    2.5,
+    5
+   ],
+   "unit": "m",
+   "how": "separación entre copas en las filas, cenital"
+  },
+  "rows": {
+   "value": 2,
+   "range": [
+    1,
+    3
+   ],
+   "unit": "filas",
+   "how": "ancho de la franja ~60-70 px = 11-13 m"
+  }
+ },
+ "foliage": {
+  "colors_hex": [
+   "#7f9fb0",
+   "#6a8794",
+   "#4d6b72"
+  ],
+  "texture": "ver abeto-azul-ejemplar",
+  "density": "denso",
+  "season": "perennifolio"
+ },
+ "trunk": {
+  "color_hex": "#5b4a3f",
+  "bark": "no visible"
+ },
+ "branching": "ver abeto-azul-ejemplar",
+ "flowers_fruits": "no visible",
+ "placement": {
+  "polyline_px": [
+   [
+    [
+     1690,
+     340
+    ],
+    [
+     1860,
+     530
+    ],
+    [
+     2040,
+     720
+    ]
+   ],
+   [
+    [
+     2070,
+     750
+    ],
+    [
+     2200,
+     890
+    ],
+    [
+     2330,
+     1050
+    ],
+    [
+     2420,
+     1120
+    ]
+   ]
+  ],
+  "polylines_note": "cada polilínea es el eje de una franja de ~12 m (2-3 filas); arboles cada ~3,5 m a lo largo del eje, jitter 1 m lateral",
+  "polygon_px_blocks": [
+   [
+    [
+     1700,
+     850
+    ],
+    [
+     1920,
+     810
+    ],
+    [
+     2080,
+     930
+    ],
+    [
+     2000,
+     970
+    ],
+    [
+     1800,
+     950
+    ]
+   ],
+   [
+    [
+     1540,
+     1490
+    ],
+    [
+     1680,
+     1500
+    ],
+    [
+     1690,
+     1650
+    ],
+    [
+     1630,
+     1750
+    ],
+    [
+     1530,
+     1620
+    ]
+   ]
+  ],
+  "blocks_note": "bloque 1: masa mezclada abeto azul + conífera oscura cerca del camino interno; bloque 2: rodal gris-azulado al sur junto a Campichuelo"
+ },
+ "unknown": [
+  "si todos los árboles de la franja son abetos azules (hay verdes mezclados)",
+  "edad/altura real",
+  "número exacto de filas"
+ ],
+ "render_hints": {
+  "technique": "instanced",
+  "lod": [
+   "LOD0 conos con pisos",
+   "LOD1 cono liso",
+   "billboard"
+  ],
+  "triangle_budget": 1200,
+  "variations": 3
+ },
+ "status": "tentative"
+}

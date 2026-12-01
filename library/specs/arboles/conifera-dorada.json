@@ -1,0 +1,96 @@
+{
+ "id": "conifera-dorada",
+ "type": "arboles",
+ "name": "Conífera de follaje amarillo-dorado",
+ "confidence": 0.4,
+ "sources": [
+  {
+   "photo": "foto-007-camino-hacia-sureste",
+   "region": "[0,660,470,1262] primer plano izquierda; [480,690,700,880] al fondo derecha",
+   "note": "ramillas planas verdes en el interior y amarillo-dorado en las puntas"
+  }
+ ],
+ "species": {
+  "common": "Tuya/ciprés dorado",
+  "scientific": "Thuja occidentalis 'Aurea' o Chamaecyparis sp.",
+  "confidence": 0.35,
+  "alternatives": [
+   "Platycladus orientalis 'Aurea'",
+   "Chamaecyparis lawsoniana 'Stewartii'",
+   "Cupressus macrocarpa 'Goldcrest'"
+  ],
+  "distinguishing_features": [
+   "follaje en ramilletes planos tipo escama",
+   "centro verde, puntas amarillo-dorado",
+   "porte columnar irregular con varios brazos"
+  ]
+ },
+ "form": "columnar irregular, varios fustes",
+ "dimensions": {
+  "height_m": {
+   "value": 2.3,
+   "range": [
+    1.5,
+    3
+   ],
+   "unit": "m",
+   "how": "catalog ~1,5-2,5 m; comparado con la ventana de la casa verde (1,2 m) al fondo"
+  },
+  "crown_diameter_m": {
+   "value": 1.5,
+   "range": [
+    1,
+    2.2
+   ],
+   "unit": "m",
+   "how": "estimado"
+  },
+  "trunk_diameter_m": {
+   "value": 0.1,
+   "range": [
+    0.05,
+    0.15
+   ],
+   "unit": "m",
+   "how": "no visible"
+  }
+ },
+ "foliage": {
+  "colors_hex": [
+   "#e3c92a",
+   "#c9b02a",
+   "#7e9a2e"
+  ],
+  "texture": "ramilletes planos tipo escama; manchas doradas sobre verde",
+  "density": "medio",
+  "season": "perennifolio"
+ },
+ "trunk": {
+  "color_hex": "#6a5a3a",
+  "bark": "no visible"
+ },
+ "branching": "ramas ascendentes con puntas péndulas",
+ "flowers_fruits": "no visible",
+ "placement": {
+  "note": "junto al camino interno frente a casa S1 (hacia el norte del loop); px aprox.",
+  "px": [
+   1560,
+   470
+  ],
+  "rot_deg": 0
+ },
+ "unknown": [
+  "especie/cultivar",
+  "cantidad (hay 4-5 ejemplares en foto-007)"
+ ],
+ "render_hints": {
+  "technique": "instanced",
+  "lod": [
+   "cilindros deformados + sprites",
+   "billboard"
+  ],
+  "triangle_budget": 300,
+  "variations": 3
+ },
+ "status": "tentative"
+}

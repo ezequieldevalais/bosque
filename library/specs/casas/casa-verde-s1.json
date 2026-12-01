@@ -1,0 +1,172 @@
+{
+ "id": "casa-verde-s1",
+ "type": "casas",
+ "name": "Casa verde (S1, foto-007)",
+ "status": "confirmed",
+ "confidence": 0.5,
+ "module": "S1 verde",
+ "sources": [
+  {
+   "photo": "foto-007-camino-hacia-sureste",
+   "region": "derecha de la imagen, x 430-711, y 570-770",
+   "note": "casa verde: volumen bajo plano a la izquierda + ala con frontón de madera a la derecha, techo chapa oscura"
+  },
+  {
+   "photo": "aerial-005-cenital-alternativa",
+   "region": "ver spec casa-2 para la correspondencia probable",
+   "note": "tentativo"
+  }
+ ],
+ "unknown": [
+  "ubicación en el mapa: probable casa 2 (ver su spec), no confirmada; alternativa casa 1",
+  "dimensiones solo por escala relativa (sin auto ni persona en foto)",
+  "lado opuesto, interior, zócalo (hay piedra clara asomando abajo a la derecha)",
+  "placement: desconocido con certeza"
+ ],
+ "placement": {
+  "area_ref": "casa-2",
+  "note": "probable es casa 2; desconocido"
+ },
+ "wings": [
+  {
+   "name": "volumen bajo izquierdo (techo plano / una agua)",
+   "center_px": [
+    null,
+    null
+   ],
+   "w_m": null,
+   "d_m": null,
+   "rot_deg": 25,
+   "tentative": true
+  },
+  {
+   "name": "ala con frontón (derecha)",
+   "center_px": [
+    null,
+    null
+   ],
+   "w_m": null,
+   "d_m": null,
+   "rot_deg": 25,
+   "tentative": true
+  }
+ ],
+ "footprint_m": null,
+ "walls": {
+  "material": "revoque verde, mate, liso-rugoso",
+  "color_hex": [
+   "#4a8a58",
+   "#3a7a50",
+   "#2f6a45"
+  ],
+  "texture": "zona sol #4a8a58; zona sombra #2f6a45; claramente más claro que S5 verde oscuro, sin confirmar"
+ },
+ "roof": {
+  "type": "dos aguas en el ala del frontón; volumen izquierdo con techo plano/una agua y borde oscuro",
+  "pitch_deg": {
+   "value": 30,
+   "range": [
+    22,
+    38
+   ],
+   "unit": "deg",
+   "how": "foto-007 tentativo"
+  },
+  "material": "chapa acanalada oscura",
+  "color_hex": [
+   "#3a4558",
+   "#2f3a52"
+  ],
+  "overhang_m": {
+   "value": 0.5,
+   "range": [
+    0.3,
+    0.8
+   ],
+   "unit": "m",
+   "how": "foto-007"
+  },
+  "eave_height_m": {
+   "value": 2.7,
+   "range": [
+    2.4,
+    3.1
+   ],
+   "unit": "m",
+   "how": "estimado"
+  },
+  "ridge_height_m": null
+ },
+ "gables": {
+  "style": "frontón triangular de madera clara (pino) con cabio sobre ventanal",
+  "timber_color_hex": "#b07a4a"
+ },
+ "base": {
+  "material": "piedra clara (vista abajo a la derecha)",
+  "height_m": null,
+  "color_hex": [
+   "#b9b2a5"
+  ]
+ },
+ "openings": [
+  {
+   "kind": "ventanal 2 hojas con cortinas blancas, bajo el frontón",
+   "w_m": {
+    "value": 1.8,
+    "range": [
+     1.4,
+     2.2
+    ],
+    "unit": "m",
+    "how": "relativo, tentativo"
+   },
+   "h_m": {
+    "value": 1.2,
+    "range": [
+     1,
+     1.5
+    ],
+    "unit": "m",
+    "how": "relativo"
+   },
+   "count": 1,
+   "frame_color_hex": "#2a2a2a"
+  },
+  {
+   "kind": "ventana chica",
+   "w_m": {
+    "value": 0.8,
+    "range": [
+     0.6,
+     1
+    ],
+    "unit": "m",
+    "how": "relativo"
+   },
+   "h_m": {
+    "value": 1.0,
+    "range": [
+     0.8,
+     1.2
+    ],
+    "unit": "m",
+    "how": "relativo"
+   },
+   "count": 1,
+   "frame_color_hex": "#2a2a2a"
+  }
+ ],
+ "chimney": null,
+ "extras": [
+  "delante, tuyas/cipreses de follaje amarillo-dorado (no son parte de la casa)"
+ ],
+ "render_hints": {
+  "technique": "mesh",
+  "lod": [
+   "volúmenes simples por ala + techo a dos aguas",
+   "detalle: frontones, zócalo, ventanas"
+  ],
+  "triangle_budget": 3000,
+  "variations": 1
+ }
+}

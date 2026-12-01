@@ -1,0 +1,114 @@
+{
+ "id": "abeto-azul-ejemplar",
+ "type": "arboles",
+ "name": "Abeto azul (ejemplar suelto)",
+ "confidence": 0.65,
+ "sources": [
+  {
+   "photo": "foto-004-camino-desde-mi-casa",
+   "region": "[0,0,520,800] ejemplar grande a la izquierda; [880,380,1060,560] ejemplar chico en el medio",
+   "note": "follaje gris-azulado, ramas en pisos"
+  }
+ ],
+ "species": {
+  "common": "Abeto azul / pino azul",
+  "scientific": "Picea pungens",
+  "confidence": 0.7,
+  "alternatives": [
+   "Picea pungens 'Glauca' (cultivar)",
+   "Abies concolor (abeto blanco)",
+   "Cedrus atlantica 'Glauca' (menos probable: porte y agujas)"
+  ],
+  "distinguishing_features": [
+   "agujas cortas, rígidas, punzantes, color gris-azulado (plateado)",
+   "ramas horizontales en pisos (verticilos) con puntas ligeramente caídas",
+   "porte cónico regular",
+   "en la cenital forma hileras de copas gris-azuladas"
+  ]
+ },
+ "form": "cónico regular, pisos de ramas horizontales",
+ "dimensions": {
+  "height_m": {
+   "value": 9,
+   "range": [
+    7,
+    12
+   ],
+   "unit": "m",
+   "how": "ejemplar grande de foto-004: sale del encuadre a cámara 1,5 m y a ~6 m; estimado por tamaño de ramas; los de hilera en la cenital son similares (copa ~5 m)"
+  },
+  "crown_diameter_m": {
+   "value": 5,
+   "range": [
+    4,
+    6
+   ],
+   "unit": "m",
+   "how": "copas individuales en hilera en la cenital ~25 px a 5,3 px/m"
+  },
+  "trunk_diameter_m": {
+   "value": 0.35,
+   "range": [
+    0.2,
+    0.5
+   ],
+   "unit": "m",
+   "how": "no visible (cubierto por ramas bajas); inferido por porte"
+  },
+  "height_small_m": {
+   "value": 3,
+   "range": [
+    2.5,
+    4
+   ],
+   "unit": "m",
+   "how": "ejemplar chico de foto-004: llega aprox. al alero de la casa naranja (~3 m)"
+  }
+ },
+ "foliage": {
+  "colors_hex": [
+   "#7f9fb0",
+   "#5f7f90",
+   "#3e5865",
+   "#9db5bf"
+  ],
+  "texture": "agujas densas en tapices planos, puntas más claras (azul plateado), interior oscuro",
+  "density": "denso; ramas bajas llegan al suelo",
+  "season": "perennifolio; sin cambios estacionales"
+ },
+ "trunk": {
+  "color_hex": "#5b4a3f",
+  "bark": "no visible; ramas bajas llegan al suelo (sin tronco desnudo)"
+ },
+ "branching": "verticilos horizontales, ramillas péndulas; ramas inferiores largas y planas",
+ "flowers_fruits": "no visible; posibles conos colgantes (no verificados)",
+ "placement": {
+  "note": "el ejemplar grande está al lado oeste del camino interno, cerca del tramo de mi casa; el chico frente a casa naranja. Posición puntual aprox. (px sobre bosque.png) a ajustar por el constructor",
+  "px_candidates": [
+   [
+    1695,
+    860
+   ],
+   [
+    1790,
+    760
+   ]
+  ],
+  "rot_deg": 0
+ },
+ "unknown": [
+  "especie exacta/cultivar",
+  "altura real del ejemplar grande",
+  "posición puntual exacta de cada ejemplar"
+ ],
+ "render_hints": {
+  "technique": "instanced",
+  "lod": [
+   "conos de pisos 3 niveles",
+   "billboard a >60 m"
+  ],
+  "triangle_budget": 1500,
+  "variations": 3
+ },
+ "status": "tentative"
+}

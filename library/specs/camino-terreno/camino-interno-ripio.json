@@ -1,0 +1,117 @@
+{
+ "id": "camino-interno-ripio",
+ "type": "camino-terreno",
+ "name": "Camino interno de ripio",
+ "confidence": 0.6,
+ "sources": [
+  {
+   "photo": "foto-004-camino-desde-mi-casa",
+   "region": "todo el centro de la imagen",
+   "note": "ripio gris con charcos y piedras sueltas; curva a la izquierda al fondo"
+  },
+  {
+   "photo": "foto-006-parque-hacia-sur",
+   "region": "[0,1000,330,1288]",
+   "note": "tierra/ripio fino marrón claro en el borde"
+  },
+  {
+   "photo": "foto-007-camino-hacia-sureste",
+   "region": "[0,700,280,1100]",
+   "note": "ripio claro, más seco"
+  },
+  {
+   "photo": "aerial-008-satellites-pro-limpia-z19",
+   "region": "[1500,300,1900,1300]",
+   "note": "ancho en cenital ~20-25 px"
+  }
+ ],
+ "material": "ripio (grava gris con arena y piedras redondeadas sueltas)",
+ "width_m": {
+  "value": 4.5,
+  "range": [
+   3.5,
+   5.5
+  ],
+  "unit": "m",
+  "how": "cenital ~24 px/5,3; catalog 4-5 m; auto 1,8 m de ancho cabe con margen en foto-004"
+ },
+ "colors_hex": [
+  "#7d7b78",
+  "#5a5856",
+  "#a9a8a3",
+  "#8a7a66"
+ ],
+ "color_note": "gris medio con tonos más oscuros húmedos; en foto-006/007 más claro y beige #b3a58c",
+ "crown_cm": {
+  "value": 10,
+  "range": [
+   5,
+   15
+  ],
+  "unit": "cm",
+  "how": "no medible; sugerido por charcos al centro-derecha (depresiones)"
+ },
+ "edge": "borde de canto rodado (ver piedras-borde); césped a ambos lados, 5-15 cm de franja de ripio suelto",
+ "features": [
+  "charcos de 0,5-2 m (agua gris-celeste #b9c0c8, fondo marrón #8c7456) en la mitad izquierda del camino en foto-004, ~10 charcos",
+  "huellas de rodadura más oscuras y lisas",
+  "piedras sueltas de 3-8 cm esparcidas",
+  "partes húmedas más oscuras"
+ ],
+ "texture_ref": "ripio de 1-3 cm con matriz arenosa, normal map grava",
+ "placement": {
+  "polyline_px": [
+   [
+    1750,
+    1170
+   ],
+   [
+    1680,
+    1070
+   ],
+   [
+    1580,
+    970
+   ],
+   [
+    1600,
+    850
+   ],
+   [
+    1680,
+    730
+   ],
+   [
+    1700,
+    610
+   ],
+   [
+    1630,
+    570
+   ],
+   [
+    1500,
+    540
+   ],
+   [
+    1550,
+    440
+   ]
+  ],
+  "note": "eje aproximado del camino interno desde el empalme sur con el camino de acceso hasta el bucle norte; ramales secundarios: [[1300,990],[1450,980],[1560,940]] (oeste) y [[1740,840],[1850,820]] (este)",
+  "approx": true
+ },
+ "unknown": [
+  "trazado preciso (aprox. 15 px de error)",
+  "espesor/crown real"
+ ],
+ "render_hints": {
+  "technique": "mesh + decal charcos",
+  "lod": [
+   "ribbon con textura repetida"
+  ],
+  "triangle_budget": 400,
+  "variations": 2
+ },
+ "status": "tentative"
+}

@@ -1,0 +1,107 @@
+{
+ "id": "campichuelo",
+ "type": "camino-terreno",
+ "name": "Calle Campichuelo (ripio/tierra, acceso)",
+ "confidence": 0.4,
+ "sources": [
+  {
+   "photo": "aerial-008-satellites-pro-limpia-z19",
+   "region": "franja diagonal; rótulo CAMPICHUELO horneado",
+   "note": "color claro beige, ancho ~35-40 px en cenital"
+  }
+ ],
+ "material": "ripio/tierra compactada",
+ "width_m": {
+  "value": 7,
+  "range": [
+   5,
+   9
+  ],
+  "unit": "m",
+  "how": "~37 px/5,3 en cenital"
+ },
+ "colors_hex": [
+  "#c9bfae",
+  "#b3a58c",
+  "#9d9080"
+ ],
+ "color_note": "de la cenital (luz de verano, seco)",
+ "crown_cm": {
+  "value": 10,
+  "range": [
+   5,
+   20
+  ],
+  "unit": "cm",
+  "how": "supuesto"
+ },
+ "edge": "sin piedras de borde visibles; arbustos y pastizal; cuneta posible",
+ "features": [
+  "bifurcación con el acceso al barrio y otras calles de tierra",
+  "posibles baches (no verificables)"
+ ],
+ "texture_ref": "ripio fino claro",
+ "placement": {
+  "polyline_px": [
+   [
+    [
+     2803,
+     26
+    ],
+    [
+     2568,
+     917
+    ],
+    [
+     2489,
+     1087
+    ]
+   ],
+   [
+    [
+     2489,
+     1087
+    ],
+    [
+     2500,
+     1240
+    ],
+    [
+     2350,
+     1310
+    ],
+    [
+     2150,
+     1350
+    ],
+    [
+     1965,
+     1389
+    ],
+    [
+     1638,
+     1690
+    ],
+    [
+     1349,
+     2083
+    ]
+   ]
+  ],
+  "note": "segmento NE y segmento SO, ambos unidos en la intersección; eje aprox",
+  "approx": true
+ },
+ "unknown": [
+  "superficie real (ripio vs. asfalto)",
+  "ancho real"
+ ],
+ "render_hints": {
+  "technique": "mesh + texture",
+  "lod": [
+   "ribbon"
+  ],
+  "triangle_budget": 300,
+  "variations": 1
+ },
+ "status": "tentative"
+}

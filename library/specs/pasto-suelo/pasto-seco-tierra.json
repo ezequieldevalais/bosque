@@ -1,0 +1,135 @@
+{
+ "id": "pasto-seco-tierra",
+ "type": "pasto-suelo",
+ "name": "Pasto seco y tierra expuesta",
+ "confidence": 0.4,
+ "sources": [
+  {
+   "photo": "aerial-008-satellites-pro-limpia-z19",
+   "region": "claros beige/tostados",
+   "note": "parches color paja #b49e6a"
+  },
+  {
+   "photo": "foto-006-parque-hacia-sur",
+   "region": "[0,1000,150,1100]",
+   "note": "pasto amarillento junto a piedras y tierra"
+  }
+ ],
+ "height_cm": {
+  "value": 10,
+  "range": [
+   3,
+   30
+  ],
+  "unit": "cm",
+  "how": "estimado; en cenital no se mide"
+ },
+ "colors_hex": [
+  "#b49e6a",
+  "#9a8456",
+  "#8a6a4a",
+  "#c9b27a"
+ ],
+ "density": "ralo, con manchas de tierra marrón",
+ "species_mix": [
+  {
+   "name": "pastos secos y hierbas",
+   "share": 0.7
+  },
+  {
+   "name": "tierra desnuda",
+   "share": 0.3
+  }
+ ],
+ "bare_patches": "30-50% de suelo desnudo en claros del este y sur",
+ "placement": {
+  "polygons_px": [
+   [
+    [
+     1231,
+     891
+    ],
+    [
+     1376,
+     904
+    ],
+    [
+     1389,
+     970
+    ],
+    [
+     1258,
+     996
+    ]
+   ],
+   [
+    [
+     1245,
+     1022
+    ],
+    [
+     1441,
+     1087
+    ],
+    [
+     1400,
+     1150
+    ],
+    [
+     1260,
+     1100
+    ]
+   ],
+   [
+    [
+     1873,
+     1598
+    ],
+    [
+     2096,
+     1620
+    ],
+    [
+     2100,
+     2030
+    ],
+    [
+     1880,
+     2000
+    ]
+   ],
+   [
+    [
+     1980,
+     790
+    ],
+    [
+     2080,
+     890
+    ],
+    [
+     2020,
+     930
+    ],
+    [
+     1980,
+     870
+    ]
+   ]
+  ],
+  "note": "claros: dos al oeste de los abetos, lote abierto al sur de Campichuelo, claro entre hileras de abetos"
+ },
+ "unknown": [
+  "especie",
+  "si son tierras de relleno"
+ ],
+ "render_hints": {
+  "technique": "texture",
+  "lod": [
+   "textura"
+  ],
+  "triangle_budget": 50,
+  "variations": 2
+ },
+ "status": "tentative"
+}

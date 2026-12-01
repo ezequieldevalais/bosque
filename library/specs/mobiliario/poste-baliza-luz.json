@@ -1,0 +1,90 @@
+{
+ "id": "poste-baliza-luz",
+ "type": "mobiliario",
+ "name": "Poste de madera con luz y caja eléctrica",
+ "confidence": 0.6,
+ "sources": [
+  {
+   "photo": "foto-006-parque-hacia-sur",
+   "region": "[95,765,150,940]",
+   "note": "poste cilíndrico gris, farol arriba y caja blanca debajo"
+  },
+  {
+   "photo": "foto-004-camino-desde-mi-casa",
+   "region": "[350,500,540,650]",
+   "note": "varios postes iguales a lo largo del borde oeste del camino"
+  }
+ ],
+ "dimensions_m": {
+  "height": {
+   "value": 1.2,
+   "range": [
+    1.0,
+    1.5
+   ],
+   "unit": "m",
+   "how": "vs altura de cámara 1,5 m y base del poste en foto-006"
+  },
+  "diameter": {
+   "value": 0.18,
+   "range": [
+    0.12,
+    0.22
+   ],
+   "unit": "m",
+   "how": "ancho 30 px a 1,5 m"
+  },
+  "spacing": {
+   "value": 8,
+   "range": [
+    5,
+    12
+   ],
+   "unit": "m",
+   "how": "distancia aparente entre postes en foto-004 (estimada por perspectiva)"
+  }
+ },
+ "materials": "tronco de madera gastado, sin pintura; farol de vidrio/plástico en el tope; caja de plástico blanco para tomacorriente/llave",
+ "colors_hex": [
+  "#8a8274",
+  "#6f685a",
+  "#f2f2f0",
+  "#cfd6d8"
+ ],
+ "parts": [
+  {
+   "name": "poste",
+   "form": "cilindro redondeado",
+   "size": "0,18 m x 1,2 m"
+  },
+  {
+   "name": "farol",
+   "form": "cúpula de vidrio sobre soporte metálico",
+   "pos": "tope, 1,1 m",
+   "size": "0,12 m"
+  },
+  {
+   "name": "caja eléctrica",
+   "form": "caja blanca 0,08 x 0,12 m",
+   "pos": "0,95 m, bajo el farol"
+  }
+ ],
+ "placement": {
+  "polyline_px": "a lo largo del borde del camino interno, lado oeste/izquierdo, 1 m hacia afuera de las piedras",
+  "ref": "camino-interno-ripio"
+ },
+ "unknown": [
+  "posiciones exactas",
+  "si todos tienen caja",
+  "si el farol es LED"
+ ],
+ "render_hints": {
+  "technique": "instanced",
+  "lod": [
+   "cilindro + dos cajas"
+  ],
+  "triangle_budget": 60,
+  "variations": 1
+ },
+ "status": "tentative"
+}

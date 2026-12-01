@@ -1,0 +1,224 @@
+{
+ "id": "casa-6",
+ "type": "casas",
+ "name": "Casa 6",
+ "status": "tentative",
+ "confidence": 0.25,
+ "module": "sin asignar",
+ "sources": [
+  {
+   "photo": "aerial-005-cenital-alternativa",
+   "region": [
+    1920,
+    1025,
+    2065,
+    1180
+   ],
+   "note": "techos muy oscuros (casi negros) más que el resto; se ven manchas rojas en caras oeste y sur de las alas"
+  }
+ ],
+ "unknown": [
+  "COLOR: manchas rojizas en las paredes vistas desde arriba; podría ser S2 rojo oscuro, sin confirmar",
+  "techo notablemente más oscuro (#3a2f2b en features.json): ¿otro material? no verificable",
+  "alturas y aberturas: solo por analogía con mi casa, no medidas",
+  "chimenea no vista",
+  "módulo/color: ver unknown de color"
+ ],
+ "placement": {
+  "px": [
+   1984,
+   1099
+  ],
+  "rot_deg": 25,
+  "note": "rot_deg de features.json (aprox.; en el cenital las alas son ortogonales a ese rumbo)"
+ },
+ "wings": [
+  {
+   "name": "ala N",
+   "center_px": [
+    1980,
+    1075
+   ],
+   "w_m": 14,
+   "d_m": 8,
+   "rot_deg": 25,
+   "tentative": true
+  },
+  {
+   "name": "ala S",
+   "center_px": [
+    1995,
+    1130
+   ],
+   "w_m": 14,
+   "d_m": 8,
+   "rot_deg": 25,
+   "tentative": true
+  },
+  {
+   "name": "ala E",
+   "center_px": [
+    2030,
+    1110
+   ],
+   "w_m": 8,
+   "d_m": 8,
+   "rot_deg": 25,
+   "tentative": true
+  }
+ ],
+ "footprint_m": {
+  "overall": {
+   "w": {
+    "value": 27,
+    "range": [
+     23,
+     30
+    ],
+    "unit": "m",
+    "how": "cenital ~145 px / 5,3"
+   },
+   "d": {
+    "value": 27,
+    "range": [
+     23,
+     30
+    ],
+    "unit": "m",
+    "how": "cenital ~145 px / 5,3"
+   }
+  }
+ },
+ "walls": {
+  "material": "revoque grueso (por analogía con mi casa y foto-007)",
+  "color_hex": [
+   "#7a1f1f"
+  ],
+  "texture": "desconocida"
+ },
+ "roof": {
+  "type": "dos aguas + faldones (cada ala con su cumbrera)",
+  "pitch_deg": {
+   "value": 30,
+   "range": [
+    22,
+    38
+   ],
+   "unit": "deg",
+   "how": "fotos 003/004/007: pendiente moderada, frontones ~60-65° de ángulo en cumbrera"
+  },
+  "material": "chapa acanalada",
+  "color_hex": [
+   "#3a2f2b",
+   "#2f3a52"
+  ],
+  "overhang_m": {
+   "value": 0.5,
+   "range": [
+    0.3,
+    0.8
+   ],
+   "unit": "m",
+   "how": "alero visible en 003/004"
+  },
+  "eave_height_m": {
+   "value": 2.6,
+   "range": [
+    2.4,
+    3.0
+   ],
+   "unit": "m",
+   "how": "puerta ~2 m en 003; alero ~1,3 puertas"
+  },
+  "ridge_height_m": {
+   "value": 5,
+   "range": [
+    4.2,
+    6
+   ],
+   "unit": "m",
+   "how": "estimado de 003/004, tentativo"
+  }
+ },
+ "gables": {
+  "style": "frontón de madera: cabios marrones a la vista en cruz/K con relleno de revoque del color de la pared",
+  "timber_color_hex": "#8a4a2c"
+ },
+ "base": {
+  "material": "piedra laja rojiza en zócalo",
+  "height_m": {
+   "value": 0.5,
+   "range": [
+    0.4,
+    0.7
+   ],
+   "unit": "m",
+   "how": "foto-003, ~1/4 de puerta"
+  },
+  "color_hex": [
+   "#b0705a",
+   "#8c5a4a",
+   "#c08a78"
+  ]
+ },
+ "openings": [
+  {
+   "kind": "ventana grande",
+   "w_m": {
+    "value": 1.8,
+    "range": [
+     1.4,
+     2.2
+    ],
+    "unit": "m",
+    "how": "foto-003 vs puerta 2 m"
+   },
+   "h_m": {
+    "value": 1.1,
+    "range": [
+     0.9,
+     1.3
+    ],
+    "unit": "m",
+    "how": "foto-003"
+   },
+   "count": null,
+   "frame_color_hex": "#2a2a2a",
+   "note": "cantidad por casa: desconocida"
+  },
+  {
+   "kind": "ventana con cortinas blancas",
+   "w_m": {
+    "value": 1.5,
+    "range": [
+     1.2,
+     1.8
+    ],
+    "unit": "m",
+    "how": "foto-004/007"
+   },
+   "h_m": {
+    "value": 1.2,
+    "range": [
+     1,
+     1.4
+    ],
+    "unit": "m",
+    "how": "foto-004/007"
+   },
+   "count": null,
+   "frame_color_hex": "#2a2a2a"
+  }
+ ],
+ "chimney": null,
+ "extras": [],
+ "render_hints": {
+  "technique": "mesh",
+  "lod": [
+   "volúmenes simples por ala + techo a dos aguas",
+   "detalle: frontones, zócalo, ventanas"
+  ],
+  "triangle_budget": 3000,
+  "variations": 1
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "id": "coniferas-oscuras-fondo",
+ "type": "arboles",
+ "name": "Coníferas verde oscuro de fondo",
+ "confidence": 0.3,
+ "sources": [
+  {
+   "photo": "foto-004-camino-desde-mi-casa",
+   "region": "[600,180,1260,420] siluetas sobre las casas",
+   "note": "siluetas cónicas altas, una más ancha tipo pino"
+  },
+  {
+   "photo": "foto-006-parque-hacia-sur",
+   "region": "[0,460,330,740] izquierda",
+   "note": "masa verde oscuro densa, redondeada"
+  },
+  {
+   "photo": "foto-007-camino-hacia-sureste",
+   "region": "[0,590,460,700] hilera al fondo",
+   "note": "hilera de siluetas cónicas bajo el cerro"
+  }
+ ],
+ "species": {
+  "common": "Conífera de verde oscuro (género sin determinar)",
+  "scientific": "Pinus / Picea / Pseudotsuga sp. ?",
+  "confidence": 0.25,
+  "alternatives": [
+   "Pinus ponderosa o P. radiata (copa más ancha, la de foto-004 ~(1060,250))",
+   "Picea abies (abeto rojo/noruego)",
+   "Pseudotsuga menziesii",
+   "Cupressus macrocarpa (ciprés de Monterrey) para las masas redondeadas de foto-006",
+   "Thuja sp."
+  ],
+  "distinguishing_features": [
+   "verde muy oscuro casi negro en sombra",
+   "siluetas cónicas y puntiagudas, 8-14 m, por encima de los techos",
+   "en la cenital: copas verde oscuro más densas que los caducifolios"
+  ]
+ },
+ "form": "cónico alto (algunos más ancho/irregular)",
+ "dimensions": {
+  "height_m": {
+   "value": 11,
+   "range": [
+    7,
+    15
+   ],
+   "unit": "m",
+   "how": "comparado con las casas (caballete ~5-6 m) en foto-004: se ven ~2 veces más altos"
+  },
+  "crown_diameter_m": {
+   "value": 4,
+   "range": [
+    2.5,
+    6
+   ],
+   "unit": "m",
+   "how": "siluetas finas en foto-004; copas en cenital ~20-30 px"
+  },
+  "trunk_diameter_m": {
+   "value": 0.35,
+   "range": [
+    0.2,
+    0.5
+   ],
+   "unit": "m",
+   "how": "no visible"
+  }
+ },
+ "foliage": {
+  "colors_hex": [
+   "#2b4631",
+   "#1f3a28",
+   "#3c5e3a"
+  ],
+  "texture": "masa opaca con texturas finas",
+  "density": "denso",
+  "season": "perennifolio"
+ },
+ "trunk": {
+  "color_hex": "#4a3b32",
+  "bark": "no visible"
+ },
+ "branching": "no distinguible",
+ "flowers_fruits": "no visible",
+ "placement": {
+  "area_ref": "bosque-denso",
+  "density_per_100m2": 2,
+  "rule": "mezclar dentro de bosque-denso (~40% de los árboles); también detrás de las casas del este (borde del recorte) y en cualquier fondo de cuadro"
+ },
+ "unknown": [
+  "especie y género",
+  "altura exacta"
+ ],
+ "render_hints": {
+  "technique": "instanced",
+  "lod": [
+   "cono 6 lados",
+   "billboard"
+  ],
+  "triangle_budget": 400,
+  "variations": 4
+ },
+ "status": "tentative"
+}

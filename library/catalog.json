@@ -10,7 +10,8 @@
     "foto-004-camino-desde-mi-casa",
     "foto-007-camino-hacia-sureste"
    ],
-   "confirmed": false
+   "confirmed": false,
+   "spec": "specs/camino-terreno/camino-interno-ripio.json"
   },
   {
    "id": "borde-canto-rodado",
@@ -22,7 +23,8 @@
     "foto-006-parque-hacia-sur",
     "foto-007-camino-hacia-sureste"
    ],
-   "confirmed": false
+   "confirmed": false,
+   "spec": "specs/piedras-borde/canto-rodado-camino-interno.json"
   },
   {
    "id": "postes-baliza",
@@ -32,7 +34,8 @@
     "foto-004-camino-desde-mi-casa",
     "foto-006-parque-hacia-sur"
    ],
-   "confirmed": false
+   "confirmed": false,
+   "spec": "specs/mobiliario/poste-baliza-luz.json"
   },
   {
    "id": "pasto-diente-de-leon",
@@ -41,7 +44,8 @@
    "photos": [
     "foto-003-fachada-mi-casa"
    ],
-   "confirmed": false
+   "confirmed": false,
+   "spec": "specs/pasto-suelo/cesped-diente-de-leon.json"
   },
   {
    "id": "abeto-azul",
@@ -51,7 +55,8 @@
    "photos": [
     "foto-004-camino-desde-mi-casa"
    ],
-   "confirmed": false
+   "confirmed": false,
+   "spec": "specs/arboles/abeto-azul-ejemplar.json"
   },
   {
    "id": "coniferas-oscuras-fondo",
@@ -62,7 +67,8 @@
     "foto-006-parque-hacia-sur",
     "foto-007-camino-hacia-sureste"
    ],
-   "confirmed": false
+   "confirmed": false,
+   "spec": "specs/arboles/coniferas-oscuras-fondo.json"
   },
   {
    "id": "abedul-joven",
@@ -72,7 +78,8 @@
     "foto-003-fachada-mi-casa",
     "foto-004-camino-desde-mi-casa"
    ],
-   "confirmed": false
+   "confirmed": false,
+   "spec": "specs/arboles/abedul-joven.json"
   },
   {
    "id": "casa-s4-fachada",
@@ -83,7 +90,8 @@
     "foto-003-fachada-mi-casa",
     "foto-004-camino-desde-mi-casa"
    ],
-   "confirmed": true
+   "confirmed": true,
+   "spec": "specs/casas/mi-casa.json"
   },
   {
    "id": "casa-roja",
@@ -110,7 +118,8 @@
    "photos": [
     "foto-006-parque-hacia-sur"
    ],
-   "confirmed": false
+   "confirmed": false,
+   "spec": "specs/pasto-suelo/cesped-diente-de-leon.json"
   },
   {
    "id": "espino-rojo",
@@ -120,7 +129,8 @@
     "foto-006-parque-hacia-sur"
    ],
    "confirmed": false,
-   "detail": "~5-6 m, copa densa y redondeada"
+   "detail": "~5-6 m, copa densa y redondeada",
+   "spec": "specs/arboles/espino-rojo.json"
   },
   {
    "id": "arbol-caducifolio-grande",
@@ -130,7 +140,8 @@
     "foto-006-parque-hacia-sur"
    ],
    "confirmed": false,
-   "detail": "~10 m, follaje verde claro"
+   "detail": "~10 m, follaje verde claro",
+   "spec": "specs/arboles/arbol-caducifolio-grande.json"
   },
   {
    "id": "retama-amarilla",
@@ -140,7 +151,8 @@
     "foto-006-parque-hacia-sur"
    ],
    "confirmed": false,
-   "detail": "~1,5 m"
+   "detail": "~1,5 m",
+   "spec": "specs/arbustos-plantas/retama-amarilla.json"
   },
   {
    "id": "casa-verde",
@@ -150,7 +162,8 @@
     "foto-007-camino-hacia-sureste"
    ],
    "confirmed": true,
-   "detail": "visible desde detrás de S1 mirando al SE (foto 007)"
+   "detail": "visible desde detrás de S1 mirando al SE (foto 007)",
+   "spec": "specs/casas/casa-verde-s1.json"
   },
   {
    "id": "conifera-dorada",
@@ -160,7 +173,8 @@
    "photos": [
     "foto-007-camino-hacia-sureste"
    ],
-   "confirmed": false
+   "confirmed": false,
+   "spec": "specs/arboles/conifera-dorada.json"
   },
   {
    "id": "arbusto-redondo-verde",
@@ -169,7 +183,8 @@
    "photos": [
     "foto-007-camino-hacia-sureste"
    ],
-   "confirmed": false
+   "confirmed": false,
+   "spec": "specs/arbustos-plantas/arbusto-redondo-verde.json"
   }
  ]
 }

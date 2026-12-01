@@ -1,0 +1,145 @@
+{
+ "id": "casa-de-tejas",
+ "type": "casas",
+ "name": "Casa de tejas (7.º módulo)",
+ "status": "tentative",
+ "confidence": 0.3,
+ "module": "tejas",
+ "sources": [
+  {
+   "photo": "aerial-005-cenital-alternativa",
+   "region": [
+    1075,
+    870,
+    1230,
+    1050
+   ],
+   "note": "techo de teja terracota/marrón a varias aguas, alas escalonadas en diagonal; claro de césped seco y camino curvo al E"
+  }
+ ],
+ "unknown": [
+  "ninguna foto a nivel de suelo: paredes, aberturas, frontones, zócalo desconocidos",
+  "color de paredes (#d9c9a8 en features.json es neutro por defecto)",
+  "altura",
+  "si tiene chimenea",
+  "largo real de cada ala (solapadas en la vista cenital/oblicua)"
+ ],
+ "placement": {
+  "px": [
+   1151,
+   963
+  ],
+  "rot_deg": 30,
+  "note": "rot_deg de features.json (aprox.; en el cenital las alas son ortogonales a ese rumbo)"
+ },
+ "wings": [
+  {
+   "name": "ala principal (diagonal NO-SE)",
+   "center_px": [
+    1150,
+    960
+   ],
+   "w_m": 16,
+   "d_m": 9,
+   "rot_deg": 30,
+   "tentative": true
+  },
+  {
+   "name": "ala NO",
+   "center_px": [
+    1100,
+    900
+   ],
+   "w_m": 8,
+   "d_m": 6,
+   "rot_deg": 30,
+   "tentative": true
+  },
+  {
+   "name": "ala SE (más baja)",
+   "center_px": [
+    1200,
+    1005
+   ],
+   "w_m": 8,
+   "d_m": 7,
+   "rot_deg": 30,
+   "tentative": true
+  }
+ ],
+ "footprint_m": {
+  "overall": {
+   "w": {
+    "value": 24,
+    "range": [
+     18,
+     30
+    ],
+    "unit": "m",
+    "how": "cenital ~155x180 px"
+   },
+   "d": {
+    "value": 20,
+    "range": [
+     14,
+     26
+    ],
+    "unit": "m",
+    "how": "idem"
+   }
+  }
+ },
+ "walls": {
+  "material": "desconocido",
+  "color_hex": [
+   "#d9c9a8"
+  ],
+  "texture": "desconocida"
+ },
+ "roof": {
+  "type": "varias aguas, empinado (oblicua-3d muestra piñón alto)",
+  "pitch_deg": {
+   "value": 40,
+   "range": [
+    30,
+    50
+   ],
+   "unit": "deg",
+   "how": "oblicua-3d, tentativo"
+  },
+  "material": "teja",
+  "color_hex": [
+   "#a8553a",
+   "#8a5a3c",
+   "#c06a48"
+  ],
+  "overhang_m": null,
+  "eave_height_m": null,
+  "ridge_height_m": {
+   "value": 7,
+   "range": [
+    5,
+    9
+   ],
+   "unit": "m",
+   "how": "aprox. por sombra y oblicua, muy tentativo"
+  }
+ },
+ "gables": null,
+ "base": null,
+ "openings": [],
+ "chimney": null,
+ "extras": [
+  "aislada en el bosque, al O del conjunto",
+  "entrada con piso de grava clara y camino de acceso curvo hacia el este"
+ ],
+ "render_hints": {
+  "technique": "mesh",
+  "lod": [
+   "volúmenes simples por ala + techo a dos aguas",
+   "detalle: frontones, zócalo, ventanas"
+  ],
+  "triangle_budget": 3000,
+  "variations": 1
+ }
+}

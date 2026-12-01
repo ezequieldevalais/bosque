@@ -1,0 +1,112 @@
+{
+ "id": "cesped-diente-de-leon",
+ "type": "pasto-suelo",
+ "name": "Césped corto con diente de león",
+ "confidence": 0.65,
+ "sources": [
+  {
+   "photo": "foto-003-fachada-mi-casa",
+   "region": "todo primer plano",
+   "note": "césped corto con flores amarillas dispersas, hojas largas y lanceoladas"
+  },
+  {
+   "photo": "foto-006-parque-hacia-sur",
+   "region": "[0,740,725,1100]",
+   "note": "césped uniforme verde medio con pocas flores"
+  }
+ ],
+ "height_cm": {
+  "value": 8,
+  "range": [
+   4,
+   15
+  ],
+  "unit": "cm",
+  "how": "hojas de ~15 cm vistas a ras en foto-003; borde rapado en foto-006"
+ },
+ "colors_hex": [
+  "#5f9a3c",
+  "#7aa648",
+  "#3f6a2a",
+  "#a8b560"
+ ],
+ "density": "denso, uniforme; cortado a ~5-8 cm",
+ "species_mix": [
+  {
+   "name": "pasto (gramíneas, mezcla de ray grass/festuca ?)",
+   "share": 0.8
+  },
+  {
+   "name": "diente de león Taraxacum officinale",
+   "share": 0.15,
+   "flowers_hex": [
+    "#f2c91c",
+    "#f0b800"
+   ],
+   "density": "flores amarillas de 2-3 cm, ~20-40 por m2 en foto-003, ~1-2 por m2 en foto-006"
+  },
+  {
+   "name": "otras hierbas/trébol",
+   "share": 0.05
+  }
+ ],
+ "bare_patches": "parches de tierra/ripio al borde del camino (foto-006); franja de pasto seco-amarillento junto a piedras",
+ "placement": {
+  "polygon_px": [
+   [
+    1520,
+    620
+   ],
+   [
+    1630,
+    630
+   ],
+   [
+    1680,
+    750
+   ],
+   [
+    1630,
+    810
+   ],
+   [
+    1540,
+    720
+   ]
+  ],
+  "others": [
+   [
+    [
+     1810,
+     580
+    ],
+    [
+     1880,
+     590
+    ],
+    [
+     1860,
+     640
+    ],
+    [
+     1820,
+     630
+    ]
+   ]
+  ],
+  "note": "parque común al centro-norte (parche tostado en la cenital pero verde en las fotos de primavera) y jardines frente a las casas: césped verde; polígonos aprox."
+ },
+ "unknown": [
+  "superficie exacta de jardines privados",
+  "estacionalidad (verde en primavera, tostado en verano según cenital)"
+ ],
+ "render_hints": {
+  "technique": "texture",
+  "lod": [
+   "textura con instancias de flores"
+  ],
+  "triangle_budget": 100,
+  "variations": 2
+ },
+ "status": "tentative"
+}
