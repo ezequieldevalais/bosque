@@ -17,7 +17,8 @@
    "name": "Borde de piedras redondeadas (canto rodado)",
    "detail": "piedras claras de 20-40 cm a lo largo del camino",
    "photos": [
-    "foto-004-camino-desde-mi-casa"
+    "foto-004-camino-desde-mi-casa",
+    "foto-006-parque-hacia-sur"
    ],
    "confirmed": false
   },
@@ -26,7 +27,8 @@
    "category": "mobiliario",
    "name": "Postes de madera con luz",
    "photos": [
-    "foto-004-camino-desde-mi-casa"
+    "foto-004-camino-desde-mi-casa",
+    "foto-006-parque-hacia-sur"
    ],
    "confirmed": false
   },
@@ -54,7 +56,8 @@
    "category": "arbol",
    "name": "Coníferas verde oscuro de fondo (especie por definir)",
    "photos": [
-    "foto-004-camino-desde-mi-casa"
+    "foto-004-camino-desde-mi-casa",
+    "foto-006-parque-hacia-sur"
    ],
    "confirmed": false
   },
@@ -96,6 +99,45 @@
     "foto-004-camino-desde-mi-casa"
    ],
    "confirmed": false
+  },
+  {
+   "id": "cesped-parque",
+   "category": "suelo",
+   "name": "Césped corto del parque común",
+   "photos": [
+    "foto-006-parque-hacia-sur"
+   ],
+   "confirmed": false
+  },
+  {
+   "id": "espino-rojo",
+   "category": "arbol",
+   "name": "Árbol de follaje/flor rojo-rosado (¿espino?)",
+   "photos": [
+    "foto-006-parque-hacia-sur"
+   ],
+   "confirmed": false,
+   "detail": "~5-6 m, copa densa y redondeada"
+  },
+  {
+   "id": "arbol-caducifolio-grande",
+   "category": "arbol",
+   "name": "Caducifolio grande de copa redonda (especie por definir)",
+   "photos": [
+    "foto-006-parque-hacia-sur"
+   ],
+   "confirmed": false,
+   "detail": "~10 m, follaje verde claro"
+  },
+  {
+   "id": "retama-amarilla",
+   "category": "planta",
+   "name": "Arbusto de flores amarillas (¿retama?)",
+   "photos": [
+    "foto-006-parque-hacia-sur"
+   ],
+   "confirmed": false,
+   "detail": "~1,5 m"
   }
  ]
 }
