@@ -1,9 +1,11 @@
+import type { SaveMeta } from './saves';
 import { CATEGORY_LABEL, searchCatalog, type CatItem, type Category } from './catalog';
 
 export type Row = { id: string; kind: string; category: string; species: string; label: string; x: number; z: number; px: [number, number]; rot: number; k: number; h?: number; extra: [string, string][]; movable: boolean; rotatable: boolean; scalable: boolean; added: boolean };
 export type Opts = { snap: number; policy: 'avisar' | 'iman' | 'rechazar'; force: boolean; height: 'typ' | 'min' | 'max' | 'rnd' };
 export type Handlers = {
   pick(item: CatItem | undefined): void; undo(): void; redo(): void; exportJson(): void; importText(t: string): void; reset(): void; saveProject(): void;
+  saveVersion(name: string, note: string): void; loadVersion(slug: string): void; overwriteVersion(slug: string): void; deleteVersion(slug: string): void;
   field(f: 'x' | 'z' | 'rot' | 'k' | 'h', v: number): void; duplicate(): void; del(): void; opts(o: Opts): void;
 };
 export const KEYS: [string, string][] = [['B', 'entrar / salir del modo'], ['clic', 'seleccionar (Shift: varios)'], ['arrastrar', 'mover pegado al suelo (Shift: eje fijo, Alt: sin snap)'], ['Q / E', 'rotar -15° / +15° (Shift: 1°); Alt+rueda también'], ['+ / -', 'escala x1,1 / ÷1,1'], ['D', 'duplicar'], ['Supr', 'borrar'], ['Ctrl+Z / Ctrl+Shift+Z', 'deshacer / rehacer'], ['Esc', 'cancelar colocación / deseleccionar'], ['Shift+arrastre', 'pincel (con un elemento del catálogo elegido)'], ['G T L R H', 'siguen igual (F y P no se usan en este modo)']];
@@ -28,6 +30,7 @@ export function createPanel(catalog: CatItem[], h: Handlers) {
 <tr><td>Forzar</td><td><input type="checkbox" id="bforce"> ignorar imán / rechazo</td></tr>
 <tr><td>Altura nueva</td><td><select id="bh"><option value="typ">típica</option><option value="min">mínima</option><option value="max">máxima</option><option value="rnd">aleatoria</option></select></td></tr></table>
 <h3>Selección</h3><div id="bsel"></div>
+<h3>Versiones</h3><div class="dim" id="bvmode"></div><div id="bvcur"></div><div><input type="text" id="bvname" placeholder="nombre de la versión" maxlength="60" style="width:100%;box-sizing:border-box"><input type="text" id="bvnote" placeholder="nota (opcional)" maxlength="200" style="width:100%;box-sizing:border-box;margin-top:2px"><button id="bvsave">Guardar versión</button></div><div id="bvlist"></div>
 <h3>Ediciones</h3><div><button id="bund">Deshacer</button><button id="bred">Rehacer</button><button id="bdup">Duplicar</button><button id="bdel">Borrar</button></div>
 <div><button id="bexp">Exportar JSON</button><button id="bimp">Importar JSON</button><button id="bsave">Guardar en el proyecto</button><button id="breset">Volver al original</button><input type="file" id="bfile" accept=".json" style="display:none"></div><div class="dim" id="bcount"></div>
 <h3>Teclas</h3><table>${KEYS.map(([k, d]) => `<tr><td><kbd>${k}</kbd></td><td>${d}</td></tr>`).join('')}</table>`;
@@ -47,6 +50,7 @@ export function createPanel(catalog: CatItem[], h: Handlers) {
   $('bq').addEventListener('input', drawCat); drawCat();
   const click = (id: string, f: () => void) => ($(id).onclick = f);
   click('bund', h.undo); click('bred', h.redo); click('bdup', h.duplicate); click('bdel', h.del); click('bexp', h.exportJson); click('bsave', h.saveProject); click('breset', h.reset);
+  click('bvsave', () => { h.saveVersion($<HTMLInputElement>('bvname').value, $<HTMLInputElement>('bvnote').value); });
   click('bimp', () => $<HTMLInputElement>('bfile').click());
   $<HTMLInputElement>('bfile').onchange = async (e) => { const f = (e.target as HTMLInputElement).files?.[0]; if (f) h.importText(await f.text()); (e.target as HTMLInputElement).value = ''; };
   const field = (f: 'x' | 'z' | 'rot' | 'k' | 'h', label: string, v: number | undefined, on: boolean, step: string) => v === undefined ? '' : `<tr><td>${label}</td><td><input type="number" data-f="${f}" step="${step}" value="${Math.round(v * 1000) / 1000}" ${on ? '' : 'disabled'}></td></tr>`;
@@ -57,6 +61,18 @@ export function createPanel(catalog: CatItem[], h: Handlers) {
     status: (t: string, warn = false) => { $('bstatus').innerHTML = t ? `<span class="${warn ? 'warn' : 'dim'}">${t}</span>` : ''; },
     source: (t: string) => { $('bsrc').textContent = t; },
     counts: (n: number, canUndo: boolean, canRedo: boolean) => { $('bcount').textContent = `${n} operaciones de edición`; $<HTMLButtonElement>('bund').disabled = !canUndo; $<HTMLButtonElement>('bred').disabled = !canRedo; },
+    versions(list: SaveMeta[], mode: string, loaded: string | undefined, modified: boolean) {
+      $('bvmode').textContent = mode === 'proyecto' ? 'Se guardan en data/saves/ (dev server).' : 'Sin dev server: se guardan en el localStorage del navegador; usá Exportar / Importar para respaldo.';
+      $('bvcur').innerHTML = loaded ? `Cargada: <b>${loaded}</b>${modified ? ' <span class="warn">· modificada</span>' : ' <span class="dim">· sin cambios</span>'}` : '<span class="dim">ninguna versión cargada</span>';
+      const box = $('bvlist'); box.textContent = '';
+      if (!list.length) { box.innerHTML = '<span class="dim">sin versiones guardadas</span>'; return; }
+      for (const v of list) {
+        const row = document.createElement('div'); row.style.cssText = 'border-top:1px solid #2c382a;padding:3px 0';
+        const t = document.createElement('div'); t.textContent = `${v.name} · ${v.saved_at.slice(0, 16).replace('T', ' ')} · ${v.count} ops${v.note ? ' · ' + v.note : ''}`; row.appendChild(t);
+        for (const [label, fn] of [['Cargar', h.loadVersion], ['Sobrescribir', h.overwriteVersion], ['Borrar', h.deleteVersion]] as const) { const b = document.createElement('button'); b.textContent = label; b.onclick = () => fn(v.slug); row.appendChild(b); }
+        box.appendChild(row);
+      }
+    },
     placing: (t: string) => { $('bsel0').textContent = t; },
     selection(rows: Row[], issue?: string) {
       if (!rows.length) { $('bsel').innerHTML = '<span class="dim">nada seleccionado</span>'; return; }

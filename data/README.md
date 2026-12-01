@@ -21,3 +21,17 @@
 - Ids: plants `<species>:<n>` (n = order inside the species in the deterministic planting), stones `piedra-borde:<n>` / `piedra-isla:<n>`, posts `poste-baliza-luz:<n>`, props / constructions / houses = spec ids, added = `add-<n>`. Changing specs can shift the plant / stone indices.
 - `add.category`: arboles, arbustos, piedras (`canto-rodado-20|35|55|70`, `piedra-suelta`), pasto (`parche-<spec>`), mobiliario, construcciones. `seed` fixes the variant.
 - Files with a higher `version` are refused; older ones are migrated on load.
+
+## Named versions (`data/saves/`)
+
+The panel "Versiones" (mode B) keeps named snapshots: name + optional note, buttons Cargar / Sobrescribir / Borrar (with confirmation). Each version is `data/saves/<slug>.json`, the same versioned format as `user-edits.json` plus `name` and `note`:
+
+```json
+{ "version": 1, "saved_at": "2026-12-01T22:31:00.000Z", "name": "Base", "note": "antes de mover S4", "ops": [ ... ] }
+```
+
+- `<slug>` comes from the name (lowercase, no accents, `a-z0-9` and single dashes, max 60 chars). Saving over an existing slug asks for confirmation.
+- A version stores the compacted state (one move / rotate / scale / delete per element + the adds), without undo history.
+- Cargar replaces the current edits with the version's as ONE undo step (an internal `{"op":"reset","id":""}` followed by its ops; Ctrl+Z brings the previous state back). The working edits keep autosaving to `user-edits.json`. The panel shows which version is loaded and "modificada" when the current state differs from it.
+- Dev endpoints (vite plugin, dev server only): `GET /__builder/saves` (list: slug, name, note, saved_at, count), `GET|POST|DELETE /__builder/saves/<slug>`. Slugs outside `^[a-z0-9]+(-[a-z0-9]+)*$` (so no `..`, no `/`) are refused; bodies are limited to 5 MB. `BUILDER_DATA=<dir>` redirects the whole store (used for tests).
+- Without the dev server the versions live in the browser's localStorage (key `bosque.saves`); use Exportar / Importar to back them up. The panel says which store is in use.

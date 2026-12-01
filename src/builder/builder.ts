@@ -7,7 +7,9 @@ import { looseStone } from '../elements/stones';
 import { num } from '../elements/specs';
 import { createWorld, type Entity, type Env, type Xf } from './adapters';
 import { buildCatalog, findItem, scaleForHeight, type CatItem, type Kind } from './catalog';
-import { emptyState, History, nextAddId, normalizeOp, reduceOps, type AddOp, type EditState, type Op } from './ops';
+import { emptyState, History, nextAddId, normalizeOp, reduceOps, signature, type AddOp, type EditState, type Op } from './ops';
+import { collides, detectBackend, makeSave, sortSaves, type Backend, type SaveMeta } from './saves';
+import { isSafeSlug, slugify } from './slug';
 import { PATCH_RADIUS } from './patch';
 import { chooseSource, loadLocal, loadProject, parse, saveLocal, saveProject, serialize } from './store';
 import { createPanel, type Opts, type Row } from './ui';
@@ -34,13 +36,50 @@ export function createBuilder(d: BuilderDeps) {
   const rowOf = (e: Entity): Row => { const g = e.get(), px = localToPx(c, g.x, g.z); return { id: e.id, kind: e.kind, category: e.category, species: e.species, label: e.label, x: g.x, z: g.z, px, rot: g.rot, k: g.k, h: g.h, extra: e.extra(), movable: e.movable, rotatable: e.rotatable, scalable: e.scalable, added: e.added }; };
   const panel = createPanel(catalog, {
     pick: (item) => startPlacing(item), undo: () => undo(), redo: () => redo(), exportJson: () => exportJson(), importText: (t) => importText(t), reset: () => reset(), saveProject: () => flush(true),
+    saveVersion: (n, note) => saveVersion(n, note), loadVersion: (s) => loadVersion(s), overwriteVersion: (s) => overwriteVersion(s), deleteVersion: (s) => deleteVersion(s),
     field: (f, v) => editField(f, v), duplicate: () => duplicate(), del: () => del(), opts: (o) => { opts = o; refresh(); },
   });
+  // ---------- named versions (data/saves/<slug>.json, or localStorage without the dev server) ----------
+  let backend: Backend | undefined, saves: SaveMeta[] = [], loaded: { slug: string; name: string; sig: string } | undefined;
+  const LOADED_KEY = 'bosque.loaded-save';
+  const setLoaded = (l: typeof loaded) => { loaded = l; try { l ? localStorage.setItem(LOADED_KEY, JSON.stringify(l)) : localStorage.removeItem(LOADED_KEY); } catch { /* private mode */ } };
+  const drawVersions = () => panel.versions(sortSaves(saves), backend?.mode ?? 'localStorage', loaded?.name, !!loaded && signature(history.ops, c) !== loaded.sig);
+  async function refreshSaves() { if (!backend) backend = await detectBackend(c); saves = await backend.list(); drawVersions(); }
+  async function putVersion(slug: string, name: string, note: string) {
+    const f = makeSave(name, note, history.ops, c);
+    if (!(await backend!.put(slug, f))) return panel.status('no se pudo guardar la versión', true);
+    setLoaded({ slug, name, sig: signature(f.ops, c) }); panel.status(`versión "${name}" guardada (${f.ops.length} ops)`); await refreshSaves();
+  }
+  async function saveVersion(name: string, note: string) {
+    const slug = slugify(name.trim());
+    if (!slug || !isSafeSlug(slug)) return panel.status('nombre inválido (vacío o de más de 60 caracteres)', true);
+    await refreshSaves();
+    if (collides(slug, saves) && !confirm(`Ya existe la versión "${slug}". ¿Sobrescribirla?`)) return;
+    await putVersion(slug, name.trim(), note.trim());
+  }
+  async function overwriteVersion(slug: string) {
+    const m = saves.find((s) => s.slug === slug); if (!m || !confirm(`¿Sobrescribir "${m.name}" con las ediciones actuales?`)) return;
+    await putVersion(slug, m.name, m.note);
+  }
+  async function deleteVersion(slug: string) {
+    const m = saves.find((s) => s.slug === slug); if (!m || !confirm(`¿Borrar la versión "${m.name}"? No se puede deshacer.`)) return;
+    if (!(await backend!.del(slug))) return panel.status('no se pudo borrar', true);
+    if (loaded?.slug === slug) setLoaded(undefined);
+    panel.status(`versión "${m.name}" borrada`); await refreshSaves();
+  }
+  /** Replaces the current edits by the version's: one history step (reset + its ops), so Ctrl+Z brings the previous state back. */
+  async function loadVersion(slug: string) {
+    const f = await backend!.get(slug); if (!f) return panel.status('versión no encontrada', true);
+    lastKey = ''; history.commit([{ op: 'reset', id: '' }, ...f.ops]);
+    sync(reduceOps(history.ops)); persist(); setLoaded({ slug, name: f.name || slug, sig: signature(f.ops, c) }); refresh();
+    panel.status(`versión "${f.name || slug}" cargada (Ctrl+Z la deshace)`);
+  }
   const refresh = () => {
     const es = sel.map(ent).filter((e): e is Entity => !!e);
     const g = es[0]?.get();
     panel.selection(es.map(rowOf), es[0] && g ? issueText(issueAt(es[0], g.x, g.z)) : undefined);
     panel.counts(history.ops.length, history.canUndo, history.canRedo);
+    drawVersions();
   };
 
   // ---------- state <-> scene ----------
@@ -290,9 +329,10 @@ export function createBuilder(d: BuilderDeps) {
       const file = await loadProject(c), local = loadLocal(c), pick = chooseSource(file, local);
       panel.source(pick.data ? `Ediciones cargadas de: ${pick.source} (${pick.data.ops.length} ops, ${pick.data.saved_at.slice(0, 16).replace('T', ' ')})` : 'Sin ediciones guardadas');
       if (pick.data) { history = new History(pick.data.ops); sync(reduceOps(history.ops)); }
-      refresh();
+      try { const l = JSON.parse(localStorage.getItem(LOADED_KEY) ?? 'null'); if (l?.slug) loaded = l; } catch { /* none */ }
+      await refreshSaves(); refresh();
     },
-    debug: { select: (ids: string[]) => { sel = ids; refresh(); }, commit, undo, redo, ops: () => history.ops, sel: () => sel, startPlacing, place, ent, placeCursor: (x: number, z: number) => { cursor = { x, z }; place_ghost(); }, flush: () => flush(true), exportOps: () => serialize(history.ops, c) },
+    debug: { select: (ids: string[]) => { sel = ids; refresh(); }, commit, undo, redo, ops: () => history.ops, sel: () => sel, startPlacing, place, ent, placeCursor: (x: number, z: number) => { cursor = { x, z }; place_ghost(); }, flush: () => flush(true), saveVersion, loadVersion, deleteVersion, saves: () => saves, exportOps: () => serialize(history.ops, c) },
   };
 }
 export type Builder = ReturnType<typeof createBuilder>;

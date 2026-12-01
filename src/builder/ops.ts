@@ -6,6 +6,7 @@ export type Op =
   | { op: 'rotate'; id: string; rot_deg: number; g?: number }
   | { op: 'scale'; id: string; scale: number; g?: number }
   | { op: 'delete'; id: string; g?: number }
+  | { op: 'reset'; id: ''; g?: number } /* drop everything before it (loading a named version) */
   | { op: 'add'; id: string; category: string; species: string; x: number; z: number; px?: [number, number]; rot_deg: number; scale: number; seed: number; g?: number };
 export type AddOp = Extract<Op, { op: 'add' }>;
 export type Edit = { x?: number; z?: number; rot?: number; scale?: number; deleted?: boolean };
@@ -18,6 +19,7 @@ export function reduceOps(ops: Op[]): EditState {
   const st = emptyState();
   for (const o of ops) {
     const a = st.added.get(o.id);
+    if (o.op === 'reset') { st.over.clear(); st.added.clear(); continue; }
     if (o.op === 'add') { st.added.set(o.id, { ...o }); st.over.delete(o.id); continue; }
     if (o.op === 'delete') { if (a) st.added.delete(o.id); else st.over.set(o.id, { ...st.over.get(o.id), deleted: true }); continue; }
     if (a) {
@@ -77,3 +79,19 @@ export function normalizeOp(o: Op, c: Calibration): Op {
   const px = localToPx(c, x, z);
   return { ...o, x: r(x, 3), z: r(z, 3), px: [r(px[0], 1), r(px[1], 1)] } as Op;
 }
+
+/** Minimal ops that rebuild the same state (what a named version stores): no history, no reset, sorted. */
+export function compact(ops: Op[]): Op[] {
+  const st = reduceOps(ops), out: Op[] = [];
+  for (const id of [...st.over.keys()].sort()) {
+    const e = st.over.get(id)!;
+    if (e.x !== undefined && e.z !== undefined) out.push({ op: 'move', id, x: e.x, z: e.z });
+    if (e.rot !== undefined) out.push({ op: 'rotate', id, rot_deg: e.rot });
+    if (e.scale !== undefined) out.push({ op: 'scale', id, scale: e.scale });
+    if (e.deleted) out.push({ op: 'delete', id });
+  }
+  for (const id of [...st.added.keys()].sort()) { const { g, ...a } = st.added.get(id)!; out.push(a); }
+  return out;
+}
+/** Comparable fingerprint of the state an ops list produces (px and undo grouping ignored). */
+export const signature = (ops: Op[], c: Calibration): string => JSON.stringify(compact(ops).map((o) => { const { g, px, ...r } = normalizeOp(o, c) as any; return r; }));

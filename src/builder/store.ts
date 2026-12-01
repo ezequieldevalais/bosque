@@ -9,7 +9,7 @@ export function serialize(ops: Op[], c: Calibration, now = new Date()): EditsFil
   return { version: VERSION, saved_at: now.toISOString(), ops: ops.map((o) => normalizeOp(o, c)) };
 }
 
-const KINDS = ['move', 'rotate', 'scale', 'delete', 'add'];
+const KINDS = ['move', 'rotate', 'scale', 'delete', 'add', 'reset'];
 /** Accepts the current and older versions (missing x/z are rebuilt from px; unknown ops are dropped and counted); newer versions are refused. */
 export function parse(text: string | object, c: Calibration): { file: EditsFile; dropped: number } {
   const j: any = typeof text === 'string' ? JSON.parse(text) : text;
