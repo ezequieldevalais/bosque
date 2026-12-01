@@ -23,6 +23,21 @@ export function wingsOf(spec: any, c: Calibration): Wing[] {
     });
 }
 
+/** Which sides of each wing touch a neighbouring wing (footprints within `off` m): `end` = [+x, -x] gable ends, `cov[side]` = per 0.25 m bin along the long side (side 0: +z, 1: -z). Shared sides get no roof overhang, so neighbouring roofs meet on the wall line instead of crossing. */
+export type Share = { end: [boolean, boolean]; cov: [boolean[], boolean[]]; any: [boolean, boolean] };
+export const STEP = 0.25;
+const inWing = (q: Wing, x: number, z: number, m: number) => { const dx = x - q.x, dz = z - q.z, c = Math.cos(q.ry), s = Math.sin(q.ry); return Math.abs(dx * c - dz * s) <= q.w / 2 + m && Math.abs(dx * s + dz * c) <= q.d / 2 + m; };
+export function sharing(wings: Wing[], off = 0.2): Share[] {
+  return wings.map((a, i) => {
+    const W = (x: number, z: number) => [a.x + x * Math.cos(a.ry) + z * Math.sin(a.ry), a.z - x * Math.sin(a.ry) + z * Math.cos(a.ry)];
+    const hit = (x: number, z: number) => { const [wx, wz] = W(x, z); return wings.some((b, j) => j !== i && inWing(b, wx, wz, off)); };
+    const nb = Math.ceil(a.w / STEP), nd = Math.ceil(a.d / STEP);
+    const cov = [1, -1].map((sz) => Array.from({ length: nb }, (_, j) => hit(-a.w / 2 + (j + 0.5) * (a.w / nb), sz * (a.d / 2 + off)))) as [boolean[], boolean[]];
+    const end = [1, -1].map((sx) => Array.from({ length: nd }, (_, j) => hit(sx * (a.w / 2 + off), -a.d / 2 + (j + 0.5) * (a.d / nd))).filter(Boolean).length >= 3) as [boolean, boolean];
+    return { end, cov, any: [cov[0].some(Boolean), cov[1].some(Boolean)] };
+  });
+}
+
 type Shade = (x: number, y: number, z: number) => number;
 export function paint(g: BufferGeometry, hex: string, m: Matrix4, shade?: Shade): BufferGeometry {
   g.applyMatrix4(m);
@@ -59,7 +74,7 @@ export function ribbed(p0: number[], p1: number[], p2: number[], p3: number[], r
 /** One merged, vertex-colored geometry (world coordinates) for all wings of a module. */
 export function houseGeometry(spec: any, ctx: Ctx): BufferGeometry {
   const rnd = mulberry32(7 + Math.round(num(spec.confidence, 0.5) * 100) + (spec.id?.length ?? 0));
-  const wings = wingsOf(spec, ctx.c);
+  const wings = wingsOf(spec, ctx.c), shares = sharing(wings);
   const parts: BufferGeometry[] = [];
   const pitch = (num(spec.roof?.pitch_deg, 30) * Math.PI) / 180;
   const eave1 = num(spec.roof?.eave_height_m, 2.6); // neutral default when the spec has none; a wing with floors: n gets n storeys of this height
@@ -89,7 +104,7 @@ export function houseGeometry(spec: any, ctx: Ctx): BufferGeometry {
     const hip = wg.hip || (isTile && /4 aguas|núcleo/i.test(wg.name ?? ''));
 
     // walls: subdivided box (rough plaster tone per vertex, jittered) + round corner posts
-    const wallH = eave + 1.2;
+    const h0w = eave + ov * Math.tan(pitch), wallH = h0w + 1.2;
     const wb = new BoxGeometry(w, wallH, d, Math.ceil(w / 0.8), Math.ceil(wallH / 0.8), Math.ceil(d / 0.8));
     const wp = wb.getAttribute('position');
     for (let k = 0; k < wp.count; k++) { // tiny relief on the faces ("mordidos" del revoque)
@@ -97,8 +112,8 @@ export function houseGeometry(spec: any, ctx: Ctx): BufferGeometry {
       if (Math.abs(Math.abs(wp.getX(k)) - w / 2) < 1e-4) wp.setX(k, wp.getX(k) + dx);
       if (Math.abs(Math.abs(wp.getZ(k)) - d / 2) < 1e-4) wp.setZ(k, wp.getZ(k) + dx);
     }
-    add(wb, wallHex, T(0, (eave - 1.2) / 2, 0), tone);
-    for (const sx of [1, -1]) for (const sz of [1, -1]) add(new CylinderGeometry(0.11, 0.11, eave + 0.1, 8), wallHex, T(sx * (w / 2 - 0.02), (eave - 0.1) / 2, sz * (d / 2 - 0.02)), tone);
+    add(wb, wallHex, T(0, (h0w - 1.2) / 2, 0), tone);
+    for (const sx of [1, -1]) for (const sz of [1, -1]) add(new CylinderGeometry(0.11, 0.11, h0w + 0.1, 8), wallHex, T(sx * (w / 2 - 0.02), (h0w - 0.1) / 2, sz * (d / 2 - 0.02)), tone);
 
     // stone plinth: two courses of irregular slabs + cap
     if (plinthH > 0) {
@@ -117,33 +132,43 @@ export function houseGeometry(spec: any, ctx: Ctx): BufferGeometry {
 
     for (let f = 1; f < floors; f++) add(new BoxGeometry(w + 0.08, 0.14, d + 0.08), '#a9a39a', T(0, eave1 * f, 0)); // slab line between storeys
 
-    // roof
-    const a = w / 2 + ov, sp = d / 2 + ov, ridge = eave + sp * Math.tan(pitch), rw = eave + (d / 2) * Math.tan(pitch);
+    // roof: every wing shares the wall-line height h0; overhang only on free sides (sh), so roofs of touching wings meet without crossing
+    const tn = Math.tan(pitch), h0 = eave + ov * tn, sp = d / 2 + ov, ridge = h0 + (d / 2) * tn, rw = ridge, sh = shares[i], oE = [sh.end[0] ? 0 : ov, sh.end[1] ? 0 : ov];
     const rib = (p0: number[], p1: number[], p2: number[], p3: number[]) => { const r = ribbed(p0, p1, p2, p3, isTile ? 0.35 : 0.28); let k = 0; add(r.g, roofHex, new Matrix4(), () => (isTile ? 1 + (r.tones[k++] - 1) * 0.4 : r.tones[k++])); };
     if (hip) {
-      const Lh = Math.max(a - sp, 0);
-      rib([-a, eave, -sp], [a, eave, -sp], [Lh, ridge, 0], [-Lh, ridge, 0]);
-      rib([a, eave, sp], [-a, eave, sp], [-Lh, ridge, 0], [Lh, ridge, 0]);
-      add(tri(-a, eave, sp, -a, eave, -sp, -Lh, ridge, 0), roofHex, new Matrix4(), () => 0.95);
-      add(tri(a, eave, -sp, a, eave, sp, Lh, ridge, 0), roofHex, new Matrix4(), () => 0.95);
-    } else if (wg.shed) { // blind wall (photos): one-slope roof rising to the outer side; bearing -> which local axis/sign is "high"
+      const a = w / 2 + ov, Lh = Math.max(a - sp, 0), e0 = eave, rg = e0 + sp * tn;
+      rib([-a, e0, -sp], [a, e0, -sp], [Lh, rg, 0], [-Lh, rg, 0]);
+      rib([a, e0, sp], [-a, e0, sp], [-Lh, rg, 0], [Lh, rg, 0]);
+      add(tri(-a, e0, sp, -a, e0, -sp, -Lh, rg, 0), roofHex, new Matrix4(), () => 0.95);
+      add(tri(a, e0, -sp, a, e0, sp, Lh, rg, 0), roofHex, new Matrix4(), () => 0.95);
+    } else if (wg.shed && floors < 2) { // two storeys: the blind 5-5.5 m wall is just the upper-floor wall, plain gable below // blind wall (photos): one-slope roof rising to the outer side; bearing -> which local axis/sign is "high"
       const bx = Math.sin((wg.shed.bearing * Math.PI) / 180), bz = -Math.cos((wg.shed.bearing * Math.PI) / 180);
       const dx = bx * Math.cos(wg.ry) - bz * Math.sin(wg.ry), dz = bx * Math.sin(wg.ry) + bz * Math.cos(wg.ry);
       const alongX = Math.abs(dx) > Math.abs(dz), sg = (alongX ? dx : dz) >= 0 ? 1 : -1, A = alongX ? w : d, B = alongX ? d : w; // A: slope direction, B: across
-      const hs = wg.shed.high, k = (hs - eave) / (A / 2 + ov), top = eave + k * (A + 2 * ov), P = (aa: number, bb: number, y: number) => (alongX ? [aa, y, bb] : [bb, y, aa]);
-      const lo = -sg * (A / 2 + ov), hi = sg * (A / 2 + ov), bw = B / 2 + ov;
-      rib(P(lo, -bw, eave), P(lo, bw, eave), P(hi, bw, top), P(hi, -bw, top));
-      for (const e of [B / 2 + 0.01, -B / 2 - 0.01]) add(tri(...P(-sg * A / 2, e, eave), ...P(sg * A / 2, e, eave), ...P(sg * A / 2, e, hs)), wallHex, new Matrix4(), tone);
+      const hs = Math.max(wg.shed.high, h0 + 0.5), k = (hs - h0) / A, P = (aa: number, bb: number, y: number) => (alongX ? [aa, y, bb] : [bb, y, aa]);
+      const ovAt = (axisX: boolean, sign: number) => (axisX ? (sh.end[sign > 0 ? 0 : 1] ? 0 : ov) : (sh.any[sign > 0 ? 0 : 1] ? 0 : ov));
+      const oLo = ovAt(alongX, -sg), oHi = ovAt(alongX, sg), oP = ovAt(!alongX, 1), oN = ovAt(!alongX, -1);
+      const lo = -sg * (A / 2 + oLo), hi = sg * (A / 2 + oHi), yl = h0 - k * oLo, yh = hs + k * oHi;
+      rib(P(lo, -(B / 2 + oN), yl), P(lo, B / 2 + oP, yl), P(hi, B / 2 + oP, yh), P(hi, -(B / 2 + oN), yh));
+      for (const e of [B / 2 + 0.01, -B / 2 - 0.01]) add(tri(...P(-sg * A / 2, e, h0), ...P(sg * A / 2, e, h0), ...P(sg * A / 2, e, hs)), wallHex, new Matrix4(), tone);
       const hw = sg * (A / 2 + 0.01);
-      add(tri(...P(hw, -B / 2, eave), ...P(hw, B / 2, eave), ...P(hw, B / 2, hs)), wallHex, new Matrix4(), tone);
-      add(tri(...P(hw, -B / 2, eave), ...P(hw, B / 2, hs), ...P(hw, -B / 2, hs)), wallHex, new Matrix4(), tone);
+      add(tri(...P(hw, -B / 2, h0), ...P(hw, B / 2, h0), ...P(hw, B / 2, hs)), wallHex, new Matrix4(), tone);
+      add(tri(...P(hw, -B / 2, h0), ...P(hw, B / 2, hs), ...P(hw, -B / 2, hs)), wallHex, new Matrix4(), tone);
     } else {
-      rib([-a, eave, -sp], [a, eave, -sp], [a, ridge, 0], [-a, ridge, 0]);
-      rib([a, eave, sp], [-a, eave, sp], [-a, ridge, 0], [a, ridge, 0]);
-      for (const x of [w / 2 + 0.01, -w / 2 - 0.01]) add(tri(x, eave, -d / 2, x, eave, d / 2, x, rw, 0), wallHex, new Matrix4(), (xx, y, z) => tone(xx, y, z));
-      if (timber) for (const sx of [1, -1]) { // wooden cross rafters on the gables ("cuernos" past the peak)
-        const x = sx * (w / 2 + 0.05), P = (y: number, z: number) => new Vector3(x, y, z), k = rw - eave;
-        for (const [p, q] of [[P(eave, -d / 2 - 0.2), P(rw + 0.3, 0.05)], [P(eave, d / 2 + 0.2), P(rw + 0.3, -0.05)], [P(eave, 0), P(rw, 0)], [P(eave + k * 0.4, -d * 0.3), P(eave + k * 0.4, d * 0.3)], [P(eave, -d * 0.4), P(eave + k * 0.4, 0)], [P(eave, d * 0.4), P(eave + k * 0.4, 0)]]) {
+      const xl = -(w / 2 + oE[1]), xr = w / 2 + oE[0], nb = sh.cov[0].length, bw = w / nb;
+      for (const [side, sz] of [[0, 1], [1, -1]] as [0 | 1, number][]) { // each long slope in strips: free stretches keep the eave overhang, shared stretches stop on the wall line
+        for (let j = 0; j < nb;) {
+          let e = j; while (e + 1 < nb && sh.cov[side][e + 1] === sh.cov[side][j]) e++;
+          const o = sh.cov[side][j] ? 0 : ov, x0 = j === 0 ? xl : -w / 2 + j * bw, x1 = e === nb - 1 ? xr : -w / 2 + (e + 1) * bw, z = sz * (d / 2 + o), y = h0 - o * tn;
+          if (sz > 0) rib([x1, y, z], [x0, y, z], [x0, ridge, 0], [x1, ridge, 0]); else rib([x0, y, z], [x1, y, z], [x1, ridge, 0], [x0, ridge, 0]);
+          j = e + 1;
+        }
+      }
+      for (const x of [w / 2 + 0.01, -w / 2 - 0.01]) add(tri(x, h0, -d / 2, x, h0, d / 2, x, ridge, 0), wallHex, new Matrix4(), (xx, y, z) => tone(xx, y, z));
+      if (timber) for (const sx of [1, -1]) { // wooden cross rafters on the gables ("cuernos" past the peak); not on a gable buried in a neighbour
+        if (sh.end[sx > 0 ? 0 : 1]) continue;
+        const x = sx * (w / 2 + 0.05), P = (y: number, z: number) => new Vector3(x, y, z), k = rw - h0;
+        for (const [p, q] of [[P(h0, -d / 2 - 0.2), P(rw + 0.3, 0.05)], [P(h0, d / 2 + 0.2), P(rw + 0.3, -0.05)], [P(h0, 0), P(rw, 0)], [P(h0 + k * 0.4, -d * 0.3), P(h0 + k * 0.4, d * 0.3)], [P(h0, -d * 0.4), P(h0 + k * 0.4, 0)], [P(h0, d * 0.4), P(h0 + k * 0.4, 0)]]) {
           const b = beam(p, q, 0.1); add(b.g, timber, b.m);
         }
       }
@@ -151,7 +176,7 @@ export function houseGeometry(spec: any, ctx: Ctx): BufferGeometry {
 
     // balanced-flue stove outlets (user: NOT chimneys): short thin tube + cap on the roof slope
     for (const f of (spec.balanced_flues ?? []).filter((q: any) => q.wing === wg.name)) {
-      const fx = f.u * w, fz = f.v * d, fy = eave + (d / 2 - Math.abs(fz)) * Math.tan(pitch);
+      const fx = f.u * w, fz = f.v * d, fy = h0 + (d / 2 - Math.abs(fz)) * tn;
       add(new CylinderGeometry(0.04, 0.04, 0.6, 6), '#b5b8bb', T(fx, fy + 0.25, fz));
       add(new CylinderGeometry(0.08, 0.06, 0.1, 6), f.cap_hex ?? '#8a8d90', T(fx, fy + 0.6, fz));
     }

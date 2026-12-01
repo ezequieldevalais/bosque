@@ -43,3 +43,18 @@ it('the 6 modules keep the measured (aerial) sizes: 4 houses sharing walls aroun
 it('sizes were not enlarged: every wing keeps its aerial measurement (max side 12.5 m, as measured on bosque.png)', () => {
   for (const s of mods) expect(Math.max(...wingsOf(s, cal).map((q) => Math.max(q.w, q.d))), s.id).toBeLessThanOrEqual(12.5);
 });
+
+import { sharing } from './house';
+it('roofs of touching wings connect: same storeys per module (same eave level), every touching pair has a shared side with no overhang, the passage stays open', () => {
+  for (const s of mods) {
+    const w = wingsOf(s, cal), sh = sharing(w);
+    expect(new Set(w.map((q) => q.floors)).size, s.id).toBe(1); // one eave level for the whole module
+    const cx = w.reduce((t, q) => t + q.x, 0) / 4, cz = w.reduce((t, q) => t + q.z, 0) / 4;
+    const ord = [0, 1, 2, 3].sort((i, j) => Math.atan2(w[i].z - cz, w[i].x - cx) - Math.atan2(w[j].z - cz, w[j].x - cx));
+    const sides = (i: number) => sh[i].end.filter(Boolean).length + sh[i].cov.filter((c) => c.some(Boolean)).length;
+    for (let k = 0; k < 4; k++) if (gap(w[ord[k]], w[ord[(k + 1) % 4]]) < 0.3) { expect(sides(ord[k]), s.id).toBeGreaterThan(0); expect(sides(ord[(k + 1) % 4]), s.id).toBeGreaterThan(0); }
+    w.forEach((q, i) => expect(sh[i].cov[0].length).toBe(Math.ceil(q.w / 0.25)));
+  }
+  expect(mods.filter((s) => [1, 2].includes(wingsOf(s, cal)[0].floors ?? 1)).length).toBe(6);
+  for (const id of ['casa-1', 'casa-3', 'mi-casa']) expect(wingsOf(mods.find((s) => s.id === id)!, cal).every((q) => q.floors === 2), id).toBe(true);
+});

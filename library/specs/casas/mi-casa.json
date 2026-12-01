@@ -78,7 +78,8 @@
    "ridge_dir": "caballete a lo largo de w, rumbo SSE-NNO (152 deg desde el N, eje sin sentido)",
    "note": "visible solo desde el aire; analogía",
    "tentative": false,
-   "fit_residual_m_approx": 1
+   "fit_residual_m_approx": 1,
+   "floors": 2
   },
   {
    "name": "ala O",
@@ -98,8 +99,10 @@
     "high_side_bearing_deg": 270,
     "high_wall_m": 5.25,
     "tentative": true,
-    "how": "muro ciego de 5-5,5 m con cubierta de una agua visto en foto; ala asignada por posición respecto de la estación"
-   }
+    "how": "muro ciego de 5-5,5 m con cubierta de una agua visto en foto; ala asignada por posición respecto de la estación",
+    "note_floors": "con 2 plantas el muro ciego de 5-5,5 m es el muro del piso alto: se modela como dos aguas normal (sin una agua)"
+   },
+   "floors": 2
   },
   {
    "name": "ala SO",
@@ -114,7 +117,8 @@
    "ridge_dir": "caballete a lo largo de w, rumbo SSE-NNO (152 deg desde el N, eje sin sentido)",
    "note": "frente de foto-003: frontón de entrada con cabios mirando al S, puerta retranqueada a su izquierda (O)",
    "tentative": false,
-   "fit_residual_m_approx": 1
+   "fit_residual_m_approx": 1,
+   "floors": 2
   },
   {
    "name": "ala SE",
@@ -129,7 +133,8 @@
    "ridge_dir": "caballete a lo largo de w, rumbo ENE-OSO (63 deg desde el N, eje sin sentido)",
    "note": "continuación E de la fachada de foto-003 (ventana grande, zócalo, caño de chimenea al borde derecho)",
    "tentative": false,
-   "fit_residual_m_approx": 1
+   "fit_residual_m_approx": 1,
+   "floors": 2
   }
  ],
  "footprint_m": {
@@ -321,7 +326,8 @@
   "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta.",
   "Usuario: todas las casas tienen el mismo techo, chapa acanalada galvanizada gris (base ~#6b7078).",
   "Usuario: los caños finos sobre los techos son tiros balanceados de estufas (no chimeneas); se modelan como tubos cortos de ~0,6 m. Posición en el techo aproximada (ala por la estación de la foto).",
-  "Usuario: las 4 casas del modulo comparten paredes y rodean un patio central; la entrada al patio es un unico pasillo (~3 m) por el ESTE."
+  "Usuario: las 4 casas del modulo comparten paredes y rodean un patio central; la entrada al patio es un unico pasillo (~3 m) por el ESTE.",
+  "Usuario: los módulos 2, 3 y 4 tienen primer piso (2 plantas)."
  ],
  "module_confirmed_by_user": true,
  "facade_details": {
@@ -573,5 +579,6 @@
   ],
   "width_m": 2.9,
   "confirmed": true
- }
+ },
+ "floors_pending": "S1, S5 y S6 (1 planta): no mencionadas por el usuario; confirmar con las fotos de estación"
 }
