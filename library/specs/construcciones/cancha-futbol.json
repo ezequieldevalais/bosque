@@ -1,0 +1,54 @@
+{
+ "id": "cancha-futbol",
+ "type": "construcciones",
+ "name": "Cancha de fútbol",
+ "status": "confirmed",
+ "confidence": 0.7,
+ "sources": [
+  {
+   "photo": "construcciones",
+   "note": "contorno dibujado por el usuario sobre la cenital (color = tipo); extraído por color y registrado contra bosque.png (escala 1,634, sin rotación). Medidas = rectángulo mínimo rotado de la línea (±1 m)."
+  }
+ ],
+ "placement": {
+  "center_px": [
+   2050,
+   834
+  ],
+  "w_m": 28.5,
+  "d_m": 13.1,
+  "rot_deg": 49.9
+ },
+ "unknown": [
+  "superficie real (pasto/tierra)",
+  "líneas pintadas",
+  "cercado"
+ ],
+ "render_hints": {
+  "technique": "mesh",
+  "removable": false
+ },
+ "kind": "cancha",
+ "user_facts": [
+  "Usuario: blanco = una cancha de fútbol que solo tiene un arco al norte."
+ ],
+ "surface": {
+  "material": "tierra/pasto ralo (visto en la cenital: tierra clara)",
+  "color_hex": [
+   "#b09a72",
+   "#9a8a64"
+  ]
+ },
+ "goals": [
+  {
+   "side": "norte (el extremo corto más al norte)",
+   "count": 1,
+   "size_m": {
+    "w": 3.0,
+    "h": 2.0,
+    "how": "estimado"
+   }
+  }
+ ],
+ "unknown_note": "el extremo sur no tiene arco"
+}

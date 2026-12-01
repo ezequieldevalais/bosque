@@ -59,9 +59,9 @@
    "name": "ala N",
    "center_px": [
     1565,
-    385.6
+    390.9
    ],
-   "w_m": 15.5,
+   "w_m": 13.5,
    "d_m": 6.8,
    "rot_deg": 0,
    "ridge_bearing_deg": 90,
@@ -73,10 +73,10 @@
   {
    "name": "ala NE",
    "center_px": [
-    1625.8,
+    1620.5,
     400.3
    ],
-   "w_m": 12.3,
+   "w_m": 10.3,
    "d_m": 7.3,
    "rot_deg": -90,
    "ridge_bearing_deg": 90,
@@ -95,9 +95,9 @@
    "name": "ala S",
    "center_px": [
     1609.6,
-    469
+    463.7
    ],
-   "w_m": 13.4,
+   "w_m": 11.4,
    "d_m": 7.5,
    "rot_deg": 0,
    "ridge_bearing_deg": 0,
@@ -109,10 +109,10 @@
   {
    "name": "ala O",
    "center_px": [
-    1548.8,
+    1554.1,
     446.4
    ],
-   "w_m": 16,
+   "w_m": 14,
    "d_m": 9.4,
    "rot_deg": -90,
    "ridge_bearing_deg": 90,
@@ -494,7 +494,7 @@
   "method": "rectángulos rotados dibujados sobre bosque.png (library/aerial/casas-overlay.png, no versionado) y ajustados a ojo con zoom 4x",
   "tolerance_m": 1,
   "note": "rot_deg medido en px con y hacia abajo: eje w = (cos rot, sin rot); el caballete corre a lo largo de w",
-  "shared_walls": "alas reajustadas (scripts/fit-modules.mjs) en molinete de 22.8 m de lado: casas contiguas comparten muro y techo, pasillo de 3 m; medidas originales desplazadas <= unos metros"
+  "shared_walls": "alas reajustadas (scripts/fit-modules.mjs) en molinete de 20.8 m de lado: casas contiguas comparten muro y techo, pasillo de 3 m; medidas originales desplazadas <= unos metros"
  },
  "photo_evidence": [
   "S2: techo gris carbón; frontones 35-40°; muro este ciego de ~6 m con cubierta de una agua (E04-S); zócalo más gris que rojizo (sin aplicar: el usuario dijo laja rojiza en todas)"

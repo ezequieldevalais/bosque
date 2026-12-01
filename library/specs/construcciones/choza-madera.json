@@ -1,0 +1,56 @@
+{
+ "id": "choza-madera",
+ "type": "construcciones",
+ "name": "Choza chica de madera",
+ "status": "confirmed",
+ "confidence": 0.7,
+ "sources": [
+  {
+   "photo": "construcciones",
+   "note": "contorno dibujado por el usuario sobre la cenital (color = tipo); extraído por color y registrado contra bosque.png (escala 1,634, sin rotación). Medidas = rectángulo mínimo rotado de la línea (±1 m)."
+  }
+ ],
+ "placement": {
+  "center_px": [
+   1533,
+   928
+  ],
+  "w_m": 8.1,
+  "d_m": 8.0,
+  "rot_deg": -32.7
+ },
+ "unknown": [
+  "techo",
+  "aberturas",
+  "altura exacta"
+ ],
+ "render_hints": {
+  "technique": "mesh",
+  "removable": false
+ },
+ "kind": "choza",
+ "user_facts": [
+  "Usuario: verde fluor = una choza chica de madera."
+ ],
+ "walls": {
+  "material": "tablas de madera",
+  "color_hex": [
+   "#8a6a4a",
+   "#6f5238"
+  ]
+ },
+ "roof": {
+  "type": "chapa/teja a dos aguas (estimado)",
+  "color_hex": [
+   "#6b7078"
+  ]
+ },
+ "height_m": {
+  "value": 2.6,
+  "range": [
+   2.2,
+   3.2
+  ],
+  "how": "estimado"
+ }
+}

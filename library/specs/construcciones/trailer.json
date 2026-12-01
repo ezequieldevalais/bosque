@@ -1,0 +1,48 @@
+{
+ "id": "trailer",
+ "type": "construcciones",
+ "name": "Trailer",
+ "status": "confirmed",
+ "confidence": 0.7,
+ "sources": [
+  {
+   "photo": "construcciones",
+   "note": "contorno dibujado por el usuario sobre la cenital (color = tipo); extraído por color y registrado contra bosque.png (escala 1,634, sin rotación). Medidas = rectángulo mínimo rotado de la línea (±1 m)."
+  }
+ ],
+ "placement": {
+  "center_px": [
+   1534,
+   864
+  ],
+  "w_m": 12.8,
+  "d_m": 4.1,
+  "rot_deg": 45.0
+ },
+ "unknown": [
+  "materiales",
+  "altura exacta",
+  "color real"
+ ],
+ "render_hints": {
+  "technique": "mesh",
+  "removable": true,
+  "note": "objeto no fijo: va en el registro removibles"
+ },
+ "kind": "trailer",
+ "user_facts": [
+  "Usuario: celeste = un trailer."
+ ],
+ "height_m": {
+  "value": 2.6,
+  "range": [
+   2.3,
+   3.0
+  ],
+  "how": "estimado (trailer típico)"
+ },
+ "colors_hex": [
+  "#cfd8dc",
+  "#8aa4b0"
+ ]
+}

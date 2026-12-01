@@ -1,0 +1,70 @@
+{
+ "id": "pasillo-sin-techo-tejas-gimnasio",
+ "type": "construcciones",
+ "name": "Pasillo sin techo (casa de tejas – gimnasio)",
+ "status": "confirmed",
+ "confidence": 0.7,
+ "sources": [
+  {
+   "photo": "construcciones",
+   "note": "contorno dibujado por el usuario sobre la cenital (color = tipo); extraído por color y registrado contra bosque.png (escala 1,634, sin rotación). Medidas = rectángulo mínimo rotado de la línea (±1 m)."
+  }
+ ],
+ "placement": {
+  "polyline_px": [
+   [
+    1128,
+    923
+   ],
+   [
+    1172,
+    931
+   ],
+   [
+    1170,
+    933
+   ],
+   [
+    1180,
+    934
+   ],
+   [
+    1159,
+    938
+   ],
+   [
+    1157,
+    939
+   ],
+   [
+    1186,
+    941
+   ],
+   [
+    1188,
+    943
+   ]
+  ]
+ },
+ "unknown": [
+  "superficie",
+  "borde"
+ ],
+ "render_hints": {
+  "technique": "mesh",
+  "removable": false
+ },
+ "kind": "camino-peatonal",
+ "covered": false,
+ "width_m": {
+  "value": 1.8,
+  "range": [
+   1.2,
+   2.5
+  ],
+  "how": "estimado"
+ },
+ "user_facts": [
+  "Usuario: la línea fucsia que une la casa de tejas y el gimnasio es un camino que no está techado."
+ ]
+}

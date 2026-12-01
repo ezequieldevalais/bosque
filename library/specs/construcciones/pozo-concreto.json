@@ -1,0 +1,49 @@
+{
+ "id": "pozo-concreto",
+ "type": "construcciones",
+ "name": "Pozo redondo de concreto",
+ "status": "confirmed",
+ "confidence": 0.7,
+ "sources": [
+  {
+   "photo": "construcciones",
+   "note": "contorno dibujado por el usuario sobre la cenital (color = tipo); extraído por color y registrado contra bosque.png (escala 1,634, sin rotación). Medidas = rectángulo mínimo rotado de la línea (±1 m)."
+  }
+ ],
+ "placement": {
+  "center_px": [
+   1601,
+   1553
+  ],
+  "w_m": 10.4,
+  "d_m": 10.1,
+  "rot_deg": 0.0
+ },
+ "unknown": [
+  "diámetro real (la marca mide ~10 m)",
+  "tiene agua/está vacío",
+  "tapa o borde elevado"
+ ],
+ "render_hints": {
+  "technique": "mesh",
+  "note": "hueco en el terreno: usar cilindro hundido/anillo de borde, no excavar el terreno"
+ },
+ "kind": "pozo",
+ "shape": "circular",
+ "diameter_m": {
+  "value": 10.4,
+  "range": [
+   3,
+   10.4
+  ],
+  "how": "marca amarilla del usuario (puede incluir trazo grueso)"
+ },
+ "depth_m": {
+  "value": 1.0,
+  "how": "usuario"
+ },
+ "material": "concreto",
+ "user_facts": [
+  "Usuario: amarillo = un pozo redondo de 1 m de profundidad, de concreto."
+ ]
+}

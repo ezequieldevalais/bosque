@@ -127,6 +127,16 @@
   "variations": 1
  },
  "user_facts": [
-  "Usuario: techo de chapa (cree que sí, sin certeza)."
- ]
+  "Usuario: techo de chapa (cree que sí, sin certeza).",
+  "Usuario: rojo = el galpón (marcado sobre la cenital de construcciones)."
+ ],
+ "marker_from_user_image": {
+  "center_px": [
+   1637,
+   997
+  ],
+  "w_m": 13.0,
+  "d_m": 5.8,
+  "rot_deg": 47.3
+ }
 }

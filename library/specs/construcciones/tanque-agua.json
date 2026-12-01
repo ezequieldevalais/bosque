@@ -1,0 +1,44 @@
+{
+ "id": "tanque-agua",
+ "type": "construcciones",
+ "name": "Tanque de agua (con escalera)",
+ "status": "confirmed",
+ "confidence": 0.7,
+ "sources": [
+  {
+   "photo": "construcciones",
+   "note": "contorno dibujado por el usuario sobre la cenital (color = tipo); extraído por color y registrado contra bosque.png (escala 1,634, sin rotación). Medidas = rectángulo mínimo rotado de la línea (±1 m)."
+  }
+ ],
+ "placement": {
+  "center_px": [
+   763,
+   992
+  ],
+  "w_m": 6.5,
+  "d_m": 5.2,
+  "rot_deg": 45.0
+ },
+ "unknown": [
+  "altura del tanque",
+  "si es elevado o apoyado",
+  "material",
+  "forma (cilíndrico)",
+  "posición de la escalera"
+ ],
+ "render_hints": {
+  "technique": "mesh",
+  "removable": false
+ },
+ "kind": "tanque",
+ "user_facts": [
+  "Usuario: gris, en la esquina del mapa = un tanque de agua al que se puede subir por una escalera."
+ ],
+ "features": [
+  "escalera para subir"
+ ],
+ "height_m": {
+  "value": null,
+  "how": "desconocida"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "id": "invernadero",
+ "type": "construcciones",
+ "name": "Invernadero",
+ "status": "confirmed",
+ "confidence": 0.7,
+ "sources": [
+  {
+   "photo": "construcciones",
+   "note": "contorno dibujado por el usuario sobre la cenital (color = tipo); extraído por color y registrado contra bosque.png (escala 1,634, sin rotación). Medidas = rectángulo mínimo rotado de la línea (±1 m)."
+  }
+ ],
+ "placement": {
+  "center_px": [
+   2102,
+   994
+  ],
+  "w_m": 14.3,
+  "d_m": 11.5,
+  "rot_deg": 45.0
+ },
+ "unknown": [
+  "tipo de estructura",
+  "cubierta",
+  "qué hay adentro"
+ ],
+ "render_hints": {
+  "technique": "mesh",
+  "removable": false
+ },
+ "kind": "invernadero",
+ "user_facts": [
+  "Usuario: violeta = un invernadero."
+ ],
+ "structure": {
+  "type": "túnel/dos aguas con cubierta translúcida (estimado)",
+  "frame": "metal o madera",
+  "cover_color_hex": [
+   "#dfe9e4"
+  ]
+ },
+ "height_m": {
+  "value": 3.0,
+  "range": [
+   2.5,
+   4.0
+  ],
+  "how": "estimado"
+ }
+}
