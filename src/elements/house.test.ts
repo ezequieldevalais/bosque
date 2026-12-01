@@ -58,3 +58,29 @@ it('balanced flue adds a thin tube above the roof of its wing only', () => {
   const n2 = houseGeometry({ ...base, balanced_flues: [{ wing: 'otra', u: 0.2, v: 0.25 }] }, ctx).getAttribute('position').count;
   expect(n1).toBeGreaterThan(n0); expect(n2).toBe(n0);
 });
+
+it('floors: 2 only on that wing: walls and eave double, the other wing keeps one storey', () => {
+  const two = { ...spec, openings: [], wings: [{ center_px: [50, 50], w_m: 12, d_m: 8, rot_deg: 0, floors: 2, roof_form: '4 aguas' }, { center_px: [80, 50], w_m: 6, d_m: 4, rot_deg: 0 }] };
+  const w = wingsOf(two, c);
+  expect(w.map((x) => x.floors)).toEqual([2, 1]);
+  const g = houseGeometry(two, ctx); g.computeBoundingBox();
+  expect(g.boundingBox!.max.y).toBeCloseTo(6 + (4 + 0.5) * Math.tan(Math.PI / 6), 1); // hip roof ridge over 2 x 3 m storeys
+});
+
+import calibration from '../../public/imagery/calibration.json';
+import { specsOf } from './specs';
+const cal = calibration as unknown as Calibration;
+it('casa de tejas: single 2-storey main volume as marked (19.4 x 13.2 m, 53 deg), roof inside the spec range', () => {
+  const s = specsOf('casas')['casa-de-tejas'], w = wingsOf(s, cal);
+  expect(s.floors).toBe(2);
+  expect(w).toHaveLength(1);
+  expect(w[0]).toMatchObject({ w: 19.4, d: 13.2, floors: 2 });
+  expect(w[0].ry).toBeCloseTo((-53 * Math.PI) / 180);
+  const g = houseGeometry(s, { c: cal, ground: () => 0 }); g.computeBoundingBox();
+  expect(g.boundingBox!.max.y).toBeGreaterThan(5.2 + 3); expect(g.boundingBox!.max.y).toBeLessThan(10.5);
+});
+it('galpon: marker footprint 13 x 5.8 m at 47 deg', () => {
+  const [w] = wingsOf(specsOf('casas')['galpon'], cal);
+  expect(w).toMatchObject({ w: 13, d: 5.8 });
+  expect(w.ry).toBeCloseTo((-47 * Math.PI) / 180);
+});

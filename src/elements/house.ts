@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { pxToLocal, type Calibration } from '../geo';
 import { mulberry32, num } from './specs';
 
-export type Wing = { x: number; z: number; w: number; d: number; ry: number; name?: string; note?: string; shed?: { bearing: number; high: number } };
+export type Wing = { x: number; z: number; w: number; d: number; ry: number; floors?: number; hip?: boolean; name?: string; note?: string; shed?: { bearing: number; high: number } };
 export type Ctx = { c: Calibration; ground: (x: number, z: number) => number };
 
 const first = <T>(v: T | T[] | undefined, d: T): T => (Array.isArray(v) ? v[0] ?? d : v ?? d);
@@ -19,7 +19,7 @@ export function wingsOf(spec: any, c: Calibration): Wing[] {
     .filter((w: any) => w.center_px && w.center_px[0] != null && w.w_m && w.d_m)
     .map((w: any) => {
       const [x, z] = pxToLocal(c, w.center_px);
-      return { x, z, w: w.w_m, d: w.d_m, ry: (-(w.rot_deg ?? spec.placement?.rot_deg ?? 0) * Math.PI) / 180, name: w.name, note: w.note, shed: w.shed_roof && { bearing: w.shed_roof.high_side_bearing_deg, high: w.shed_roof.high_wall_m } };
+      return { x, z, w: w.w_m, d: w.d_m, ry: (-(w.rot_deg ?? spec.placement?.rot_deg ?? 0) * Math.PI) / 180, floors: w.floors ?? 1, hip: /4 aguas/i.test(w.roof_form ?? ''), name: w.name, note: w.note, shed: w.shed_roof && { bearing: w.shed_roof.high_side_bearing_deg, high: w.shed_roof.high_wall_m } };
     });
 }
 
@@ -62,7 +62,7 @@ export function houseGeometry(spec: any, ctx: Ctx): BufferGeometry {
   const wings = wingsOf(spec, ctx.c);
   const parts: BufferGeometry[] = [];
   const pitch = (num(spec.roof?.pitch_deg, 30) * Math.PI) / 180;
-  const eave = num(spec.roof?.eave_height_m, 2.6); // neutral default when the spec has none (casa de tejas)
+  const eave1 = num(spec.roof?.eave_height_m, 2.6); // neutral default when the spec has none; a wing with floors: n gets n storeys of this height
   const ov = num(spec.roof?.overhang_m, 0.5);
   const plinthH = spec.id === 'galpon' ? 0 : num(spec.base?.height_m, 0.45); // user: reddish slate plinth on ALL houses (spec may lack `base`)
   const timber = spec.gables?.timber_color_hex as string | undefined;
@@ -83,10 +83,10 @@ export function houseGeometry(spec: any, ctx: Ctx): BufferGeometry {
     const L = new Matrix4().makeRotationY(wg.ry).setPosition(wg.x, gy, wg.z); // wing local -> world
     const add = (g: BufferGeometry, hex: string, m = new Matrix4(), shade?: Shade) => parts.push(paint(g, hex, L.clone().multiply(m), shade));
     const T = (x: number, y: number, z: number) => new Matrix4().makeTranslation(x, y, z);
-    const { w, d } = wg;
+    const { w, d } = wg, floors = wg.floors ?? 1, eave = eave1 * floors;
     const wallHex = pick(spec.walls?.color_hex, i, '#cccccc');
     const tone: Shade = (x, y, z) => 0.82 + 0.36 * noise(x, y, z) + 0.05 * (hash(x * 9, y * 9, z * 9) - 0.5);
-    const hip = isTile && /4 aguas|núcleo/i.test(wg.name ?? '');
+    const hip = wg.hip || (isTile && /4 aguas|núcleo/i.test(wg.name ?? ''));
 
     // walls: subdivided box (rough plaster tone per vertex, jittered) + round corner posts
     const wallH = eave + 1.2;
@@ -114,6 +114,8 @@ export function houseGeometry(spec: any, ctx: Ctx): BufferGeometry {
       }
       add(new BoxGeometry(w + 0.2, 0.05, d + 0.2), '#a9a39a', T(0, plinthH, 0));
     }
+
+    for (let f = 1; f < floors; f++) add(new BoxGeometry(w + 0.08, 0.14, d + 0.08), '#a9a39a', T(0, eave1 * f, 0)); // slab line between storeys
 
     // roof
     const a = w / 2 + ov, sp = d / 2 + ov, ridge = eave + sp * Math.tan(pitch), rw = eave + (d / 2) * Math.tan(pitch);
@@ -157,12 +159,12 @@ export function houseGeometry(spec: any, ctx: Ctx): BufferGeometry {
     // windows (spec size, dark frame, stone sill) on both long faces; nothing if the spec lists no windows
     if (win) {
       const n = Math.max(1, Math.floor(w / 4.5));
-      for (const sz of [1, -1]) for (let k = 0; k < n; k++) {
-        const x = -w / 2 + ((k + 0.5) * w) / n;
-        add(new BoxGeometry(ww + 0.16, wh + 0.16, 0.08), frame, T(x, 1.0 + wh / 2, sz * (d / 2 + 0.03)));
-        add(new BoxGeometry(ww, wh, 0.1), glassHex, T(x, 1.0 + wh / 2, sz * (d / 2 + 0.04)));
-        add(new BoxGeometry(0.05, wh, 0.12), frame, T(x, 1.0 + wh / 2, sz * (d / 2 + 0.05))); // mullion
-        add(new BoxGeometry(ww + 0.3, 0.07, 0.2), '#b5b5ae', T(x, 0.98, sz * (d / 2 + 0.1)));
+      for (let f = 0; f < floors; f++) for (const sz of [1, -1]) for (let k = 0; k < n; k++) {
+        const x = -w / 2 + ((k + 0.5) * w) / n, y0 = f * eave1;
+        add(new BoxGeometry(ww + 0.16, wh + 0.16, 0.08), frame, T(x, y0 + 1.0 + wh / 2, sz * (d / 2 + 0.03)));
+        add(new BoxGeometry(ww, wh, 0.1), glassHex, T(x, y0 + 1.0 + wh / 2, sz * (d / 2 + 0.04)));
+        add(new BoxGeometry(0.05, wh, 0.12), frame, T(x, y0 + 1.0 + wh / 2, sz * (d / 2 + 0.05))); // mullion
+        add(new BoxGeometry(ww + 0.3, 0.07, 0.2), '#b5b5ae', T(x, y0 + 0.98, sz * (d / 2 + 0.1)));
       }
     }
 

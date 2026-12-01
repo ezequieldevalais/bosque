@@ -22,7 +22,8 @@
   "color de paredes (#d9c9a8 en features.json es neutro por defecto)",
   "altura",
   "si tiene chimenea",
-  "largo real de cada ala (solapadas en la vista cenital/oblicua)"
+  "largo real de cada ala (solapadas en la vista cenital/oblicua)",
+  "anexos de un piso: el usuario dice que existen pero no los marcó; ninguno modelado"
  ],
  "placement": {
   "px": [
@@ -34,79 +35,19 @@
  },
  "wings": [
   {
-   "name": "cabaña NO (techo a 4 aguas)",
+   "name": "volumen principal 2 pisos",
    "center_px": [
-    1100,
-    896
+    1176,
+    977
    ],
-   "w_m": 6,
-   "d_m": 6,
-   "rot_deg": 47,
-   "ridge_bearing_deg": 137,
-   "ridge_dir": "caballete a lo largo de w, rumbo SE-NO (137 deg desde el N, eje sin sentido)",
-   "note": "",
+   "w_m": 19.4,
+   "d_m": 13.2,
+   "rot_deg": 53,
+   "floors": 2,
+   "roof_form": "4 aguas",
+   "ridge_bearing_deg": 143,
    "tentative": true,
-   "fit_residual_m_approx": 2.0
-  },
-  {
-   "name": "brazo NO-SE",
-   "center_px": [
-    1127,
-    927
-   ],
-   "w_m": 10.5,
-   "d_m": 5,
-   "rot_deg": 45,
-   "ridge_bearing_deg": 135,
-   "ridge_dir": "caballete a lo largo de w, rumbo SE-NO (135 deg desde el N, eje sin sentido)",
-   "note": "",
-   "tentative": true,
-   "fit_residual_m_approx": 2.0
-  },
-  {
-   "name": "núcleo tejas",
-   "center_px": [
-    1188,
-    970
-   ],
-   "w_m": 9,
-   "d_m": 8,
-   "rot_deg": 47,
-   "ridge_bearing_deg": 137,
-   "ridge_dir": "caballete a lo largo de w, rumbo SE-NO (137 deg desde el N, eje sin sentido)",
-   "note": "",
-   "tentative": true,
-   "fit_residual_m_approx": 2.0
-  },
-  {
-   "name": "ala SO sombreada",
-   "center_px": [
-    1148,
-    983
-   ],
-   "w_m": 9,
-   "d_m": 6,
-   "rot_deg": 55,
-   "ridge_bearing_deg": 145,
-   "ridge_dir": "caballete a lo largo de w, rumbo SE-NO (145 deg desde el N, eje sin sentido)",
-   "note": "",
-   "tentative": true,
-   "fit_residual_m_approx": 2.0
-  },
-  {
-   "name": "ala SE",
-   "center_px": [
-    1203,
-    999
-   ],
-   "w_m": 7,
-   "d_m": 6.5,
-   "rot_deg": 47,
-   "ridge_bearing_deg": 137,
-   "ridge_dir": "caballete a lo largo de w, rumbo SE-NO (137 deg desde el N, eje sin sentido)",
-   "note": "",
-   "tentative": true,
-   "fit_residual_m_approx": 2.0
+   "note": "marcado por el usuario; reemplaza nucleo tejas, ala SO y ala SE (quedaban dentro del cuadrado)"
   }
  ],
  "footprint_m": {
@@ -142,15 +83,15 @@
  "roof": {
   "type": "varias aguas, empinado (oblicua-3d muestra piñón alto)",
   "pitch_deg": {
-   "value": 40,
+   "value": 30,
    "range": [
-    30,
-    50
+    28,
+    40
    ],
    "unit": "deg",
-   "how": "oblicua-3d, tentativo"
+   "how": "usuario: ~30° correcto para el techo principal"
   },
-  "material": "teja",
+  "material": "teja terracota",
   "color_hex": [
    "#a8553a",
    "#8a5a3c",
@@ -159,13 +100,13 @@
   "overhang_m": null,
   "eave_height_m": null,
   "ridge_height_m": {
-   "value": 7,
+   "value": 9.0,
    "range": [
-    5,
-    9
+    7,
+    10
    ],
    "unit": "m",
-   "how": "aprox. por sombra y oblicua, muy tentativo"
+   "how": "alero 5,2 + 4 aguas 30° sobre 13,2 m de ancho"
   }
  },
  "gables": null,
@@ -187,7 +128,8 @@
  "user_facts": [
   "Usuario: paredes rojas igual que las otras rojas.",
   "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta.",
-  "Usuario: es UNA sola casa grande con anexos (no un módulo de 4 casas); no tiene calle que la rodee."
+  "Usuario: es UNA sola casa grande con anexos (no un módulo de 4 casas); no tiene calle que la rodee.",
+  "Usuario: es la única casa de 2 pisos, solo en el volumen principal (cuadrado marcado); anexos de un piso."
  ],
  "facade_details": {
   "evidence_level": "analogía",
@@ -271,5 +213,29 @@
   "method": "rectángulos rotados dibujados sobre bosque.png (library/aerial/casas-overlay.png, no versionado) y ajustados a ojo con zoom 4x",
   "tolerance_m": 2.5,
   "note": "rot_deg medido en px con y hacia abajo: eje w = (cos rot, sin rot); el caballete corre a lo largo de w"
+ },
+ "floors": 2,
+ "footprint_marker": {
+  "center_px": [
+   1176,
+   977
+  ],
+  "w_m": 19.4,
+  "d_m": 13.2,
+  "rot_deg": 53,
+  "how": "cuadrado dibujado por el usuario (library/aerial/construcciones-overlay.png), esquinas px (1179,1039),(1235,997),(1173,915),(1117,957); volumen principal de 2 pisos"
+ },
+ "wings_removed": {
+  "nota": "retiradas al marcar el usuario el volumen principal y el gimnasio",
+  "items": [
+   "cabaña NO (mismo centro que el gimnasio circular)",
+   "brazo NO-SE (cae sobre el pasillo sin techo y dentro del gimnasio)",
+   "núcleo tejas, ala SO sombreada, ala SE (dentro del cuadrado marcado)"
+  ]
+ },
+ "floor_height_m": {
+  "value": 2.6,
+  "unit": "m",
+  "how": "neutro, igual al resto de las casas (alero = pisos x 2,6 = 5,2 m)"
  }
 }

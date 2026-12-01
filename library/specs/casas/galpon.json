@@ -2,8 +2,8 @@
  "id": "galpon",
  "type": "casas",
  "name": "Galpón",
- "status": "tentative",
- "confidence": 0.25,
+ "status": "confirmed",
+ "confidence": 0.6,
  "module": "no aplica",
  "sources": [
   {
@@ -29,29 +29,28 @@
  ],
  "placement": {
   "px": [
-   1627,
-   994
+   1637,
+   997
   ],
-  "rot_deg": 30,
+  "rot_deg": 47,
   "note": "rot_deg de features.json (aprox.; en el cenital las alas son ortogonales a ese rumbo)"
  },
  "wings": [
   {
    "name": "cuerpo único",
    "center_px": [
-    1627,
-    994
+    1637,
+    997
    ],
-   "w_m": 11,
-   "d_m": 5,
-   "rot_deg": 30,
-   "tentative": true
+   "w_m": 13.0,
+   "d_m": 5.8,
+   "rot_deg": 47
   }
  ],
  "footprint_m": {
   "overall": {
    "w": {
-    "value": 11,
+    "value": 13.0,
     "range": [
      9,
      13
@@ -60,7 +59,7 @@
     "how": "cenital ~60x25 px"
    },
    "d": {
-    "value": 5,
+    "value": 5.8,
     "range": [
      4,
      6.5
@@ -128,5 +127,15 @@
  },
  "user_facts": [
   "Usuario: techo de chapa (cree que sí, sin certeza)."
- ]
+ ],
+ "marker_from_user_image": {
+  "center_px": [
+   1637,
+   997
+  ],
+  "w_m": 13.0,
+  "d_m": 5.8,
+  "rot_deg": 47,
+  "how": "rectángulo del usuario en library/aerial/construcciones-overlay.png (\"rojo\"), mapeado a bosque.png por ajuste lineal con los otros marcadores (±2 m)"
+ }
 }
