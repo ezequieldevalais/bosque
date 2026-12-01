@@ -1,4 +1,4 @@
-import { ArrowHelper, CanvasTexture, Sprite, SpriteMaterial, Color, DirectionalLight, GridHelper, HemisphereLight, Mesh, MeshBasicMaterial, OrthographicCamera, PerspectiveCamera, Scene, SRGBColorSpace, TextureLoader, Vector3, WebGLRenderer } from 'three';
+import { ArrowHelper, CanvasTexture, Sprite, SpriteMaterial, Color, DirectionalLight, GridHelper, HemisphereLight, Mesh, MeshBasicMaterial, MeshLambertMaterial, OrthographicCamera, PerspectiveCamera, Scene, SRGBColorSpace, TextureLoader, Vector3, WebGLRenderer } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { PointerLockControls } from 'three/examples/jsm/controls/PointerLockControls.js';
 import { buildParcelGeometry } from './parcel';
@@ -32,7 +32,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   tex.colorSpace = SRGBColorSpace;
   tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
   const geo = buildParcelGeometry(c, dem);
-  scene.add(new Mesh(geo, new MeshBasicMaterial({ map: tex }))); // no lights: the photo already has shadows
+  scene.add(new Mesh(geo, new MeshLambertMaterial({ map: tex, color: 0xb0b0b0 }))); // procedural spring ground (see scripts/make-ground.py)
 
   const cesped = specsOf('pasto-suelo')['cesped-diente-de-leon'];
   if (cesped) scene.add(buildGrass(cesped, c, geo, ground));

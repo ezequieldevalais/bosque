@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "dem": "node scripts/fetch-dem.mjs"
+    "dem": "node scripts/fetch-dem.mjs", "ground": "python3 scripts/make-ground.py"
   },
   "dependencies": {
     "three": "^0.187.0"

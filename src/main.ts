@@ -55,4 +55,4 @@ for (const poly of (lw ? [lw.polygon_px, ...(lw.others ?? [])] : []) as [number,
 const avoid = [...lawnAvoid, ...houses.map((h) => ({ x: h.x, z: h.z, r: Math.max(h.w, h.d) / 2 + 3 })), ...roadSamples, ...planted.map((t) => ({ x: t.x, z: t.z, r: 2.5 }))];
 const trees = [...planted, ...scatterTrees(cal, img, avoid, 1, 4, sizes)];
 
-startScene(document.getElementById('app')!, cal, dem, base + cal.image, houses, trees);
+startScene(document.getElementById('app')!, cal, dem, base + 'ground.png', houses, trees); // ground.png: ver scripts/make-ground.py
