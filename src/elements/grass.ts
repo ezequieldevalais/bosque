@@ -10,7 +10,7 @@ export const FLOWERS_PER_M2 = 3; // spec: 1-2/m2 far, 20-40/m2 close -> middle g
 export type Lawn = { tufts: [number, number][]; flowers: [number, number][] };
 
 /** Tuft and dandelion positions (local m) inside the lawn polygons of the spec. */
-export function lawnPoints(spec: any, c: Calibration, seed = 21): Lawn {
+export function lawnPoints(spec: any, c: Calibration, seed = 21, avoid: { x: number; z: number; r: number }[] = []): Lawn {
   const rnd = mulberry32(seed), out: Lawn = { tufts: [], flowers: [] };
   const polys: [number, number][][] = [spec.placement.polygon_px, ...(spec.placement.others ?? [])];
   const dandelion = (spec.species_mix ?? []).find((m: any) => /diente/i.test(m.name));
@@ -23,7 +23,9 @@ export function lawnPoints(spec: any, c: Calibration, seed = 21): Lawn {
     for (let i = 0, got = 0, tries = 0; got < n + nf && tries < (n + nf) * 40; tries++) {
       const px: [number, number] = [Math.min(...xs) + rnd() * (Math.max(...xs) - Math.min(...xs)), Math.min(...ys) + rnd() * (Math.max(...ys) - Math.min(...ys))];
       if (!inQuad(poly, px)) continue;
-      (got < n ? out.tufts : out.flowers).push(pxToLocal(c, px)); got++; i++;
+      const l = pxToLocal(c, px);
+      if (avoid.some((a) => Math.hypot(a.x - l[0], a.z - l[1]) < a.r)) continue; // roads
+      (got < n ? out.tufts : out.flowers).push(l); got++; i++;
     }
   }
   return out;
@@ -50,8 +52,8 @@ export function detailTexture(): CanvasTexture {
   return t;
 }
 
-export function buildGrass(spec: any, c: Calibration, terrain: BufferGeometry, ground: (x: number, z: number) => number): Group {
-  const grp = new Group(), lawn = lawnPoints(spec, c), rnd = mulberry32(4);
+export function buildGrass(spec: any, c: Calibration, terrain: BufferGeometry, ground: (x: number, z: number) => number, avoid: { x: number; z: number; r: number }[] = []): Group {
+  const grp = new Group(), lawn = lawnPoints(spec, c, 21, avoid), rnd = mulberry32(4);
   const cols: Color[] = (spec.colors_hex ?? ['#5f9a3c']).map((h: string) => new Color(h));
   const h = (num(spec.height_cm, 8) * 1.8) / 100;
   // detail overlay: same terrain mesh, multiplied

@@ -7,7 +7,7 @@ import { buildHouse, wingsOf } from './elements/house';
 import { specsOf } from './elements/specs';
 import { buildGrass } from './elements/grass';
 import { buildPoles } from './elements/furniture';
-import { buildRoad } from './elements/road';
+import { buildRoads, roadSamples } from './elements/road';
 import { buildStones, placeStones } from './elements/stones';
 import { sampleDem, type Dem } from './dem';
 import { latLngToLocal, type Calibration } from './geo';
@@ -34,11 +34,12 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   const geo = buildParcelGeometry(c, dem);
   scene.add(new Mesh(geo, new MeshLambertMaterial({ map: tex, color: 0xb0b0b0 }))); // procedural spring ground (see scripts/make-ground.py)
 
+  const roads = Object.values(specsOf('camino-terreno'));
   const cesped = specsOf('pasto-suelo')['cesped-diente-de-leon'];
-  if (cesped) scene.add(buildGrass(cesped, c, geo, ground));
+  if (cesped) scene.add(buildGrass(cesped, c, geo, ground, roadSamples(roads, c, 0.5)));
   const casas = Object.values(specsOf('casas'));
   casas.forEach((s) => scene.add(buildHouse(s, { c, ground })));
-  Object.values(specsOf('camino-terreno')).forEach((r) => scene.add(buildRoad(r, c, ground)));
+  scene.add(buildRoads(roads, c, ground));
   const camino = specsOf('camino-terreno')['camino-interno-ripio'];
   const piedras = specsOf('piedras-borde')['canto-rodado-camino-interno'];
   if (camino && piedras) scene.add(buildStones(placeStones(piedras, camino, c), ground));

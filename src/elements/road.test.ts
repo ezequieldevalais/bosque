@@ -16,3 +16,15 @@ it('ribbon has the spec width, follows the ground and stays inside the quad', ()
   expect(g.boundingBox!.max.x).toBeLessThanOrEqual(500 + 1);
   expect(g.getIndex()!.count).toBe((p.count / 2 - 1) * 6);
 });
+
+import { roadSamples } from './road';
+it('free ends fade out and samples cover the road with margin', () => {
+  const spec = { width_m: 4, placement: { polyline_px: [[100, 500], [400, 500]] } };
+  const a = roadGeometry(spec, c, () => 0).getAttribute('color');
+  expect(a.itemSize).toBe(4);
+  expect(a.getW(0)).toBe(0);
+  expect(a.getW(a.count - 1)).toBe(0);
+  const s = roadSamples([spec], c, 3);
+  expect(s.length).toBeGreaterThan(10);
+  expect(s[0].r).toBe(5);
+});
