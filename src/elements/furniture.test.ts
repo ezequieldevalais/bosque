@@ -1,4 +1,5 @@
 import { it, expect } from 'vitest';
+import { specsOf } from './specs';
 import { polePositions, poleGeometry } from './furniture';
 import type { Calibration } from '../geo';
 
@@ -20,4 +21,14 @@ it('prop geometry merges its model parts', () => {
   g.computeBoundingBox();
   expect(g.boundingBox!.min.y).toBeGreaterThanOrEqual(-0.01);
   expect(g.getAttribute('color').count).toBe(g.getAttribute('position').count);
+});
+
+it('earth mound prop: ~1 m high, 4 m wide, sits on the ground', () => {
+  const g = propGeometry({ model_parts: [{ shape: 'mound', size: [2.1, 1, 1.3], at: [0, 0, 0], color: '#7a5c3c' }] }); g.computeBoundingBox();
+  const b = g.boundingBox!;
+  expect(b.max.y).toBeCloseTo(1, 1); expect(b.min.y).toBeCloseTo(0, 1); expect(b.max.x - b.min.x).toBeCloseTo(4.2, 1);
+});
+it('blocked entrance is a removable-by-id item, not tied to the rest of the furniture', () => {
+  const sp = specsOf('mobiliario')['entrada-bloqueada-monticulo'];
+  expect(sp.removable).toBe(true); expect(sp.placement.items[0].id).toBe('entrada-bloqueada-monticulo');
 });

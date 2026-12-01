@@ -56,5 +56,5 @@
   "from": "camino-entrada",
   "to": "entrada bloqueada sobre Campichuelo"
  },
- "closure": "mobiliario/barrera-entrada-bloqueada (barrera simple, removible con R)"
+ "closure": "mobiliario/entrada-bloqueada-monticulo (montículo de tierra ~1 m, removible por id; luego portón)"
 }

@@ -47,7 +47,7 @@ export function buildPoles(spec: any, roads: any[], c: Calibration, ground: (x: 
 /** Generic prop (spec.model_parts: box / cyl) -> one vertex-colored geometry at the origin. */
 export function propGeometry(spec: any): BufferGeometry {
   const parts = (spec.model_parts ?? []).map((p: any) => {
-    const g = p.shape === 'box' ? new BoxGeometry(...(p.size as [number, number, number])) : new CylinderGeometry(p.size[0], p.size[0], p.size[1], 10);
+    const g = p.shape === 'box' ? new BoxGeometry(...(p.size as [number, number, number])) : p.shape === 'mound' ? new SphereGeometry(1, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2).scale(p.size[0], p.size[1], p.size[2]) /* half dome: earth mound [rx, height, rz] */ : new CylinderGeometry(p.size[0], p.size[0], p.size[1], 10);
     g.rotateZ(((p.rot_z_deg ?? 0) * Math.PI) / 180); g.translate(...(p.at as [number, number, number]));
     const ng = g.toNonIndexed(); ng.deleteAttribute('uv');
     const col = new Color(p.color), a: number[] = [];

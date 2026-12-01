@@ -1,0 +1,17 @@
+{
+ "id": "entrada-bloqueada-monticulo",
+ "type": "mobiliario",
+ "name": "Entrada bloqueada del ramal corto: montículo de tierra (luego será un portón)",
+ "status": "confirmed-by-user",
+ "confidence": 0.5,
+ "category": "bloqueos",
+ "removable": true,
+ "sources": [{"photo": "usuario", "region": "n/a", "note": "el usuario indica que por ahora la entrada está bloqueada con un montículo de tierra de ~1 m de alto que cruza el camino; más adelante habrá un portón"}],
+ "unknown": ["largo y forma exactos del montículo", "color de la tierra", "posición exacta (extremo del trazado del ramal)"],
+ "user_facts": ["Usuario: la entrada bloqueada es por ahora un montículo de tierra de ~1 m de alto que cruza el camino; en el futuro será un portón (reemplazar este item removible por id)."],
+ "placement": {"items": [{"id": "entrada-bloqueada-monticulo", "px": [1925, 1372], "rot_deg": 41.4}], "note": "extremo del polyline de camino-ramal-entrada-bloqueada; rot_deg perpendicular al trazado"},
+ "model_parts": [
+  {"shape": "mound", "size": [2.1, 1.0, 1.3], "at": [0, 0, 0], "color": "#7a5c3c"},
+  {"shape": "mound", "size": [1.2, 0.6, 0.9], "at": [1.1, 0, 0.5], "color": "#6a4f33"}
+ ]
+}

@@ -67,10 +67,10 @@
   {
    "name": "ala NE",
    "center_px": [
-    1473.5,
-    503.8
+    1477.2,
+    510.9
    ],
-   "w_m": 9.8,
+   "w_m": 12.8,
    "d_m": 6.8,
    "rot_deg": 63,
    "ridge_bearing_deg": 153,
@@ -97,10 +97,10 @@
   {
    "name": "ala S",
    "center_px": [
-    1433.2,
-    576.1
+    1436.8,
+    583.2
    ],
-   "w_m": 12.5,
+   "w_m": 9.5,
    "d_m": 7,
    "rot_deg": 63,
    "ridge_bearing_deg": 153,
@@ -293,7 +293,7 @@
   "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta.",
   "Usuario: todas las casas tienen el mismo techo, chapa acanalada galvanizada gris (base ~#6b7078).",
   "Usuario: los caños finos sobre los techos son tiros balanceados de estufas (no chimeneas); se modelan como tubos cortos de ~0,6 m. Posición en el techo aproximada (ala por la estación de la foto).",
-  "Usuario: las 4 casas del modulo comparten paredes y rodean un patio central con UN solo pasillo (~3 m) entre dos casas; el lado del pasillo no esta confirmado."
+  "Usuario: las 4 casas del modulo comparten paredes y rodean un patio central; la entrada al patio es un unico pasillo (~3 m) por el OESTE."
  ],
  "module_confirmed_by_user": true,
  "facade_details": {
@@ -520,13 +520,12 @@
   }
  ],
  "passage": {
-  "side": "E",
+  "side": "O",
   "between": [
-   "ala NE",
-   "ala E"
+   "ala S",
+   "ala O"
   ],
   "width_m": 3,
-  "inferred": true,
-  "how": "inferido: lado cuyo hueco mira a la calle principal mas cercana (aro/cruce); el usuario no lo confirmo"
+  "confirmed": true
  }
 }

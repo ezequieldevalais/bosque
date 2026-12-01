@@ -321,7 +321,7 @@
   "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta.",
   "Usuario: todas las casas tienen el mismo techo, chapa acanalada galvanizada gris (base ~#6b7078).",
   "Usuario: los caños finos sobre los techos son tiros balanceados de estufas (no chimeneas); se modelan como tubos cortos de ~0,6 m. Posición en el techo aproximada (ala por la estación de la foto).",
-  "Usuario: las 4 casas del modulo comparten paredes y rodean un patio central con UN solo pasillo (~3 m) entre dos casas; en S4 el pasillo esta entre las dos casas mas al este."
+  "Usuario: las 4 casas del modulo comparten paredes y rodean un patio central; la entrada al patio es un unico pasillo (~3 m) por el ESTE."
  ],
  "module_confirmed_by_user": true,
  "facade_details": {
@@ -572,7 +572,6 @@
    "ala SE"
   ],
   "width_m": 3,
-  "inferred": false,
-  "how": "confirmado por el usuario: entre las dos casas mas al este"
+  "confirmed": true
  }
 }
