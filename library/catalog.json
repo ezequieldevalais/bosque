@@ -145,11 +145,12 @@
   {
    "id": "casa-verde",
    "category": "casa",
-   "name": "Casa verde (revoque verde oscuro, techo chapa oscura, frontón de madera)",
+   "name": "Casa de S1 (verde)",
    "photos": [
     "foto-007-camino-hacia-sureste"
    ],
-   "confirmed": false
+   "confirmed": true,
+   "detail": "visible desde detrás de S1 mirando al SE (foto 007)"
   },
   {
    "id": "conifera-dorada",

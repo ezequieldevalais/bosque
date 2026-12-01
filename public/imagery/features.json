@@ -34,7 +34,7 @@
  "houses": [
   {
    "name": "casa 1",
-   "module": "S4 amarillo",
+   "module": "sin asignar",
    "px": [
     1572,
     416
@@ -44,12 +44,12 @@
    "rot": 25,
    "wallH": 4.5,
    "roofH": 4,
-   "wall": "#b9c43c",
+   "wall": "#cfc6b5",
    "roof": "#2f3a52"
   },
   {
    "name": "casa 2",
-   "module": "S4 amarillo",
+   "module": "sin asignar",
    "px": [
     1446,
     527
@@ -59,12 +59,12 @@
    "rot": 25,
    "wallH": 4.5,
    "roofH": 4,
-   "wall": "#b9c43c",
+   "wall": "#cfc6b5",
    "roof": "#2f3a52"
   },
   {
    "name": "casa 3",
-   "module": "S4 amarillo",
+   "module": "sin asignar",
    "px": [
     1703,
     546
@@ -74,7 +74,7 @@
    "rot": 25,
    "wallH": 4.5,
    "roofH": 4,
-   "wall": "#b9c43c",
+   "wall": "#cfc6b5",
    "roof": "#2f3a52"
   },
   {
