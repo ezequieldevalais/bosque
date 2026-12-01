@@ -1,0 +1,101 @@
+{
+ "note": "Identificaciones provisorias (confirmed:false) hasta que el usuario las confirme.",
+ "objects": [
+  {
+   "id": "camino-ripio",
+   "category": "suelo",
+   "name": "Camino de ripio",
+   "detail": "grava gris con charcos, ancho ~4-5 m",
+   "photos": [
+    "foto-004-camino-desde-mi-casa"
+   ],
+   "confirmed": false
+  },
+  {
+   "id": "borde-canto-rodado",
+   "category": "suelo",
+   "name": "Borde de piedras redondeadas (canto rodado)",
+   "detail": "piedras claras de 20-40 cm a lo largo del camino",
+   "photos": [
+    "foto-004-camino-desde-mi-casa"
+   ],
+   "confirmed": false
+  },
+  {
+   "id": "postes-baliza",
+   "category": "mobiliario",
+   "name": "Postes de madera con luz",
+   "photos": [
+    "foto-004-camino-desde-mi-casa"
+   ],
+   "confirmed": false
+  },
+  {
+   "id": "pasto-diente-de-leon",
+   "category": "planta",
+   "name": "Pasto con diente de león (Taraxacum officinale)",
+   "photos": [
+    "foto-003-fachada-mi-casa"
+   ],
+   "confirmed": false
+  },
+  {
+   "id": "abeto-azul",
+   "category": "arbol",
+   "name": "Abeto/pino azul (probable Picea pungens)",
+   "detail": "follaje gris-azulado, ramas en capas; ejemplar grande a la izquierda del camino y otro chico en el medio",
+   "photos": [
+    "foto-004-camino-desde-mi-casa"
+   ],
+   "confirmed": false
+  },
+  {
+   "id": "coniferas-oscuras-fondo",
+   "category": "arbol",
+   "name": "Coníferas verde oscuro de fondo (especie por definir)",
+   "photos": [
+    "foto-004-camino-desde-mi-casa"
+   ],
+   "confirmed": false
+  },
+  {
+   "id": "abedul-joven",
+   "category": "arbol",
+   "name": "Árbol delgado de tronco claro (¿abedul?)",
+   "photos": [
+    "foto-003-fachada-mi-casa",
+    "foto-004-camino-desde-mi-casa"
+   ],
+   "confirmed": false
+  },
+  {
+   "id": "casa-s4-fachada",
+   "category": "casa",
+   "name": "Casa módulo S4 amarillo",
+   "detail": "revoque amarillo-verdoso, techo chapa azul oscuro, frontón de madera, zócalo de piedra laja",
+   "photos": [
+    "foto-003-fachada-mi-casa",
+    "foto-004-camino-desde-mi-casa"
+   ],
+   "confirmed": true
+  },
+  {
+   "id": "casa-roja",
+   "category": "casa",
+   "name": "Casa roja (módulo por asignar)",
+   "photos": [
+    "foto-004-camino-desde-mi-casa"
+   ],
+   "confirmed": false
+  },
+  {
+   "id": "casas-naranja",
+   "category": "casa",
+   "name": "Casas naranja (módulo por asignar)",
+   "photos": [
+    "foto-004-camino-desde-mi-casa"
+   ],
+   "confirmed": false
+  }
+ ]
+}

@@ -27,5 +27,5 @@
     -41.1498,
     -71.32537
   ],
-  "note": "centro calculado: casa del usuario (-41.1492533,-71.3248997) = punto azul/avatar en px (651,310) de la captura"
+  "note": "centro calculado a partir de la casa del usuario (ver library/photos.json, no versionado)"
 }

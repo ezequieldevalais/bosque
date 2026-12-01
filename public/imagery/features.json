@@ -1,13 +1,40 @@
 {
  "modules": {
-  "amarillo": "#b9c43c",
-  "naranja": "#e0924a",
-  "rojo": "#9a2a26"
+  "S1": {
+   "color": "verde",
+   "hex": "#4f9a4a"
+  },
+  "S2": {
+   "color": "rojo oscuro",
+   "hex": "#7a1f1f"
+  },
+  "S3": {
+   "color": "naranja claro",
+   "hex": "#f2b36b"
+  },
+  "S4": {
+   "color": "amarillo",
+   "hex": "#b9c43c",
+   "note": "módulo del usuario"
+  },
+  "S5": {
+   "color": "verde oscuro",
+   "hex": "#1f4a2b",
+   "provisional": true
+  },
+  "S6": {
+   "color": "azul",
+   "hex": "#2f5f9a",
+   "provisional": true
+  },
+  "tejas": {
+   "note": "la casa grande de tejas cuenta como el 7° módulo"
+  }
  },
  "houses": [
   {
    "name": "casa 1",
-   "module": "amarillo",
+   "module": "S4 amarillo",
    "px": [
     575,
     175
@@ -22,7 +49,7 @@
   },
   {
    "name": "casa 2",
-   "module": "amarillo",
+   "module": "S4 amarillo",
    "px": [
     522,
     222
@@ -37,7 +64,7 @@
   },
   {
    "name": "casa 3",
-   "module": "amarillo",
+   "module": "S4 amarillo",
    "px": [
     630,
     230
@@ -52,7 +79,7 @@
   },
   {
    "name": "mi casa",
-   "module": "amarillo",
+   "module": "S4 amarillo",
    "px": [
     662,
     302
@@ -66,7 +93,7 @@
    "roof": "#2f3a52"
   },
   {
-   "name": "S1",
+   "name": "casa 5",
    "module": "sin asignar",
    "px": [
     677,
@@ -81,7 +108,7 @@
    "roof": "#2f3a52"
   },
   {
-   "name": "S2",
+   "name": "casa 6",
    "module": "sin asignar",
    "px": [
     748,
