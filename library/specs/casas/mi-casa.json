@@ -81,7 +81,10 @@
    "fit_residual_m_approx": 1,
    "floors": 2,
    "floors_front": 1,
-   "floors_rear": 2
+   "floors_rear": 2,
+   "front_dir": "E",
+   "front_dir_confirmed": false,
+   "front_dir_inferred": true
   },
   {
    "name": "ala O",
@@ -106,7 +109,10 @@
    },
    "floors": 2,
    "floors_front": 1,
-   "floors_rear": 2
+   "floors_rear": 2,
+   "front_dir": "N",
+   "front_dir_confirmed": true,
+   "front_dir_inferred": false
   },
   {
    "name": "ala SO",
@@ -124,7 +130,10 @@
    "fit_residual_m_approx": 1,
    "floors": 2,
    "floors_front": 1,
-   "floors_rear": 2
+   "floors_rear": 2,
+   "front_dir": "O",
+   "front_dir_confirmed": true,
+   "front_dir_inferred": false
   },
   {
    "name": "ala SE",
@@ -142,7 +151,10 @@
    "fit_residual_m_approx": 1,
    "floors": 2,
    "floors_front": 1,
-   "floors_rear": 2
+   "floors_rear": 2,
+   "front_dir": "S",
+   "front_dir_confirmed": false,
+   "front_dir_inferred": true
   }
  ],
  "footprint_m": {
@@ -335,7 +347,8 @@
   "Usuario: todas las casas tienen el mismo techo, chapa acanalada galvanizada gris (base ~#6b7078).",
   "Usuario: los caños finos sobre los techos son tiros balanceados de estufas (no chimeneas); se modelan como tubos cortos de ~0,6 m. Posición en el techo aproximada (ala por la estación de la foto).",
   "Usuario: las 4 casas del modulo comparten paredes y rodean un patio central; la entrada al patio es un unico pasillo (~3 m) por el ESTE.",
-  "Usuario: los módulos 2, 3 y 4 tienen primer piso (2 plantas), solo en la parte trasera; el frente es de 1 planta y sin ventanas de 2.º piso."
+  "Usuario: los módulos 2, 3 y 4 tienen primer piso (2 plantas), solo en la parte trasera; el frente es de 1 planta y sin ventanas de 2.º piso.",
+  "Usuario: el frente de cada casa es el lado de la puerta; las 4 casas de un módulo miran a 4 direcciones distintas, hacia afuera (S4: la casa del usuario mira al oeste y la del trampolín al norte)."
  ],
  "module_confirmed_by_user": true,
  "facade_details": {
@@ -590,5 +603,6 @@
  },
  "floors_rear": 2,
  "floors_front": 1,
- "floors_note": "Usuario: primer piso solo ATRAS de cada ala; el frente (fachada hacia el patio central del modulo) es de 1 planta, sin ventanas de planta alta. Atras = lado largo opuesto al patio (centroide de las 4 alas), calculado en house.ts (rearSides); techo continuo con la cumbrera corrida hacia atras y un faldon largo hacia el frente. Ventanas de 2.o piso: ninguna (fotos de estacion sin verificar)."
+ "floors_note": "Usuario: primer piso solo ATRAS de cada ala; el frente (fachada hacia el patio central del modulo) es de 1 planta, sin ventanas de planta alta. Frente = lado de la puerta (front_dir de cada ala); atras = el opuesto (orient en house.ts); techo continuo con la cumbrera corrida hacia atras y un faldon largo hacia el frente. Ventanas de 2.o piso: ninguna (fotos de estacion sin verificar).",
+ "front_dir_note": "Usuario: el FRENTE de cada casa es el lado de la puerta y ninguna casa del modulo comparte direccion de ingreso (molinete: las 4 miran hacia afuera, a N/E/S/O distintos). Confirmado en S4: ala SO (frenton de foto-003) al OESTE y ala del trampolin (ala O) al NORTE; el resto inferido por posicion respecto del centro del modulo (molinete). La planta alta queda en el lado opuesto al frente de cada ala."
 }

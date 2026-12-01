@@ -76,3 +76,21 @@ it('S2, S3, S4: 2 storeys only at the rear, 1 at the front; one continuous roof 
   }
   for (const id of ['casa-2', 'casa-5', 'casa-6']) expect(wingsOf(mods.find((s) => s.id === id)!, cal).every((w) => w.floorsFront === 1 && w.floorsRear === 1), id).toBe(true);
 });
+
+import { orient } from './house';
+it('front = door side: the 4 wings of S2, S3 and S4 face 4 different directions (N, E, S, O); S4: the user\'s wing (SO) faces west, the trampoline wing (O) north; orient() turns the front onto a long side without changing the footprint', () => {
+  const V: Record<string, number[]> = { N: [0, -1], E: [1, 0], S: [0, 1], O: [-1, 0] };
+  for (const id of ['casa-1', 'casa-3', 'mi-casa']) {
+    const spec = mods.find((s) => s.id === id)!, raw = wingsOf(spec, cal), ow = orient(raw);
+    expect(new Set(raw.map((q) => q.frontDir)).size, id).toBe(4);
+    ow.forEach((q, i) => {
+      expect(q.w * q.d).toBeCloseTo(raw[i].w * raw[i].d, 6);
+      const fz = [-q.rear! * Math.sin(q.ry), -q.rear! * Math.cos(q.ry)]; // outward normal of the front side
+      expect(fz[0] * V[raw[i].frontDir!][0] + fz[1] * V[raw[i].frontDir!][1], `${id} ${q.name}`).toBeGreaterThan(0.7);
+    });
+  }
+  const s4 = wingsOf(mods.find((s) => s.id === 'mi-casa')!, cal);
+  expect(s4.find((q) => q.name === 'ala SO')).toMatchObject({ frontDir: 'O', frontConfirmed: true });
+  expect(s4.find((q) => q.name === 'ala O')).toMatchObject({ frontDir: 'N', frontConfirmed: true });
+  expect(s4.filter((q) => q.frontConfirmed)).toHaveLength(2);
+});

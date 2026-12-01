@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { pxToLocal, type Calibration } from '../geo';
 import { mulberry32, num } from './specs';
 
-export type Wing = { x: number; z: number; w: number; d: number; ry: number; floors?: number; floorsFront?: number; floorsRear?: number; rear?: 1 | -1; hip?: boolean; name?: string; note?: string; shed?: { bearing: number; high: number } };
+export type Wing = { x: number; z: number; w: number; d: number; ry: number; floors?: number; floorsFront?: number; floorsRear?: number; rear?: 1 | -1; frontDir?: string; frontConfirmed?: boolean; hip?: boolean; name?: string; note?: string; shed?: { bearing: number; high: number } };
 export type Ctx = { c: Calibration; ground: (x: number, z: number) => number };
 
 const first = <T>(v: T | T[] | undefined, d: T): T => (Array.isArray(v) ? v[0] ?? d : v ?? d);
@@ -19,7 +19,7 @@ export function wingsOf(spec: any, c: Calibration): Wing[] {
     .filter((w: any) => w.center_px && w.center_px[0] != null && w.w_m && w.d_m)
     .map((w: any) => {
       const [x, z] = pxToLocal(c, w.center_px);
-      return { x, z, w: w.w_m, d: w.d_m, ry: (-(w.rot_deg ?? spec.placement?.rot_deg ?? 0) * Math.PI) / 180, floors: Math.max(w.floors_front ?? w.floors ?? 1, w.floors_rear ?? w.floors ?? 1), floorsFront: w.floors_front ?? w.floors ?? 1, floorsRear: w.floors_rear ?? w.floors ?? 1, hip: /4 aguas/i.test(w.roof_form ?? ''), name: w.name, note: w.note, shed: w.shed_roof && { bearing: w.shed_roof.high_side_bearing_deg, high: w.shed_roof.high_wall_m } };
+      return { x, z, w: w.w_m, d: w.d_m, ry: (-(w.rot_deg ?? spec.placement?.rot_deg ?? 0) * Math.PI) / 180, floors: Math.max(w.floors_front ?? w.floors ?? 1, w.floors_rear ?? w.floors ?? 1), floorsFront: w.floors_front ?? w.floors ?? 1, floorsRear: w.floors_rear ?? w.floors ?? 1, hip: /4 aguas/i.test(w.roof_form ?? ''), frontDir: w.front_dir, frontConfirmed: !!w.front_dir_confirmed, name: w.name, note: w.note, shed: w.shed_roof && { bearing: w.shed_roof.high_side_bearing_deg, high: w.shed_roof.high_wall_m } };
     });
 }
 
@@ -45,10 +45,18 @@ export function roofProfile(d: number, eave1: number, ov: number, pitch: number,
   const ur = Math.max(0.8, d / 2 - (hRear - hFront0) / (2 * tn)), H = hRear + ur * tn;
   return { tn, hRear, hFront: H - (d - ur) * tn, H, ur };
 }
-/** Rear side (local z sign) of each wing: the long side farthest from the module patio (centroid of its wings). */
-export const rearSides = (wings: Wing[]): (1 | -1)[] => {
+const DIR: Record<string, [number, number]> = { N: [0, -1], E: [1, 0], S: [0, 1], O: [-1, 0], W: [-1, 0] }; // world (x, z); north = -z
+/** Point each wing's front toward its `front_dir` (door side; confirmed or inferred in the spec): the side whose outward normal is closest becomes a long side of the returned wing (same rectangle; w and d swap and the frame turns 90 deg when the front is a short side, so the ridge runs perpendicular to the front). `rear` = local z sign of the side opposite to the front. Wings without front_dir keep their frame (rear = side away from the module centre). */
+export const orient = (wings: Wing[]): Wing[] => {
   const cx = wings.reduce((t, q) => t + q.x, 0) / wings.length, cz = wings.reduce((t, q) => t + q.z, 0) / wings.length;
-  return wings.map((q) => ((cx - q.x) * Math.sin(q.ry) + (cz - q.z) * Math.cos(q.ry) >= 0 ? -1 : 1));
+  return wings.map((q) => {
+    const t = DIR[q.frontDir ?? ''];
+    let o = q;
+    const zax = (r: number) => [Math.sin(r), Math.cos(r)], xax = (r: number) => [Math.cos(r), -Math.sin(r)];
+    if (t && Math.abs(t[0] * xax(q.ry)[0] + t[1] * xax(q.ry)[1]) > Math.abs(t[0] * zax(q.ry)[0] + t[1] * zax(q.ry)[1])) o = { ...q, w: q.d, d: q.w, ry: q.ry - Math.PI / 2 };
+    const z = zax(o.ry), front = t ? (t[0] * z[0] + t[1] * z[1] >= 0 ? 1 : -1) : (cx - q.x) * z[0] + (cz - q.z) * z[1] >= 0 ? 1 : -1;
+    return { ...o, rear: (-front) as 1 | -1 };
+  });
 };
 
 type Shade = (x: number, y: number, z: number) => number;
@@ -87,7 +95,7 @@ export function ribbed(p0: number[], p1: number[], p2: number[], p3: number[], r
 /** One merged, vertex-colored geometry (world coordinates) for all wings of a module. */
 export function houseGeometry(spec: any, ctx: Ctx): BufferGeometry {
   const rnd = mulberry32(7 + Math.round(num(spec.confidence, 0.5) * 100) + (spec.id?.length ?? 0));
-  const wings = wingsOf(spec, ctx.c), shares = sharing(wings), rears = rearSides(wings);
+  const wings = orient(wingsOf(spec, ctx.c)), shares = sharing(wings), rears = wings.map((q) => q.rear!);
   const parts: BufferGeometry[] = [];
   const pitch = (num(spec.roof?.pitch_deg, 30) * Math.PI) / 180;
   const eave1 = num(spec.roof?.eave_height_m, 2.6); // neutral default when the spec has none; a wing with floors: n gets n storeys of this height
@@ -212,6 +220,7 @@ export function houseGeometry(spec: any, ctx: Ctx): BufferGeometry {
       const n = Math.max(1, Math.floor(w / 4.5));
       for (let f = 0; f < (stepped ? 1 : floors); f++) for (const sz of [1, -1]) for (let k = 0; k < n; k++) { // stepped (rear storey only): no upper-floor windows (user: none on the front; none seen at the rear)
         const x = -w / 2 + ((k + 0.5) * w) / n, y0 = f * eave1;
+        if (stepped && door && sz === -sr) { const gb = !!(timber && fd), xd = gb ? sr * 2.2 : 0; if ((gb && Math.abs(x) < 1.45 + ww / 2) || Math.abs(x - xd) < 0.75 + ww / 2) continue; } // the door / entrance gable takes this stretch of the front
         add(new BoxGeometry(ww + 0.16, wh + 0.16, 0.08), frame, T(x, y0 + 1.0 + wh / 2, sz * (d / 2 + 0.03)));
         add(new BoxGeometry(ww, wh, 0.1), glassHex, T(x, y0 + 1.0 + wh / 2, sz * (d / 2 + 0.04)));
         add(new BoxGeometry(0.05, wh, 0.12), frame, T(x, y0 + 1.0 + wh / 2, sz * (d / 2 + 0.05))); // mullion
@@ -219,22 +228,27 @@ export function houseGeometry(spec: any, ctx: Ctx): BufferGeometry {
       }
     }
 
-    // entrance gable (steeper than the main roof): small cross gable with K rafters + recessed door, on the end facing south
-    if (i === entrance) {
-      const sx = Math.sin(-wg.ry) >= 0 ? 1 : -1, x0 = sx * w / 2, fw = 2.6, zc = stepped ? -sr * d * 0.25 : -sx * d * 0.1, eF = eave - 0.1, pr = 1.5;
-      const hF = eF + (fw / 2 + 0.15) * Math.tan(fPitch), x1 = x0 + sx * pr, zl = zc - fw / 2 - 0.15, zr = zc + fw / 2 + 0.15;
-      rib([x0, eF, zl], [x1, eF, zl], [x1, hF, zc], [x0, hF, zc]);
-      rib([x1, eF, zr], [x0, eF, zr], [x0, hF, zc], [x1, hF, zc]);
-      add(tri(x1, eF, zl + 0.15, x1, eF, zr - 0.15, x1, hF - 0.1, zc), wallHex, new Matrix4(), tone);
-      if (timber) {
-        const P = (y: number, z: number) => new Vector3(x1 + sx * 0.04, y, z);
-        for (const [p, q] of [[P(eF, zl), P(hF + 0.25, zc + 0.05)], [P(eF, zr), P(hF + 0.25, zc - 0.05)], [P(eF, zc - fw / 2), P(eF, zc + fw / 2)], [P(eF, zc), P(hF - 0.1, zc)], [P(eF, zc - 0.7), P(eF + (hF - eF) * 0.55, zc)], [P(eF, zc + 0.7), P(eF + (hF - eF) * 0.55, zc)]]) { const b = beam(p, q, 0.12); add(b.g, timber, b.m); }
-        for (const z of [zl + 0.15, zr - 0.15]) add(new BoxGeometry(0.14, eF, 0.14), timber, T(x1, eF / 2, z));
+    // entrance (front side): stepped wings put the door (and, when the spec has the timber gable, the gable) on their front long side, every wing; the others keep the single gable on the end facing south
+    if (i === entrance || (stepped && (door || (timber && fd)))) {
+      const gable = !!(timber && fd), fs = stepped ? -sr : 1, Rm = stepped ? new Matrix4().makeRotationY(-fs * Math.PI / 2) : new Matrix4(); // entrance frame: +x_e = outward front normal
+      const addX = (g: BufferGeometry, hex: string, m = new Matrix4(), shade?: Shade) => add(g, hex, Rm.clone().multiply(m), shade);
+      const ribX = (p0: number[], p1: number[], p2: number[], p3: number[]) => { const r = ribbed(p0, p1, p2, p3, isTile ? 0.35 : 0.28); let k = 0; addX(r.g, roofHex, new Matrix4(), () => (isTile ? 1 + (r.tones[k++] - 1) * 0.4 : r.tones[k++])); };
+      const sx = stepped ? 1 : Math.sin(-wg.ry) >= 0 ? 1 : -1, x0 = stepped ? d / 2 : sx * w / 2, fw = 2.6, zc = stepped ? 0 : -sx * d * 0.1, eF = eave - 0.1, pr = 1.5;
+      const hF = eF + (fw / 2 + 0.15) * Math.tan(fPitch), x1 = x0 + sx * pr, zl = zc - fw / 2 - 0.15, zrr = zc + fw / 2 + 0.15;
+      if (gable) {
+        ribX([x0, eF, zl], [x1, eF, zl], [x1, hF, zc], [x0, hF, zc]);
+        ribX([x1, eF, zrr], [x0, eF, zrr], [x0, hF, zc], [x1, hF, zc]);
+        addX(tri(x1, eF, zl + 0.15, x1, eF, zrr - 0.15, x1, hF - 0.1, zc), wallHex, new Matrix4(), tone);
+        if (timber) {
+          const P = (y: number, z: number) => new Vector3(x1 + sx * 0.04, y, z);
+          for (const [p, q] of [[P(eF, zl), P(hF + 0.25, zc + 0.05)], [P(eF, zrr), P(hF + 0.25, zc - 0.05)], [P(eF, zc - fw / 2), P(eF, zc + fw / 2)], [P(eF, zc), P(hF - 0.1, zc)], [P(eF, zc - 0.7), P(eF + (hF - eF) * 0.55, zc)], [P(eF, zc + 0.7), P(eF + (hF - eF) * 0.55, zc)]]) { const b = beam(p, q, 0.12); addX(b.g, timber, b.m); }
+          for (const z of [zl + 0.15, zrr - 0.15]) addX(new BoxGeometry(0.14, eF, 0.14), timber, T(x1, eF / 2, z));
+        }
       }
       if (door) { // recessed door: dark opening between thick jambs
-        const dz = zc + sx * (fw / 2 + 0.9);
-        add(new BoxGeometry(0.25, 2.2, 1.3), wallHex, T(x0 + sx * 0.1, 1.1, dz), tone);
-        add(new BoxGeometry(0.12, 2.1, 1.0), '#1a1a1a', T(x0 + sx * 0.24, 1.05, dz));
+        const dz = gable ? zc + sx * (fw / 2 + 0.9) : zc;
+        addX(new BoxGeometry(0.25, 2.2, 1.3), wallHex, T(x0 + sx * 0.1, 1.1, dz), tone);
+        addX(new BoxGeometry(0.12, 2.1, 1.0), '#1a1a1a', T(x0 + sx * 0.24, 1.05, dz));
       }
     }
 
