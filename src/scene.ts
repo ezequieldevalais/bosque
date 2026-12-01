@@ -16,7 +16,7 @@ import type { Env } from './builder/adapters';
 import { buildStones, placeStones, stoneGeometry } from './elements/stones';
 import { sampleDem, type Dem } from './dem';
 import { imageBounds, latLngToLocal, type Calibration } from './geo';
-import { islandMesh, islandStones } from './elements/island';
+import { islandStones } from './elements/island';
 import { buildConstrucciones, pitsOf, discsOf, obstacles, solids, type Footprint } from './elements/construcciones';
 import { buildTrees, type PlacedTree } from './elements/tree';
 
@@ -65,7 +65,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   const keepSet = (im: InstancedMesh, prefix: string) => { im.frustumCulled = false; scene.add(im); return new InstSet(im, Array.from({ length: im.count }, (_, i) => `${prefix}:${i}`), ground); };
   if (piedras) stoneSets.push(keepSet(buildStones(mains(piedras.applies_to_role ?? 'principal').flatMap((r, i) => placeStones(piedras, r, c, 11 + i, shed, keepFor(r))), ground), 'piedra-borde'));
   const isla = specsOf('pasto-suelo')['isla-empalme-s4'];
-  if (isla) { scene.add(islandMesh(isla, c, ground)); stoneSets.push(keepSet(buildStones(islandStones(isla, c), ground), 'piedra-isla')); }
+  if (isla) { /* user: the green ground patch (ellipse) of the island is removed; stones and tree stay */ stoneSets.push(keepSet(buildStones(islandStones(isla, c), ground), 'piedra-isla')); }
   const poste = specsOf('mobiliario')['poste-baliza-luz'];
   const poleMesh = poste ? buildPoles(poste, mains(poste.applies_to_role ?? 'principal'), c, ground, shed, keepFor) : new InstancedMesh(poleGeometry({}), new MeshLambertMaterial({ vertexColors: true }), 0);
   const poles = keepSet(poleMesh, 'poste-baliza-luz');
