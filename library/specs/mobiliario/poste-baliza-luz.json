@@ -109,7 +109,8 @@
  "status": "tentative",
  "user_facts": [
   "Usuario: todos iguales, separación aprox. 5 m.",
-  "Usuario (confirma): postes de luz cada 7 m."
+  "Usuario (confirma): postes de luz cada 7 m.",
+  "Usuario (confirma): los postes de luz van del lado izquierdo del sentido del trazado en las calles principales."
  ],
  "spacing_m": {
   "value": 7,
