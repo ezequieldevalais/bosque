@@ -233,10 +233,18 @@
   "borde exacto bajo copas de árboles"
  ],
  "user_facts": [
-  "Trazado dibujado por el usuario."
+  "Trazado dibujado por el usuario.",
+  "Usuario: no hay plantas sobre la calle a la altura del galpón: el seto vivo se limita al tramo al este del codo."
  ],
  "connects": {
   "from": "Campichuelo / Los Molles",
   "to": "camino-interno-ripio"
+ },
+ "hedge": {
+  "from_px": [
+   1840,
+   1276
+  ],
+  "note": "Usuario: no hay plantas junto a la calle a la altura del galpón; el seto vivo solo existe en el tramo paralelo a Campichuelo (al este del codo)."
  }
 }

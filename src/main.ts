@@ -68,7 +68,8 @@ if (hd) for (const road of allRoads.filter((r) => r.role === 'secundario')) {
 const roadSamplesAll = roadSamples(allRoads, cal, 1, shed); // whole network, margin per role
 // live hedge between camino-entrada and Campichuelo (spec camino-entrada.edges, south side); shrub species from the specs
 const entrada = specsOf('camino-terreno')['camino-entrada'];
-if (entrada && S['arbusto-redondo-verde']) for (const p of hedgePoints(entrada, cal, 1)) planted.push({ x: p.x, z: p.z, h: H('arbusto-redondo-verde') * (0.8 + rnd() * 0.4), sp: 'arbusto-redondo-verde' });
+const hedgeFromX = entrada?.hedge?.from_px ? pxToLocal(cal, entrada.hedge.from_px)[0] : -Infinity; // user: no plants along the street at the shed; hedge only east of the bend
+if (entrada && S['arbusto-redondo-verde']) for (const p of hedgePoints(entrada, cal, 1).filter((q) => q.x >= hedgeFromX)) planted.push({ x: p.x, z: p.z, h: H('arbusto-redondo-verde') * (0.8 + rnd() * 0.4), sp: 'arbusto-redondo-verde' });
 // keep lawns (parque común / jardines) free of scattered forest
 const lawnAvoid: { x: number; z: number; r: number }[] = [];
 const lw = specsOf('pasto-suelo')['cesped-diente-de-leon']?.placement;

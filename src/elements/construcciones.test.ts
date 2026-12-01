@@ -48,20 +48,20 @@ it('greenhouse: ~14.3 x 11.5 m tunnel, 3 m high, translucent cover as a separate
   expect(mesh.some((m) => (m.material as any).transparent)).toBe(true);
 });
 
-it('gym: circular, 9.5 m diameter, 3.5 m high; well: ring (faces R-0.4 / R+0.2), rim 0.3 m, floor slab 1 m deep; tank: 6 m diameter, 5 m total height, ladder on the NE side', () => {
+it('gym: circular, 9.5 m diameter, 3.5 m high; well: ring (faces R-0.4 / R+0.2), rim 0.3 m, floor slab 1 m deep; tank: 4x4 m square, 5 m total height, ladder on the NE side', () => {
   const gy = size(gymGeometry(S['gimnasio']).opaque);
   expect(gy.w).toBeGreaterThanOrEqual(9.5); expect(gy.w).toBeLessThan(9.5 + 1); expect(gy.h).toBeCloseTo(3.5, 2);
   const w = size(wellGeometry(S['pozo-concreto']).opaque);
   expect(w.w).toBeCloseTo(10.4 + 0.4, 1); expect(w.h).toBeCloseTo(0.3, 2); expect(w.lo).toBeLessThanOrEqual(-1);
   const tkSpec = S['tanque-agua'], tk = size(tankGeometry(tkSpec).opaque);
-  expect(tkSpec.diameter_m.ambiguous).toBe(true);
-  expect(tk.h).toBeCloseTo(5, 2); expect(tk.w).toBeGreaterThanOrEqual(6); expect(tk.w).toBeLessThanOrEqual(7.2);
+  expect(tkSpec.shape).toBe('cuadrado'); expect(tkSpec.side_m.value).toBe(4);
+  expect(tk.h).toBeCloseTo(5, 2); expect(tk.w).toBeGreaterThanOrEqual(4); expect(tk.w).toBeLessThanOrEqual(5.2);
   expect(tkSpec.status).toBe('tentative');
-  // ladder: the point farthest from the axis lies NE in world coordinates
+  // ladder on the NE face: the structure sticks out farthest toward NE (world: +x, -z), more than toward NW / SE / SW
   const p = tankGeometry(tkSpec).opaque.getAttribute('position'), ry = (-tkSpec.placement.rot_deg * Math.PI) / 180;
-  let best = 0, bx = 0, bz = 0; for (let i = 0; i < p.count; i++) { const r = Math.hypot(p.getX(i), p.getZ(i)); if (r > best) { best = r; bx = p.getX(i); bz = p.getZ(i); } }
-  const wx = bx * Math.cos(ry) + bz * Math.sin(ry), wz = -bx * Math.sin(ry) + bz * Math.cos(ry); // local -> world (north = -z)
-  expect(wx).toBeGreaterThan(0); expect(wz).toBeLessThan(0);
+  const ext = (dx: number, dz: number) => { let m = -1e9; for (let i = 0; i < p.count; i++) { const wx = p.getX(i) * Math.cos(ry) + p.getZ(i) * Math.sin(ry), wz = -p.getX(i) * Math.sin(ry) + p.getZ(i) * Math.cos(ry); m = Math.max(m, wx * dx + wz * dz); } return m; };
+  const k = Math.SQRT1_2, ne = ext(k, -k);
+  expect(ne).toBeGreaterThan(ext(-k, -k) + 0.05); expect(ne).toBeGreaterThan(ext(k, k) + 0.05); expect(ne).toBeGreaterThan(ext(-k, k) + 0.05);
 });
 
 it('well pit: terrain floor 1 m under the surrounding ground at the center, no cracks', () => {

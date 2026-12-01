@@ -109,18 +109,18 @@ export function gymGeometry(spec: any): Parts {
   return { opaque: merge(P) };
 }
 
-/** Elevated cylindrical tank (tentative): diameter_m (6 m, ambiguous "60" in the user's answer), TOTAL height = spec height_m (5 m, user) including legs/platform; 4 legs + braces, vertical ladder on the NE side (compass direction, whatever the footprint rotation). */
+/** Elevated SQUARE tank: side_m (4 m, user), TOTAL height = spec height_m (5 m, user) including legs/platform; 4 legs + braces, vertical ladder on the NE side (compass direction, whatever the footprint rotation). */
 export function tankGeometry(spec: any): Parts {
-  const H = num(spec.height_m, 5), tr = num(spec.diameter_m, 6) / 2, legH = H * 0.55, lg = tr * 0.72, P: BufferGeometry[] = [], steel = '#5d6166';
+  const H = num(spec.height_m, 5), tr = num(spec.side_m, 4) / 2, legH = H * 0.55, lg = tr * 0.8, P: BufferGeometry[] = [], steel = '#5d6166';
   const ry = (-num(spec.placement?.rot_deg, 0) * Math.PI) / 180, ne = [Math.SQRT1_2, -Math.SQRT1_2]; // world NE = (+x, -z)
   const dx = ne[0] * Math.cos(ry) - ne[1] * Math.sin(ry), dz = ne[0] * Math.sin(ry) + ne[1] * Math.cos(ry); // world -> footprint local (inverse of the group rotation)
   const L = new Matrix4().makeRotationY(-Math.atan2(dz, dx)); // +x axis -> ladder direction
   const put = (g: BufferGeometry, hex: string, m = new Matrix4()) => P.push(paint(g, hex, m));
   for (const sx of [1, -1]) for (const sz of [1, -1]) put(new CylinderGeometry(0.09, 0.11, legH, 8), steel, T(sx * lg, legH / 2, sz * lg));
   for (const y of [legH * 0.35, legH * 0.75]) for (const [a, b] of [[[lg, -lg], [lg, lg]], [[-lg, -lg], [-lg, lg]], [[-lg, lg], [lg, lg]], [[-lg, -lg], [lg, -lg]]]) { const s = beam(new Vector3(a[0], y, a[1]), new Vector3(b[0], y, b[1]), 0.06); put(s.g, steel, s.m); }
-  put(new CylinderGeometry(tr + 0.2, tr + 0.2, 0.12, 32), steel, T(0, legH + 0.06, 0));
-  put(new CylinderGeometry(tr, tr, H - legH - 0.12, 40), '#8a8f94', T(0, legH + 0.12 + (H - legH - 0.12) / 2, 0));
-  const lx = tr + 0.3;
+  put(new BoxGeometry(2 * tr + 0.4, 0.12, 2 * tr + 0.4), steel, T(0, legH + 0.06, 0));
+  put(new BoxGeometry(2 * tr, H - legH - 0.12, 2 * tr), '#8a8f94', T(0, legH + 0.12 + (H - legH - 0.12) / 2, 0));
+  const lx = tr + 0.3; // NE face of the square tank (axes are along NE/SE for rot 45°)
   for (const sz of [0.22, -0.22]) put(new BoxGeometry(0.05, H, 0.05), steel, L.clone().multiply(T(lx, H / 2, sz)));
   for (let y = 0.3; y < H - 0.1; y += 0.3) put(new BoxGeometry(0.04, 0.04, 0.44), steel, L.clone().multiply(T(lx, y, 0)));
   return { opaque: merge(P) };
