@@ -3,16 +3,18 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { pxToLocal, type Calibration } from '../geo';
 import { asLines, runs } from './polyline';
 import { num } from './specs';
-import { widthFn } from './road';
+import { routeAround, widthFn } from './road';
+import type { Box } from '../houses';
 
 /** Posts every `spacing` m on the left (west when going north) side of the road, 1 m beyond the edge stones. */
-export function polePositions(spec: any, road: any, c: Calibration): [number, number][] {
+export function polePositions(spec: any, road: any, c: Calibration, avoid: Box[] = [], keep: (x: number, z: number) => boolean = () => true): [number, number][] {
   const sp = num(spec.spacing_m, 5), wf = widthFn(road, c), out: [number, number][] = [];
-  for (const line of asLines(road.placement.polyline_px)) for (const run of runs(c, line, 0.25)) {
+  for (const line of asLines(road.placement.polyline_px)) for (const run0 of runs(c, line, 0.25)) {
+    const run = avoid.length ? routeAround(run0, avoid, num(road.width_m, 4.5) / 2 + 1) : run0;
     let d = 0, next = 0;
     run.forEach((p, i) => {
       if (i) d += 0.25;
-      if (d >= next) { const off = wf(p.x, p.z) / 2 + 1.25; out.push([p.x + p.tz * off, p.z - p.tx * off]); next += sp; }
+      if (d >= next) { const off = wf(p.x, p.z) / 2 + 1.25; const x = p.x + p.tz * off, z = p.z - p.tx * off; if (keep(x, z)) out.push([x, z]); next += sp; }
     });
   }
   return out;
@@ -35,8 +37,8 @@ export function poleGeometry(spec: any): BufferGeometry {
   }))!;
 }
 
-export function buildPoles(spec: any, road: any, c: Calibration, ground: (x: number, z: number) => number): InstancedMesh {
-  const pts = polePositions(spec, road, c), im = new InstancedMesh(poleGeometry(spec), new MeshLambertMaterial({ vertexColors: true }), pts.length), m = new Matrix4();
+export function buildPoles(spec: any, roads: any[], c: Calibration, ground: (x: number, z: number) => number, avoid: Box[] = [], keep?: (road: any) => (x: number, z: number) => boolean): InstancedMesh {
+  const pts = roads.flatMap((r) => polePositions(spec, r, c, avoid, keep?.(r))), im = new InstancedMesh(poleGeometry(spec), new MeshLambertMaterial({ vertexColors: true }), pts.length), m = new Matrix4();
   pts.forEach(([x, z], i) => { m.compose(new Vector3(x, ground(x, z), z), new Quaternion(), new Vector3(1, 1, 1)); im.setMatrixAt(i, m); });
   im.name = spec.id;
   return im;

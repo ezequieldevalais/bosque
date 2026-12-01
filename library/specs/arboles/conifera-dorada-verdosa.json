@@ -1,0 +1,118 @@
+{
+ "id": "conifera-dorada-verdosa",
+ "type": "arboles",
+ "name": "Ciprés dorado-verdoso (setos al sur de S1)",
+ "confidence": 0.4,
+ "sources": [
+  {
+   "photo": "foto-007-camino-hacia-sureste",
+   "region": "[0,660,470,1262] primer plano izquierda; [480,690,700,880] al fondo derecha",
+   "note": "ramillas planas verdes en el interior y amarillo-dorado en las puntas"
+  },
+  {
+   "photo": "E01-N",
+   "region": "ver notas de la estación",
+   "note": "seto continuo de cipreses dorados"
+  },
+  {
+   "photo": "E02-S",
+   "region": "ver notas de la estación",
+   "note": "seto continuo de cipreses dorados"
+  },
+  {
+   "photo": "E03-E",
+   "region": "ver notas de la estación",
+   "note": "seto continuo de cipreses dorados"
+  },
+  {
+   "photo": "E03-S",
+   "region": "ver notas de la estación",
+   "note": "seto continuo de cipreses dorados"
+  },
+  {
+   "photo": "E04-O",
+   "region": "ver notas de la estación",
+   "note": "seto continuo de cipreses dorados"
+  }
+ ],
+ "species": {
+  "common": "Ciprés limón (probable)",
+  "scientific": "Cupressus macrocarpa 'Goldcrest' (probable)",
+  "confidence": 0.35,
+  "alternatives": [
+   "Platycladus orientalis 'Aurea'",
+   "Chamaecyparis lawsoniana 'Stewartii'",
+   "Cupressus macrocarpa 'Goldcrest'"
+  ],
+  "distinguishing_features": [
+   "follaje en ramilletes planos tipo escama",
+   "centro verde, puntas amarillo-dorado",
+   "porte columnar irregular con varios brazos"
+  ]
+ },
+ "form": "columnar irregular, varios fustes",
+ "dimensions": {
+  "height_m": {
+   "value": 3.5,
+   "range": [
+    2,
+    5
+   ],
+   "unit": "m",
+   "how": "setos de 2-5 m (usuario)"
+  },
+  "crown_diameter_m": {
+   "value": 1.6,
+   "range": [
+    1.2,
+    2.2
+   ],
+   "unit": "m",
+   "how": "estimado"
+  },
+  "trunk_diameter_m": {
+   "value": 0.1,
+   "range": [
+    0.05,
+    0.15
+   ],
+   "unit": "m",
+   "how": "no visible"
+  }
+ },
+ "foliage": {
+  "colors_hex": [
+   "#c2b52e",
+   "#a3b035",
+   "#d6c63c"
+  ],
+  "texture": "ramilletes planos tipo escama; dorado-verdoso (ni verde puro ni amarillo intenso)",
+  "density": "medio",
+  "season": "perennifolio"
+ },
+ "trunk": {
+  "color_hex": "#6a5a3a",
+  "bark": "no visible"
+ },
+ "branching": "ramas ascendentes con puntas péndulas",
+ "flowers_fruits": "no visible",
+ "placement": {
+  "note": "lo coloca el seto de conifera-dorada (hedges.south_of)"
+ },
+ "unknown": [
+  "tono exacto (E03-E los muestra dorado-verdes)"
+ ],
+ "render_hints": {
+  "technique": "instanced",
+  "lod": [
+   "cilindros deformados + sprites",
+   "billboard"
+  ],
+  "triangle_budget": 300,
+  "variations": 3
+ },
+ "status": "tentative",
+ "user_facts": [
+  "Usuario: los cipreses al sur de S1 son dorado-verdosos (no verdes puros); se modelan como setos de la misma forma que conifera-dorada con otra paleta."
+ ]
+}

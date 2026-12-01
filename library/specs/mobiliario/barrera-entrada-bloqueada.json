@@ -1,0 +1,19 @@
+{
+ "id": "barrera-entrada-bloqueada",
+ "type": "mobiliario",
+ "name": "Barrera simple de la entrada bloqueada (ramal sobre Campichuelo)",
+ "status": "tentative",
+ "confidence": 0.3,
+ "category": "barreras",
+ "removable": true,
+ "sources": [{"photo": "usuario", "region": "n/a", "note": "el usuario dibujó un ramal corto que termina en una entrada bloqueada sobre Campichuelo; el tipo de cierre no está descripto"}],
+ "unknown": ["tipo real de cierre (cadena, barrera, tranquera, bloques)", "altura y colores", "posición exacta (extremo del trazado del ramal)"],
+ "user_facts": ["Usuario: el ramal termina en una entrada bloqueada sobre Campichuelo."],
+ "placement": {"items": [{"id": "barrera-ramal-bloqueado", "px": [1925, 1372], "rot_deg": 41.4}], "note": "extremo del polyline de camino-ramal-entrada-bloqueada; rot_deg perpendicular al trazado"},
+ "model_parts": [
+  {"shape": "box", "size": [0.12, 1.1, 0.12], "at": [-1.85, 0.55, 0], "color": "#6f685a"},
+  {"shape": "box", "size": [0.12, 1.1, 0.12], "at": [1.85, 0.55, 0], "color": "#6f685a"},
+  {"shape": "box", "size": [3.8, 0.1, 0.06], "at": [0, 0.95, 0], "color": "#b8321f"},
+  {"shape": "box", "size": [3.8, 0.1, 0.06], "at": [0, 0.6, 0], "color": "#e8e6e0"}
+ ]
+}

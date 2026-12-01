@@ -116,5 +116,9 @@
   "triangle_budget": 80,
   "variations": 6
  },
- "status": "tentative"
+ "status": "tentative",
+ "applies_to_role": "principal",
+ "user_facts": [
+  "Usuario: solo sobre la calle principal (role principal); no en sendas ni ramales de tierra."
+ ]
 }

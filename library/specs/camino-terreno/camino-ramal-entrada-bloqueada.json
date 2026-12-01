@@ -55,5 +55,6 @@
  "connects": {
   "from": "camino-entrada",
   "to": "entrada bloqueada sobre Campichuelo"
- }
+ },
+ "closure": "mobiliario/barrera-entrada-bloqueada (barrera simple, removible con R)"
 }

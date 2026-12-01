@@ -8,7 +8,7 @@ import { specsOf } from './elements/specs';
 import { buildGrass } from './elements/grass';
 import { Removibles } from './elements/removibles';
 import { buildPoles, buildProps } from './elements/furniture';
-import { buildRoads, roadSamples, withClosedRings } from './elements/road';
+import { buildRoads, clearFor, roadSamples } from './elements/road';
 import { buildStones, placeStones } from './elements/stones';
 import { sampleDem, type Dem } from './dem';
 import { latLngToLocal, type Calibration } from './geo';
@@ -37,19 +37,21 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   scene.add(new Mesh(geo, new MeshLambertMaterial({ map: tex, color: 0xb0b0b0 }))); // procedural spring ground (see scripts/make-ground.py)
 
   const casas = Object.values(specsOf('casas'));
-  const shed: Box[] = wingsOf(specsOf('casas')['galpon'] ?? {}, c); // no road runs over the shed
-  const roads = withClosedRings(Object.values(specsOf('camino-terreno')), casas);
+  const shed: Box[] = wingsOf(specsOf('casas')['galpon'] ?? {}, c); // no road, curb stone or post goes over the shed
+  const roads = Object.values(specsOf('camino-terreno')); // whole network, generic by role / surface
   const cesped = specsOf('pasto-suelo')['cesped-diente-de-leon'];
-  if (cesped) scene.add(buildGrass(cesped, c, geo, ground, roadSamples(roads, c, 0.5, shed)));
+  if (cesped) scene.add(buildGrass(cesped, c, geo, ground, roadSamples(roads, c, 0.17, shed)));
   casas.forEach((s) => scene.add(buildHouse(s, { c, ground })));
   scene.add(buildRoads(roads, c, ground, shed));
-  const camino = specsOf('camino-terreno')['camino-interno-ripio'];
+  // curbstones and light posts only on the main street (role from the spec), clear of the shed and of any other road's ribbon
   const piedras = specsOf('piedras-borde')['canto-rodado-camino-interno'];
-  if (camino && piedras) scene.add(buildStones(placeStones(piedras, camino, c), ground));
+  const mains = (role: string) => roads.filter((r) => r.role === role);
+  const keepFor = (road: any) => clearFor(roads, c, road, shed);
+  if (piedras) scene.add(buildStones(mains(piedras.applies_to_role ?? 'principal').flatMap((r, i) => placeStones(piedras, r, c, 11 + i, shed, keepFor(r))), ground));
   const isla = specsOf('pasto-suelo')['isla-empalme-s4'];
   if (isla) { scene.add(islandMesh(isla, c, ground)); scene.add(buildStones(islandStones(isla, c), ground)); }
   const poste = specsOf('mobiliario')['poste-baliza-luz'];
-  if (poste && camino) scene.add(buildPoles(poste, camino, c, ground));
+  if (poste) scene.add(buildPoles(poste, mains(poste.applies_to_role ?? 'principal'), c, ground, shed, keepFor));
   const removibles = new Removibles(); // user: games / tables / benches / braziers / road signs can be removed (R toggles all)
   for (const sp of Object.values(specsOf('mobiliario'))) if (sp.placement?.items) buildProps(sp, c, ground).forEach((p) => (sp.removable === false ? scene.add(p.obj) : removibles.add(p.id, p.category, p.obj)));
   scene.add(removibles.group);

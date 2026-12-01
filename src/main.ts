@@ -2,7 +2,7 @@ import { startScene } from './scene';
 import { placeHouses, type HouseSpec } from './houses';
 import { scatterTrees, inQuad } from './trees';
 import { rowTrees, type PlacedTree } from './elements/tree';
-import { hedgePoints, ringHedge, roadSamples, withClosedRings } from './elements/road';
+import { hedgePoints, moduleOfRoad, ringHedge, roadSamples } from './elements/road';
 import { islandCenter } from './elements/island';
 import { wingsOf } from './elements/house';
 import { specsOf, num } from './elements/specs';
@@ -49,19 +49,22 @@ for (const sp of Object.values({ ...A, ...S }) as any[]) for (const q of sp.plac
 // user: planted rows -> regular spacing, no jitter. Blue spruce wall west of the southern road
 const wall = A['abeto-azul-ejemplar']?.wall_row;
 if (wall) planted.push(...rowTrees(cal, [wall.polyline_px], wall.spacing_m, 1, 0, { id: 'abeto-azul-ejemplar', h: wall.height_m }, 8, 0.2));
-// golden cypress hedges on the outer side of the S1 / S2 rings (continuous, 2-5 m)
-const hd = A['conifera-dorada']?.hedges, allRoads = withClosedRings(Object.values(specsOf('camino-terreno')), Object.values(casas));
-if (hd) for (const id of hd.roads as string[]) {
-  const road = allRoads.find((r) => r.id === id), n = /S(\d)$/.exec(id)![1];
-  const ws = Object.values(casas).find((h: any) => String(h.module ?? '').startsWith('S' + n))?.wings?.filter((w: any) => w.center_px?.[0] != null);
-  if (!road || !ws?.length) continue;
-  const mid = pxToLocal(cal, [ws.reduce((t: number, w: any) => t + w.center_px[0], 0) / ws.length, ws.reduce((t: number, w: any) => t + w.center_px[1], 0) / ws.length]);
-  const others = roadSamples(allRoads.filter((r) => r.id !== id), cal, 0.8);
+// golden cypress hedges on the outer side of the rings of the modules listed in the spec (hedges.modules); rings are the `secundario` roads, assigned to their nearest module
+const hd = A['conifera-dorada']?.hedges, allRoads = Object.values(specsOf('camino-terreno')), shed = wingsOf(casas['galpon'] ?? {}, cal);
+const modCenter: Record<string, [number, number]> = {};
+for (const m of new Set(Object.values(casas).map((h: any) => /^S\d/.exec(h.module ?? '')?.[0]).filter(Boolean) as string[])) {
+  const ws = Object.values(casas).filter((h: any) => h.module?.startsWith(m)).flatMap((h: any) => h.wings ?? []).filter((w: any) => w.center_px?.[0] != null);
+  modCenter[m] = [ws.reduce((t: number, w: any) => t + w.center_px[0], 0) / ws.length, ws.reduce((t: number, w: any) => t + w.center_px[1], 0) / ws.length];
+}
+if (hd) for (const road of allRoads.filter((r) => r.role === 'secundario')) {
+  const m = moduleOfRoad(road, modCenter);
+  if (!m || !(hd.modules as string[]).includes(m)) continue;
+  const mid = pxToLocal(cal, modCenter[m]), others = roadSamples(allRoads.filter((r) => r !== road), cal, 0.3, shed);
   const [lo, hi] = hd.height_m.range as [number, number];
-  for (const p of ringHedge(road, cal, mid, hd.offset_m, hd.spacing_m, others)) planted.push({ x: p.x, z: p.z, h: lo + (hi - lo) * (0.5 + 0.5 * Math.sin(p.i * 0.045 + n.charCodeAt(0))), sp: 'conifera-dorada' });
+  for (const p of ringHedge(road, cal, mid, hd.offset_m, hd.spacing_m, others)) planted.push({ x: p.x, z: p.z, h: lo + (hi - lo) * (0.5 + 0.5 * Math.sin(p.i * 0.045 + m.charCodeAt(1))), sp: hd.south_of?.module === m && p.z > mid[1] ? hd.south_of.species : 'conifera-dorada' }); // user: the cypresses south of S1 are golden-green
 }
 
-const roadSamplesAll = roadSamples(withClosedRings(Object.values(specsOf('camino-terreno')), Object.values(casas)), cal, 3, wingsOf(casas['galpon'] ?? {}, cal)); // whole gravel network
+const roadSamplesAll = roadSamples(allRoads, cal, 1, shed); // whole network, margin per role
 // live hedge between camino-entrada and Campichuelo (spec camino-entrada.edges, south side); shrub species from the specs
 const entrada = specsOf('camino-terreno')['camino-entrada'];
 if (entrada && S['arbusto-redondo-verde']) for (const p of hedgePoints(entrada, cal, 1)) planted.push({ x: p.x, z: p.z, h: H('arbusto-redondo-verde') * (0.8 + rnd() * 0.4), sp: 'arbusto-redondo-verde' });

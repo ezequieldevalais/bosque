@@ -7,7 +7,7 @@ export type PlacedTree = { x: number; z: number; h: number; sp: string };
 export type Family = 'cone' | 'column' | 'blob' | 'shrub';
 
 export const familyOf = (spec: any): Family =>
-  spec.type === 'arbustos-plantas' ? 'shrub' : /^(abeto|coniferas)/.test(spec.id) ? 'cone' : spec.id === 'conifera-dorada' ? 'column' : 'blob';
+  spec.type === 'arbustos-plantas' ? 'shrub' : /^(abeto|coniferas)/.test(spec.id) ? 'cone' : /^conifera-dorada/.test(spec.id) ? 'column' : 'blob';
 
 const hash = (x: number, y: number, z: number, s: number) => { const v = Math.sin(x * 127.1 + y * 311.7 + z * 74.7 + s * 19.3) * 43758.5453; return v - Math.floor(v); };
 

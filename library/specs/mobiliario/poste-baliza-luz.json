@@ -91,7 +91,7 @@
  ],
  "placement": {
   "polyline_px": "a lo largo del borde del camino interno, lado oeste/izquierdo, 1 m hacia afuera de las piedras",
-  "ref": "camino-interno-ripio"
+  "ref": "calles con role 'principal' (lado izquierdo según el sentido del trazado), 1 m hacia afuera de las piedras; se omiten sobre el galpón y sobre otras calles"
  },
  "unknown": [
   "posiciones exactas",
@@ -108,15 +108,17 @@
  },
  "status": "tentative",
  "user_facts": [
-  "Usuario: todos iguales, separación aprox. 5 m."
+  "Usuario: todos iguales, separación aprox. 5 m.",
+  "Usuario (confirma): postes de luz cada 7 m."
  ],
  "spacing_m": {
   "value": 7,
   "range": [
-   5,
-   10
+   7,
+   7
   ],
   "unit": "m",
-  "how": "fotos E06-S/E07-E/E08-N: ~6-10 m entre postes; el usuario dijo ~5 m (se conserva en user_facts)"
- }
+  "how": "usuario confirma 7 m (coincide con las fotos); solo sobre la calle principal, ni sendas ni ramales de tierra"
+ },
+ "applies_to_role": "principal"
 }

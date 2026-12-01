@@ -121,14 +121,15 @@
  "status": "tentative",
  "user_facts": [
   "Usuario: recuerda que el nombre incluye 'limón' (probable ciprés limón, Cupressus macrocarpa 'Goldcrest'); son los cercanos al módulo verde (S1).",
-  "Usuario: los cipreses dorados son hileras plantadas (setos continuos), con espaciado regular."
+  "Usuario: los cipreses dorados son hileras plantadas (setos continuos), con espaciado regular.",
+  "Usuario: los cipreses al sur de S1 son dorado-verdosos (no verdes puros)."
  ],
  "hedges": {
-  "roads": [
-   "camino-anillo-S1",
-   "camino-anillo-S2"
+  "modules": [
+   "S1",
+   "S2"
   ],
-  "side": "exterior del anillo",
+  "side": "exterior del anillo (calles secundarias asignadas al módulo más cercano)",
   "offset_m": 1.2,
   "spacing_m": 1.2,
   "height_m": {
@@ -137,6 +138,10 @@
     4.2
    ]
   },
-  "how": "hileras plantadas (usuario): setos continuos de 2-5 m a lo largo del exterior del óvalo S1, del arco S2 y al sur de S1; espaciado regular ~1,2 m"
+  "south_of": {
+   "module": "S1",
+   "species": "conifera-dorada-verdosa"
+  },
+  "how": "hileras plantadas (usuario): setos continuos de 2-5 m a lo largo del exterior de los aros de S1 y S2; los del lado sur de S1 son dorado-verdosos (usuario); espaciado regular ~1,2 m. Con la nueva red (aros cerrados) ya no se citan ids de camino."
  }
 }
