@@ -2,6 +2,7 @@ import { BufferGeometry, CanvasTexture, DoubleSide, Float32BufferAttribute, Grou
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { Calibration } from '../geo';
 import { asLines, runs } from './polyline';
+import { pushOut, type Box } from '../houses';
 import { mulberry32, num } from './specs';
 
 export const ROAD_LIFT = 0.12; // m above the terrain sample; polygonOffset handles the rest
@@ -9,9 +10,10 @@ export const TILE_M = 8; // texture repeat along the road
 export const END_FADE_M = 2.5; // free ends dissolve into the terrain; where another road overlaps, it hides the fade
 
 /** Ribbon geometry (+u across, +v along every TILE_M m) draped on the ground along the spec polyline(s). */
-export function roadGeometry(spec: any, c: Calibration, ground: (x: number, z: number) => number): BufferGeometry {
+export function roadGeometry(spec: any, c: Calibration, ground: (x: number, z: number) => number, avoid: Box[] = []): BufferGeometry {
   const half = num(spec.width_m, 4.5) / 2, pos: number[] = [], uv: number[] = [], idx: number[] = [], col: number[] = [];
-  for (const line of asLines(spec.placement.polyline_px)) for (const run of runs(c, line, 2)) {
+  for (const line of asLines(spec.placement.polyline_px)) for (const run0 of runs(c, line, 2)) {
+    const run = avoid.length ? routeAround(run0, avoid, half + 0.5) : run0;
     const base = pos.length / 3;
     let d = 0;
     const total = run.reduce((t, p, i) => t + (i ? Math.hypot(p.x - run[i - 1].x, p.z - run[i - 1].z) : 0), 0);
@@ -57,11 +59,11 @@ export function roadTexture(spec: any, seed = 3): CanvasTexture {
 const roadMat = (spec: any) => new MeshLambertMaterial({ map: roadTexture(spec), vertexColors: true, transparent: true, depthWrite: false, side: DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
 
 /** The whole network: ribbons that share colors/puddles are merged into one mesh with one material, same renderOrder, so junctions blend without z-fighting. */
-export function buildRoads(specs: any[], c: Calibration, ground: (x: number, z: number) => number): Group {
+export function buildRoads(specs: any[], c: Calibration, ground: (x: number, z: number) => number, avoid: Box[] = []): Group {
   const grp = new Group(), by = new Map<string, any[]>();
   for (const s of specs) { const k = JSON.stringify([s.colors_hex, (s.features ?? []).some((f: string) => /charco/.test(f))]); (by.get(k) ?? by.set(k, []).get(k)!).push(s); }
   for (const list of by.values()) {
-    const m = new Mesh(mergeGeometries(list.map((s) => roadGeometry(s, c, ground)), false)!, roadMat(list[0]));
+    const m = new Mesh(mergeGeometries(list.map((s) => roadGeometry(s, c, ground, avoid)), false)!, roadMat(list[0]));
     m.name = 'caminos:' + list.map((s) => s.id).join(','); m.renderOrder = 1;
     grp.add(m);
   }
@@ -69,8 +71,43 @@ export function buildRoads(specs: any[], c: Calibration, ground: (x: number, z: 
 }
 
 /** Disc samples (local m) covering every road, for keeping trees/grass off the gravel (margin m beyond each edge). */
-export function roadSamples(specs: any[], c: Calibration, margin = 3): { x: number; z: number; r: number }[] {
+export function roadSamples(specs: any[], c: Calibration, margin = 3, avoid: Box[] = []): { x: number; z: number; r: number }[] {
   const out: { x: number; z: number; r: number }[] = [];
-  for (const s of specs) for (const line of asLines(s.placement.polyline_px)) for (const run of runs(c, line, 3)) for (const p of run) out.push({ x: p.x, z: p.z, r: num(s.width_m, 4.5) / 2 + margin });
+  for (const s of specs) for (const line of asLines(s.placement.polyline_px)) for (const run0 of runs(c, line, 3)) for (const p of (avoid.length ? routeAround(run0, avoid, num(s.width_m, 4.5) / 2 + 0.5) : run0)) out.push({ x: p.x, z: p.z, r: num(s.width_m, 4.5) / 2 + margin });
   return out;
+}
+
+/** Close a partial ring (px) around `c` continuing in the direction it already turns; radius eases to the mean, then back to the first point. */
+export function closeRing(pts: [number, number][], c: [number, number]): [number, number][] {
+  const wrap = (a: number) => ((a + 3 * Math.PI) % (2 * Math.PI)) - Math.PI, r = pts.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1])), a = pts.map((p) => Math.atan2(p[1] - c[1], p[0] - c[0]));
+  const rm = r.reduce((x, y) => x + y, 0) / r.length;
+  const dir = a.slice(1).reduce((t, v, i) => t + wrap(v - a[i]), 0) >= 0 ? 1 : -1;
+  const sweep = ((dir > 0 ? wrap(a[0] - a[a.length - 1]) : wrap(a[a.length - 1] - a[0])) + 2 * Math.PI) % (2 * Math.PI);
+  const n = Math.max(4, Math.floor((sweep * rm) / 5)), sm = (t: number) => t * t * (3 - 2 * t), out = pts.slice();
+  for (let k = 1; k < n; k++) {
+    const f = k / n, th = a[a.length - 1] + dir * sweep * f;
+    let rr = r[r.length - 1] + (rm - r[r.length - 1]) * sm(Math.min(1, f * 4));
+    rr += (r[0] - rr) * sm(Math.max(0, (f - 0.75) * 4));
+    out.push([Math.round(c[0] + rr * Math.cos(th)), Math.round(c[1] + rr * Math.sin(th))]);
+  }
+  out.push(pts[0]);
+  return out;
+}
+
+/** User fact: every module S2..S6 has a full ring street (S1 and the trunk already close). Rings are completed here around each module's patio (inferred closure, not in the spec polylines). */
+export function withClosedRings(roads: any[], casas: any[]): any[] {
+  return roads.map((r) => {
+    const n = /^camino-anillo-S(\d)$/.exec(r.id)?.[1];
+    const mod = n && casas.find((h) => String(h.module ?? '').startsWith('S' + n));
+    const w = mod?.wings?.filter((x: any) => x.center_px?.[0] != null);
+    if (!n || n === '1' || !w?.length) return r;
+    const c: [number, number] = [w.reduce((t: number, x: any) => t + x.center_px[0], 0) / w.length, w.reduce((t: number, x: any) => t + x.center_px[1], 0) / w.length];
+    return { ...r, placement: { ...r.placement, polyline_px: closeRing(r.placement.polyline_px, c), closed: true } };
+  });
+}
+
+/** Keep ribbons off the given footprints (the galpón): points inside the footprint + half width are pushed out to its boundary. */
+export function routeAround(run: { x: number; z: number; tx: number; tz: number }[], boxes: Box[], r: number) {
+  const out = run.map((p) => { let x = p.x, z = p.z; for (const b of boxes) [x, z] = pushOut(b, x, z, r); return { ...p, x, z }; });
+  return out.map((p, i) => { const a = out[Math.max(0, i - 1)], b = out[Math.min(out.length - 1, i + 1)], l = Math.hypot(b.x - a.x, b.z - a.z) || 1; return { ...p, tx: (b.x - a.x) / l, tz: (b.z - a.z) / l }; });
 }

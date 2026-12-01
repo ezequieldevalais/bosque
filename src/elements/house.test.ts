@@ -6,7 +6,7 @@ const c: Calibration = { imageSize: [100, 100], cornersPx: [[0, 0], [100, 0], [1
 const spec = {
   id: 't', confidence: 0.5, roof: { pitch_deg: { value: 30 }, eave_height_m: { value: 3 }, overhang_m: { value: 0.5 }, color_hex: ['#222222'] },
   walls: { color_hex: ['#aaaa33'] }, base: { height_m: { value: 0.5 }, color_hex: ['#8c5a4a'] }, gables: { timber_color_hex: '#8a4a2c' },
-  openings: [{ kind: 'ventana', w_m: 1.8, h_m: 1.1 }], chimney: {},
+  openings: [{ kind: 'ventana', w_m: 1.8, h_m: 1.1 }],
   wings: [{ center_px: [50, 50], w_m: 12, d_m: 6, rot_deg: 0 }, { center_px: [null, null], w_m: null, d_m: null }, { center_px: [60, 50], w_m: 8, d_m: 6, rot_deg: 0 }],
 };
 const ctx = { c, ground: () => 0 };
@@ -28,11 +28,11 @@ it('geometry respects wing footprint (+overhang) and eave/ridge heights', () => 
   expect(g.getAttribute('position').count / 3).toBeLessThan(12000);
 });
 
-it('no windows/plinth when the spec lists none (analogy-only modules get no invented extras)', () => {
-  const bare = { ...spec, openings: [], base: undefined, gables: undefined, chimney: undefined, wings: [spec.wings[0]] };
+it('no windows/timber when the spec lists none (no invented extras; plinth stays because the user says all houses have it)', () => {
+  const bare = { ...spec, openings: [], base: undefined, gables: undefined, wings: [spec.wings[0]] };
   const full = houseGeometry({ ...spec, wings: [spec.wings[0]] }, ctx).getAttribute('position').count;
   const n = houseGeometry(bare, ctx).getAttribute('position').count;
-  expect(n).toBeLessThan(full / 2);
+  expect(n).toBeLessThan(full);
 });
 it('hip roof for tile "núcleo" stays inside eave + pitch height', () => {
   const tj = { id: 'tj', roof: { pitch_deg: { value: 40 }, material: 'teja', color_hex: ['#a8553a'] }, walls: { color_hex: ['#7a1f1f'] }, wings: [{ name: 'núcleo tejas', center_px: [50, 50], w_m: 9, d_m: 8, rot_deg: 47 }] };

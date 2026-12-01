@@ -2,7 +2,8 @@ import { startScene } from './scene';
 import { placeHouses, type HouseSpec } from './houses';
 import { scatterTrees, inQuad } from './trees';
 import { rowTrees, type PlacedTree } from './elements/tree';
-import { roadSamples } from './elements/road';
+import { roadSamples, withClosedRings } from './elements/road';
+import { wingsOf } from './elements/house';
 import { specsOf, num } from './elements/specs';
 import { pxToLocal } from './geo';
 import type { Calibration } from './geo';
@@ -39,7 +40,7 @@ const w0 = (id: string) => casas[id]?.wings?.[0]?.center_px as [number, number] 
 if (w0('mi-casa')) near('abedul-joven', 2, 3, [w0('mi-casa')![0] - 25, w0('mi-casa')![1] + 25]);
 for (const id of ['casa-2', 'casa-3']) if (w0(id)) near('arbusto-redondo-verde', 3, 4, [w0(id)![0] + 20, w0(id)![1] + 20]);
 
-const roadSamplesAll = roadSamples(Object.values(specsOf('camino-terreno')), cal, 3); // whole gravel network
+const roadSamplesAll = roadSamples(withClosedRings(Object.values(specsOf('camino-terreno')), Object.values(casas)), cal, 3, wingsOf(casas['galpon'] ?? {}, cal)); // whole gravel network
 // keep lawns (parque común / jardines) free of scattered forest
 const lawnAvoid: { x: number; z: number; r: number }[] = [];
 const lw = specsOf('pasto-suelo')['cesped-diente-de-leon']?.placement;

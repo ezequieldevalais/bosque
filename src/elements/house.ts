@@ -64,7 +64,7 @@ export function houseGeometry(spec: any, ctx: Ctx): BufferGeometry {
   const pitch = (num(spec.roof?.pitch_deg, 30) * Math.PI) / 180;
   const eave = num(spec.roof?.eave_height_m, 2.6); // neutral default when the spec has none (casa de tejas)
   const ov = num(spec.roof?.overhang_m, 0.5);
-  const plinthH = spec.base ? num(spec.base.height_m, 0.45) : 0; // no base in the spec -> no plinth invented
+  const plinthH = spec.id === 'galpon' ? 0 : num(spec.base?.height_m, 0.45); // user: reddish slate plinth on ALL houses (spec may lack `base`)
   const timber = spec.gables?.timber_color_hex as string | undefined;
   const roofHex = first(spec.roof?.color_hex, '#2f3a52'), glassHex = '#1c2630';
   const isTile = /teja/.test(spec.roof?.material ?? '');
@@ -76,7 +76,6 @@ export function houseGeometry(spec: any, ctx: Ctx): BufferGeometry {
   const withNote = (re: RegExp) => { const k = wings.findIndex((w) => re.test(w.note ?? '')); return k; };
   const entrance = timber && fd ? Math.max(0, withNote(/fronton|frontón/i)) : -1;
   const canopy = withNote(/marquesina/i);
-  const chimWing = spec.chimney ? Math.max(0, withNote(/chimenea/i)) : -1;
   const antenna = (spec.extras ?? []).some((e: string) => /antena/i.test(e));
 
   wings.forEach((wg, i) => {
@@ -103,7 +102,7 @@ export function houseGeometry(spec: any, ctx: Ctx): BufferGeometry {
 
     // stone plinth: two courses of irregular slabs + cap
     if (plinthH > 0) {
-      const stones: string[] = spec.base.color_hex ?? ['#8c5a4a'], rowH = plinthH / 2;
+      const stones: string[] = spec.base?.color_hex ?? ['#b0705a', '#8c5a4a', '#c08a78'], rowH = plinthH / 2;
       for (const side of [0, 1, 2, 3]) {
         const len = side % 2 ? d : w, horiz = side % 2 === 0, sign = side < 2 ? 1 : -1;
         for (let row = 0; row < 2; row++) for (let s = -len / 2 + (row ? 0.15 : 0); s < len / 2 - 0.05;) {
@@ -176,7 +175,6 @@ export function houseGeometry(spec: any, ctx: Ctx): BufferGeometry {
       if (timber) for (const bx of [xc - cw / 2 + 0.1, xc + cw / 2 - 0.1]) { const b = beam(new Vector3(bx, 1.9, sz * (d / 2)), new Vector3(bx, 2.3, sz * (d / 2 + 1.1)), 0.09); add(b.g, timber, b.m); }
     }
 
-    if (i === chimWing) add(new CylinderGeometry(0.125, 0.125, ridge - eave + 1.4, 8), '#c0c4c8', T(w * 0.25, eave + (ridge - eave + 1.4) / 2 - 0.2, -d * 0.1));
     if (i === Math.max(entrance, 0) && antenna) add(new CylinderGeometry(0.015, 0.015, 3, 4), '#222222', T(-w * 0.3, ridge + 1.3, 0));
   });
   return parts.length ? mergeGeometries(parts, false)! : new BufferGeometry();

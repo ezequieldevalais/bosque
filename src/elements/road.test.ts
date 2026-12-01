@@ -28,3 +28,17 @@ it('free ends fade out and samples cover the road with margin', () => {
   expect(s.length).toBeGreaterThan(10);
   expect(s[0].r).toBe(5);
 });
+
+import { closeRing, routeAround } from './road';
+it('closeRing ends where it starts and keeps a sane radius', () => {
+  const arc: [number, number][] = [[0, 0], [30, -30], [60, -40], [90, -30]];
+  const r = closeRing(arc, [45, 0]);
+  expect(r[r.length - 1]).toEqual([0, 0]);
+  expect(r.length).toBeGreaterThan(arc.length + 5);
+  for (const p of r) expect(Math.hypot(p[0] - 45, p[1])).toBeLessThan(70);
+});
+it('routeAround pushes ribbon points out of a footprint', () => {
+  const run = [-10, -5, 0, 5, 10].map((x) => ({ x, z: 0, tx: 1, tz: 0 }));
+  const out = routeAround(run, [{ x: 0, z: 0, w: 6, d: 4, ry: 0 }], 3);
+  for (const p of out) expect(Math.abs(p.x) >= 6 - 1e-6 || Math.abs(p.z) >= 5 - 1e-6).toBe(true);
+});
