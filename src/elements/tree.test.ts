@@ -1,4 +1,5 @@
 import { it, expect } from 'vitest';
+import { Vector3 } from 'three';
 import { treeGeometry, rowTrees, buildTrees, familyOf } from './tree';
 import type { Calibration } from '../geo';
 
@@ -24,5 +25,18 @@ it('row trees: spacing and rows give the expected count', () => {
 it('buildTrees makes instanced meshes with all instances', () => {
   const spec = mk('abeto-azul-x', 'arboles', 9, 5);
   const g = buildTrees(rowTrees(c, [[[0, 0], [100, 0]]], 3.5, 2, 4, { id: 'abeto-azul-x', h: 9 }), { 'abeto-azul-x': spec }, () => 0);
+  g.userData.update(new Vector3(0, 0, 0));
   expect(g.children.reduce((s: number, m: any) => s + m.count, 0)).toBe(58);
+});
+
+it('LOD: near trees use the rich geometry, far ones the cheap solid', () => {
+  const spec = mk('abeto-azul-x', 'arboles', 9, 5);
+  const tris = (lv: number) => treeGeometry(spec, 0, lv).getAttribute('position').count / 3;
+  expect(tris(0)).toBeGreaterThan(tris(1));
+  expect(tris(1)).toBeGreaterThan(tris(2) * 2);
+  expect(tris(2)).toBeLessThan(60);
+  const g = buildTrees([{ x: 0, z: 0, h: 9, sp: 'abeto-azul-x' }, { x: 500, z: 0, h: 9, sp: 'abeto-azul-x' }], { 'abeto-azul-x': spec }, () => 0, 1);
+  g.userData.update(new Vector3(0, 0, 0));
+  const counts = g.children.map((m: any) => m.count);
+  expect(counts).toEqual([1, 0, 1]);
 });

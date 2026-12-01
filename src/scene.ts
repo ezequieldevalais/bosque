@@ -63,7 +63,8 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
     return sp;
   });
 
-  scene.add(buildTrees(trees, specsOf('arboles') && { ...specsOf('arboles'), ...specsOf('arbustos-plantas') }, ground));
+  const forest = buildTrees(trees, specsOf('arboles') && { ...specsOf('arboles'), ...specsOf('arbustos-plantas') }, ground);
+  scene.add(forest);
 
   geo.computeBoundingBox();
   const bb = geo.boundingBox!;
@@ -149,6 +150,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
       for (const h of colliders) [x, z] = pushOut(h, x, z, 0.4);
       persp.position.set(x, ground(x, z) + EYE, z);
     } else if (!fixed) orbit.update();
+    forest.userData.update(persp.position);
     renderer.render(scene, cam);
   });
 }
