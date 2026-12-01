@@ -23,23 +23,59 @@
   "points": [
    {
     "px": [
-     1708,
+     1727,
      813
     ],
     "n": 1,
-    "spread_m": 0
+    "spread_m": 0,
+    "moved_from_px": [
+     1708,
+     813
+    ],
+    "note": "laburno junto a la mesa de S4 (corrido fuera de la cinta del camino)"
    },
    {
     "px": [
-     1723,
-     851
+     1719,
+     765
     ],
     "n": 1,
-    "spread_m": 0
+    "spread_m": 0,
+    "tentative": true,
+    "note": "Usuario: hay un laburno EXTRA en el predio de S4, cerca de la mesa/jardin; posicion elegida (~5 m al NO de la mesa, fuera de calles)"
+   },
+   {
+    "px": [
+     1767,
+     820
+    ],
+    "n": 1,
+    "spread_m": 0,
+    "h_m": 3,
+    "tentative": true,
+    "note": "Usuario: laburno CHICO (~3 m) mas al ESTE dentro del predio de S4; posicion estimada"
+   },
+   {
+    "px": [
+     1721,
+     872
+    ],
+    "n": 1,
+    "spread_m": 0,
+    "h_m": 3,
+    "tentative": true,
+    "note": "Usuario: otro laburno CHICO (~3 m) al SUR, enfrente del abeto, cruzando la calle; posicion estimada (fuera de la cinta)"
    }
   ],
   "note": "posiciones trianguladas desde estaciones (±5-8 m)",
-  "clearance_note": "las posiciones/grupos que caian sobre la cinta de un camino (o a menos del margen por rol: principal 3, secundario 2,5, tierra 2, peatonal 0,8 m desde el eje) se corren al punto libre mas cercano en tiempo de ejecucion (src/elements/clearance.ts)"
+  "clearance_note": "las posiciones/grupos que caian sobre la cinta de un camino (o a menos del margen por rol: principal 3, secundario 2,5, tierra 2, peatonal 0,8 m desde el eje) se corren al punto libre mas cercano en tiempo de ejecucion (src/elements/clearance.ts)",
+  "replaced": {
+   "px": [
+    1723,
+    851
+   ],
+   "note": "el laburno de la esquina entre la calle principal y la secundaria (aro de S4) pasa a ser un abeto (ver abeto-azul-ejemplar)"
+  }
  },
  "species": {
   "common": "Laburno",
@@ -93,5 +129,8 @@
   ],
   "triangle_budget": 400,
   "variations": 3
- }
+ },
+ "user_facts": [
+  "Usuario: en el predio de S4 hay un laburno extra, uno chico (~3 m) mas al este y otro chico (~3 m) al sur cruzando la calle, enfrente del abeto."
+ ]
 }

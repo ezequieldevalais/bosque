@@ -42,3 +42,15 @@ it('removable furniture is >= 1 m from every road edge (road signs and the block
   expect(pino.placement.points.some((q: any) => q.tentative && q.px[0] === 1743)).toBe(true);
   expect(pino.dimensions.height_m.value).toBe(12);
 });
+
+import { pxToLocal as p2l } from '../geo';
+import { placeHouses as ph } from '../houses';
+it('S4 plot: abeto (not laburno) at the main/secondary corner, one extra laburno and two small (3 m) ones, all off the roads', () => {
+  const { trees } = plantAll(cal, img, ph(cal, (features as any).houses));
+  const [ax, az] = p2l(cal, [1720, 838]), lab = trees.filter((t) => t.sp === 'laburno');
+  expect(trees.some((t) => t.sp === 'abeto-azul-ejemplar' && Math.hypot(t.x - ax, t.z - az) < 0.5 && Math.abs(t.h - 8.5) < 1e-6)).toBe(true);
+  expect(lab.some((t) => Math.hypot(t.x - ax, t.z - az) < 2)).toBe(false);
+  expect(lab.filter((t) => Math.abs(t.h - 3) < 1e-6)).toHaveLength(2);
+  expect(lab).toHaveLength(4);
+  for (const t of lab) expect(roadSlack(axes, t.x, t.z)).toBeGreaterThanOrEqual(0);
+});

@@ -20,10 +20,10 @@ const hil = A['abeto-azul-hileras'];
 const rows: PlacedTree[] = rowTrees(cal, hil.placement.polyline_px, num(hil.spacing_m ?? hil.dimensions.spacing_m, 3.5), num(hil.dimensions.rows, 2), 4, { id: 'abeto-azul-ejemplar', h: num(hil.dimensions.height_m, 9) });
 const planted: PlacedTree[] = [];
 let seed = 3; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-const near = (id: string, n: number, spread: number, at?: [number, number]) => {
+const near = (id: string, n: number, spread: number, at?: [number, number], hm?: number) => {
   const px = at ?? A[id]?.placement?.px ?? S[id]?.placement?.px; if (!px) return;
   const [x, z] = pxToLocal(cal, px);
-  for (let i = 0; i < n; i++) planted.push({ x: x + (rnd() - 0.5) * spread, z: z + (rnd() - 0.5) * spread, h: H(id) * (0.85 + rnd() * 0.3), sp: id });
+  for (let i = 0; i < n; i++) planted.push({ x: x + (rnd() - 0.5) * spread, z: z + (rnd() - 0.5) * spread, h: hm ?? H(id) * (0.85 + rnd() * 0.3), sp: id });
 };
 near('conifera-dorada', 3, 6); near('arbol-caducifolio-grande', 1, 0); near('espino-rojo', 1, 0); near('retama-amarilla', 3, 4);
 // no px in spec: birches by the S4 front wing, round shrubs by S1/S3 (estimate: offsets from the first wing)
@@ -35,7 +35,7 @@ const isla = specsOf('pasto-suelo')['isla-empalme-s4'];
 if (isla?.tree) { const [x, z] = islandCenter(isla, cal); planted.push({ x, z, h: num(isla.tree.height_m, 5), sp: isla.tree.species }); }
 
 // species with explicit points (placement.points: [{px, n, spread_m}]) from the station photos
-for (const sp of Object.values({ ...A, ...S }) as any[]) for (const q of sp.placement?.points ?? []) near(sp.id, q.n, q.spread_m, q.px);
+for (const sp of Object.values({ ...A, ...S }) as any[]) for (const q of sp.placement?.points ?? []) near(sp.id, q.n, q.spread_m, q.px, q.h_m);
 // user: planted rows -> regular spacing, no jitter. Blue spruce wall west of the southern road
 const wall = A['abeto-azul-ejemplar']?.wall_row;
 if (wall) rows.push(...rowTrees(cal, [wall.polyline_px], wall.spacing_m, 1, 0, { id: 'abeto-azul-ejemplar', h: wall.height_m }, 8, 0.2));

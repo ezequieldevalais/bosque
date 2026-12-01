@@ -109,7 +109,20 @@
     760
    ]
   ],
-  "rot_deg": 0
+  "rot_deg": 0,
+  "points": [
+   {
+    "px": [
+     1720,
+     838
+    ],
+    "n": 1,
+    "spread_m": 0,
+    "h_m": 8.5,
+    "tentative": true,
+    "note": "Usuario: en la esquina entre la calle principal y la secundaria (aro de S4) hay un abeto, no un laburno; reemplaza al laburno de ese rincon (px original [1723,851], ya fuera de la cinta en [1720,838]); ~8-9 m"
+   }
+  ]
  },
  "unknown": [
   "especie exacta/cultivar",
@@ -128,7 +141,8 @@
  "status": "tentative",
  "user_facts": [
   "Usuario: posiblemente Picea pungens.",
-  "Usuario: el muro de abetos azules al oeste del camino sur de S4 es una hilera plantada."
+  "Usuario: el muro de abetos azules al oeste del camino sur de S4 es una hilera plantada.",
+  "Usuario: en la esquina entre la calle principal y la secundaria hay un abeto, no un laburno"
  ],
  "wall_row": {
   "polyline_px": [
