@@ -5,6 +5,7 @@ import { buildParcelGeometry } from './parcel';
 import { pushOut, type Box, type House } from './houses';
 import { buildHouse, wingsOf } from './elements/house';
 import { specsOf } from './elements/specs';
+import { buildRoad } from './elements/road';
 import { buildStones, placeStones } from './elements/stones';
 import { sampleDem, type Dem } from './dem';
 import { latLngToLocal, type Calibration } from './geo';
@@ -33,6 +34,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
 
   const casas = Object.values(specsOf('casas'));
   casas.forEach((s) => scene.add(buildHouse(s, { c, ground })));
+  Object.values(specsOf('camino-terreno')).forEach((r) => scene.add(buildRoad(r, c, ground)));
   const camino = specsOf('camino-terreno')['camino-interno-ripio'];
   const piedras = specsOf('piedras-borde')['canto-rodado-camino-interno'];
   if (camino && piedras) scene.add(buildStones(placeStones(piedras, camino, c), ground));
