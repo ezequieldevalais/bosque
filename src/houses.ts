@@ -1,7 +1,7 @@
 import { BoxGeometry, ExtrudeGeometry, Group, Mesh, MeshLambertMaterial, Shape } from 'three';
 import { localToPx, pxToLocal, type Calibration } from './geo';
 
-export type HouseSpec = { name: string; px: [number, number]; w: number; d: number; rot: number; wallH: number; roofH: number; roof: string };
+export type HouseSpec = { name: string; module: string; wall: string; px: [number, number]; w: number; d: number; rot: number; wallH: number; roofH: number; roof: string };
 export type House = HouseSpec & { x: number; z: number; ry: number };
 
 /** rot = clockwise degrees in the image (y down) -> three rotation.y is the negative. */
@@ -27,7 +27,7 @@ export function pushOut(h: House, x: number, z: number, r: number): [number, num
 
 export function houseMesh(h: House, groundY: number): Group {
   const g = new Group();
-  const walls = new Mesh(new BoxGeometry(h.w, h.wallH + 1.5, h.d), new MeshLambertMaterial({ color: 0xcfc6b5 }));
+  const walls = new Mesh(new BoxGeometry(h.w, h.wallH + 1.5, h.d), new MeshLambertMaterial({ color: h.wall }));
   walls.position.y = (h.wallH - 1.5) / 2; // 1.5 m of foundation below the ground sample
   const span = h.d + 1, tri = new Shape().moveTo(-span / 2, 0).lineTo(span / 2, 0).lineTo(0, h.roofH).closePath();
   const rg = new ExtrudeGeometry(tri, { depth: h.w + 1, bevelEnabled: false });

@@ -1,4 +1,4 @@
-import { ArrowHelper, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, GridHelper, HemisphereLight, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, OrthographicCamera, PerspectiveCamera, Scene, SRGBColorSpace, TextureLoader, Vector3, WebGLRenderer } from 'three';
+import { ArrowHelper, BufferGeometry, CanvasTexture, Sprite, SpriteMaterial, Color, ConeGeometry, CylinderGeometry, DirectionalLight, GridHelper, HemisphereLight, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, OrthographicCamera, PerspectiveCamera, Scene, SRGBColorSpace, TextureLoader, Vector3, WebGLRenderer } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { PointerLockControls } from 'three/examples/jsm/controls/PointerLockControls.js';
 import { buildParcelGeometry } from './parcel';
@@ -29,6 +29,21 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   scene.add(new Mesh(geo, new MeshBasicMaterial({ map: tex }))); // no lights: the photo already has shadows
 
   houses.forEach((h) => scene.add(houseMesh(h, ground(h.x, h.z))));
+
+  // labels (toggle with L): "módulo · casa"
+  const labels = houses.map((h) => {
+    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 96;
+    const g = cv.getContext('2d')!;
+    g.fillStyle = 'rgba(0,0,0,.65)'; g.fillRect(0, 0, 512, 96);
+    g.fillStyle = '#fff'; g.font = 'bold 44px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText([h.module, h.name].filter(Boolean).join(' · '), 256, 48);
+    const sp = new Sprite(new SpriteMaterial({ map: new CanvasTexture(cv), depthTest: false }));
+    sp.scale.set(16, 3, 1);
+    sp.position.set(h.x, ground(h.x, h.z) + h.wallH + h.roofH + 4, h.z);
+    sp.renderOrder = 10;
+    scene.add(sp);
+    return sp;
+  });
 
   // trees: one instanced trunk + one instanced crown (unit tree is 1 m tall, scaled to tree.h)
   const trunkG: BufferGeometry = new CylinderGeometry(0.03, 0.04, 0.3, 6).translate(0, 0.15, 0);
@@ -68,7 +83,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   const keys = new Set<string>();
   let walking = false;
   const hud = document.getElementById('hud')!;
-  const setHud = () => (hud.textContent = walking ? 'caminata: WASD · Shift correr · mouse mirar · F/Esc salir' : 'F: caminar · T: cenital · G: grilla');
+  const setHud = () => (hud.textContent = walking ? 'caminata: WASD · Shift correr · mouse mirar · F/Esc salir' : 'F: caminar · T: cenital · G: grilla · L: etiquetas');
 
   const startWalk = () => {
     walking = true; orbit.enabled = false; cam = persp;
@@ -91,6 +106,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
     const k = e.key.toLowerCase();
     keys.add(k);
     if (k === 'g') grid.visible = !grid.visible;
+    if (k === 'l') labels.forEach((l) => (l.visible = !l.visible));
     if (k === 't' && !walking) { cam = cam === persp ? ortho : persp; orbit.enabled = cam === persp; }
     if (k === 'f') (walking ? stopWalk : startWalk)();
   });

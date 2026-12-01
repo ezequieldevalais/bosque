@@ -1,12 +1,129 @@
 {
-  "houses": [
-    { "name": "N",     "px": [575, 175], "w": 20, "d": 20, "rot": 25, "wallH": 5,   "roofH": 4, "roof": "#2b2d33" },
-    { "name": "O",     "px": [522, 222], "w": 22, "d": 20, "rot": 25, "wallH": 5,   "roofH": 4, "roof": "#2b2d33" },
-    { "name": "C",     "px": [630, 230], "w": 20, "d": 18, "rot": 25, "wallH": 5,   "roofH": 4, "roof": "#2b2d33" },
-    { "name": "mia",   "px": [662, 302], "w": 16, "d": 14, "rot": 25, "wallH": 5,   "roofH": 4, "roof": "#2b2d33" },
-    { "name": "S1",    "px": [677, 425], "w": 26, "d": 24, "rot": 25, "wallH": 5.5, "roofH": 5, "roof": "#2b2d33" },
-    { "name": "S2",    "px": [748, 462], "w": 24, "d": 22, "rot": 25, "wallH": 5.5, "roofH": 5, "roof": "#3a2f2b" },
-    { "name": "cabana","px": [398, 405], "w": 16, "d": 14, "rot": 30, "wallH": 4.5, "roofH": 5, "roof": "#8a5a3c" },
-    { "name": "galpon","px": [598, 418], "w": 9,  "d": 4,  "rot": 30, "wallH": 2.5, "roofH": 1, "roof": "#a0482e" }
-  ]
+ "modules": {
+  "amarillo": "#b9c43c",
+  "naranja": "#e0924a",
+  "rojo": "#9a2a26"
+ },
+ "houses": [
+  {
+   "name": "casa 1",
+   "module": "amarillo",
+   "px": [
+    575,
+    175
+   ],
+   "w": 20,
+   "d": 20,
+   "rot": 25,
+   "wallH": 4.5,
+   "roofH": 4,
+   "wall": "#b9c43c",
+   "roof": "#2f3a52"
+  },
+  {
+   "name": "casa 2",
+   "module": "amarillo",
+   "px": [
+    522,
+    222
+   ],
+   "w": 22,
+   "d": 20,
+   "rot": 25,
+   "wallH": 4.5,
+   "roofH": 4,
+   "wall": "#b9c43c",
+   "roof": "#2f3a52"
+  },
+  {
+   "name": "casa 3",
+   "module": "amarillo",
+   "px": [
+    630,
+    230
+   ],
+   "w": 20,
+   "d": 18,
+   "rot": 25,
+   "wallH": 4.5,
+   "roofH": 4,
+   "wall": "#b9c43c",
+   "roof": "#2f3a52"
+  },
+  {
+   "name": "mi casa",
+   "module": "amarillo",
+   "px": [
+    662,
+    302
+   ],
+   "w": 16,
+   "d": 14,
+   "rot": 25,
+   "wallH": 4.5,
+   "roofH": 4,
+   "wall": "#b9c43c",
+   "roof": "#2f3a52"
+  },
+  {
+   "name": "S1",
+   "module": "sin asignar",
+   "px": [
+    677,
+    425
+   ],
+   "w": 26,
+   "d": 24,
+   "rot": 25,
+   "wallH": 5,
+   "roofH": 5,
+   "wall": "#cfc6b5",
+   "roof": "#2f3a52"
+  },
+  {
+   "name": "S2",
+   "module": "sin asignar",
+   "px": [
+    748,
+    462
+   ],
+   "w": 24,
+   "d": 22,
+   "rot": 25,
+   "wallH": 5,
+   "roofH": 5,
+   "wall": "#cfc6b5",
+   "roof": "#3a2f2b"
+  },
+  {
+   "name": "casa de tejas",
+   "module": "",
+   "px": [
+    398,
+    405
+   ],
+   "w": 16,
+   "d": 14,
+   "rot": 30,
+   "wallH": 4.5,
+   "roofH": 5,
+   "wall": "#d9c9a8",
+   "roof": "#8a5a3c"
+  },
+  {
+   "name": "galpón",
+   "module": "",
+   "px": [
+    598,
+    418
+   ],
+   "w": 9,
+   "d": 4,
+   "rot": 30,
+   "wallH": 2.5,
+   "roofH": 1,
+   "wall": "#cfc6b5",
+   "roof": "#a0482e"
+  }
+ ]
 }

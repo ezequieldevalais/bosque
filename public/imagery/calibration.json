@@ -1,7 +1,31 @@
 {
   "image": "bosque.png",
-  "imageSize": [1126, 893],
-  "cornersPx": [[211, 399], [598, 66], [945, 462], [545, 786]],
+  "imageSize": [
+    1126,
+    893
+  ],
+  "cornersPx": [
+    [
+      211,
+      399
+    ],
+    [
+      598,
+      66
+    ],
+    [
+      945,
+      462
+    ],
+    [
+      545,
+      786
+    ]
+  ],
   "perimeterM": 920.85,
-  "centerLatLng": [-41.1499781, -71.32661]
+  "centerLatLng": [
+    -41.1498,
+    -71.32537
+  ],
+  "note": "centro calculado: casa del usuario (-41.1492533,-71.3248997) = punto azul/avatar en px (651,310) de la captura"
 }
