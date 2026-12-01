@@ -111,3 +111,13 @@ export function routeAround(run: { x: number; z: number; tx: number; tz: number 
   const out = run.map((p) => { let x = p.x, z = p.z; for (const b of boxes) [x, z] = pushOut(b, x, z, r); return { ...p, x, z }; });
   return out.map((p, i) => { const a = out[Math.max(0, i - 1)], b = out[Math.min(out.length - 1, i + 1)], l = Math.hypot(b.x - a.x, b.z - a.z) || 1; return { ...p, tx: (b.x - a.x) / l, tz: (b.z - a.z) / l }; });
 }
+
+/** Hedge shrubs along one side of a road (spec edges: "cerco vivo" on the south side of camino-entrada). side = +1 -> larger z (south). */
+export function hedgePoints(road: any, c: Calibration, side: 1 | -1, spacing = 1.6, gap = 0.8): { x: number; z: number }[] {
+  const out: { x: number; z: number }[] = [], off = num(road.width_m, 4.5) / 2 + gap;
+  for (const line of asLines(road.placement.polyline_px)) for (const run of runs(c, line, spacing)) for (const p of run) {
+    const nx = p.tz, nz = -p.tx, sg = Math.sign(nz) || 1; // normal; flip so it points to the requested side
+    out.push({ x: p.x + nx * sg * side * off, z: p.z + nz * sg * side * off });
+  }
+  return out;
+}

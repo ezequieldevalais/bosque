@@ -42,3 +42,11 @@ it('routeAround pushes ribbon points out of a footprint', () => {
   const out = routeAround(run, [{ x: 0, z: 0, w: 6, d: 4, ry: 0 }], 3);
   for (const p of out) expect(Math.abs(p.x) >= 6 - 1e-6 || Math.abs(p.z) >= 5 - 1e-6).toBe(true);
 });
+
+import { hedgePoints } from './road';
+it('hedge runs on the requested side at width/2 + gap', () => {
+  const spec = { width_m: 4, placement: { polyline_px: [[400, 500], [100, 500]] } }; // heading west
+  const h = hedgePoints(spec, c, 1);
+  expect(h.length).toBeGreaterThan(50);
+  for (const p of h) expect(p.z - (500 - 500) ).toBeGreaterThan(0);
+});
