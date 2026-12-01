@@ -11,7 +11,21 @@
     "foto-007-camino-hacia-sureste"
    ],
    "confirmed": false,
-   "spec": "specs/camino-terreno/camino-interno-ripio.json"
+   "spec": "specs/camino-terreno/camino-interno-ripio.json",
+   "specs": [
+    "specs/camino-terreno/camino-anillo-S1.json",
+    "specs/camino-terreno/camino-anillo-S2.json",
+    "specs/camino-terreno/camino-anillo-S3.json",
+    "specs/camino-terreno/camino-anillo-S4.json",
+    "specs/camino-terreno/camino-anillo-S5.json",
+    "specs/camino-terreno/camino-anillo-S6.json",
+    "specs/camino-terreno/camino-casa-de-tejas.json",
+    "specs/camino-terreno/camino-entrada.json",
+    "specs/camino-terreno/camino-interno-ripio.json",
+    "specs/camino-terreno/camino-oeste.json",
+    "specs/camino-terreno/camino-sur-rama.json",
+    "specs/camino-terreno/campichuelo.json"
+   ]
   },
   {
    "id": "borde-canto-rodado",
@@ -100,7 +114,8 @@
    "photos": [
     "foto-004-camino-desde-mi-casa"
    ],
-   "confirmed": false
+   "confirmed": false,
+   "spec": "specs/casas/casa-1.json"
   },
   {
    "id": "casas-naranja",
@@ -109,7 +124,8 @@
    "photos": [
     "foto-004-camino-desde-mi-casa"
    ],
-   "confirmed": false
+   "confirmed": false,
+   "spec": "specs/casas/casa-3.json"
   },
   {
    "id": "cesped-parque",

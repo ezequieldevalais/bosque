@@ -1,0 +1,110 @@
+{
+ "id": "camino-anillo-S6",
+ "type": "camino-terreno",
+ "name": "Ramal del módulo S6 (azul?, casa 6)",
+ "confidence": 0.4,
+ "sources": [
+  {
+   "photo": "aerial-008-satellites-pro-limpia-z19",
+   "region": "traza sobre bosque.png (ver placement)",
+   "note": "cenital, luz de verano, camino gris-beige claro entre el verde"
+  }
+ ],
+ "material": "ripio (grava gris/beige fina con arena)",
+ "surface": "ripio (grava gris/beige fina con arena)",
+ "width_m": {
+  "value": 4,
+  "range": [
+   3,
+   5
+  ],
+  "unit": "m",
+  "how": "23-26 px / 5,3; tierra/ripio más angosto, pocas mediciones"
+ },
+ "colors_hex": [
+  "#b6ae98",
+  "#a59c81",
+  "#bcb39d",
+  "#8a8463"
+ ],
+ "color_note": "tomados de bosque.png: percentiles 25/50/75 de píxeles sin color sobre el eje (#a59c81 / #b6ae98 / #bcb39d); en foto-004 el ripio húmedo es gris oscuro #6f6e6a",
+ "edges": {
+  "exterior": "canto rodado (piedras redondeadas de 15-30 cm, ver foto-004) alineado sobre un borde, con césped detrás; en los tramos sombreados por árboles no se distingue (visible en el óvalo de S1 y en el arco de S2)",
+  "interior": "césped / patio de las 4 casas, a veces con cerco bajo de piedra"
+ },
+ "features": [
+  "pista de tierra/ripio, probablemente de menor ancho",
+  "hay además una rama visible al norte de la casa que no se trazó"
+ ],
+ "connects": {
+  "from": "camino-interno-ripio (~(1807,1144))",
+  "to": "(extremo este cerca de ~(2050,1200), sin continuidad confirmada)"
+ },
+ "placement": {
+  "polyline_px": [
+   [
+    1810,
+    1145
+   ],
+   [
+    1833,
+    1132
+   ],
+   [
+    1855,
+    1117
+   ],
+   [
+    1879,
+    1113
+   ],
+   [
+    1902,
+    1122
+   ],
+   [
+    1915,
+    1141
+   ],
+   [
+    1925,
+    1165
+   ],
+   [
+    1940,
+    1186
+   ],
+   [
+    1959,
+    1202
+   ],
+   [
+    1983,
+    1206
+   ],
+   [
+    2010,
+    1204
+   ],
+   [
+    2033,
+    1201
+   ],
+   [
+    2050,
+    1200
+   ]
+  ],
+  "closed": false,
+  "note": "solo ramas parciales: acceso desde el oeste y banda al sur; el lado este está tapado",
+  "approx": true,
+  "error_px": "eje verificado visualmente en library/aerial/caminos-overlay.png; error estimado <= 5 px donde el camino se ve (ver unknown para tramos tapados por árboles)"
+ },
+ "unknown": [
+  "espesor/coronamiento real (crown)",
+  "tramos tapados por copas: el eje ahí es interpolado",
+  "alineación fina de postes y carteles",
+  "no se asigna módulo a casas por este camino; el vínculo módulo-anillo viene de la posición de los marcadores de features.json"
+ ],
+ "status": "tentative"
+}

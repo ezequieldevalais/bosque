@@ -1,0 +1,157 @@
+{
+ "id": "camino-sur-rama",
+ "type": "camino-terreno",
+ "name": "Rama de ripio hacia el sur desde Campichuelo",
+ "confidence": 0.7,
+ "sources": [
+  {
+   "photo": "aerial-008-satellites-pro-limpia-z19",
+   "region": "traza sobre bosque.png (ver placement)",
+   "note": "cenital, luz de verano, camino gris-beige claro entre el verde"
+  }
+ ],
+ "material": "ripio (grava gris/beige fina con arena)",
+ "surface": "ripio (grava gris/beige fina con arena)",
+ "width_m": {
+  "value": 4,
+  "range": [
+   3,
+   5
+  ],
+  "unit": "m",
+  "how": "23 px mediana / 5,3 = 4,3 m"
+ },
+ "colors_hex": [
+  "#a89e86",
+  "#ada38c",
+  "#b3ab94"
+ ],
+ "color_note": "tomados de bosque.png: percentiles 25/50/75 de píxeles sin color sobre el eje (#a59c81 / #b6ae98 / #bcb39d); en foto-004 el ripio húmedo es gris oscuro #6f6e6a",
+ "edges": {
+  "ambos lados": "pastizal seco, sin piedras"
+ },
+ "features": [
+  "bifurcación en Y con Campichuelo",
+  "pasa junto al lote con contenedores de colores"
+ ],
+ "connects": {
+  "from": "campichuelo (~(1845,1555))",
+  "to": "borde sur del recorte (~(2120,2090))"
+ },
+ "placement": {
+  "polyline_px": [
+   [
+    1845,
+    1555
+   ],
+   [
+    1852,
+    1580
+   ],
+   [
+    1862,
+    1605
+   ],
+   [
+    1874,
+    1628
+   ],
+   [
+    1888,
+    1650
+   ],
+   [
+    1904,
+    1671
+   ],
+   [
+    1920,
+    1692
+   ],
+   [
+    1937,
+    1712
+   ],
+   [
+    1954,
+    1731
+   ],
+   [
+    1972,
+    1750
+   ],
+   [
+    1990,
+    1769
+   ],
+   [
+    2009,
+    1787
+   ],
+   [
+    2028,
+    1805
+   ],
+   [
+    2045,
+    1824
+   ],
+   [
+    2062,
+    1842
+   ],
+   [
+    2081,
+    1861
+   ],
+   [
+    2099,
+    1881
+   ],
+   [
+    2109,
+    1906
+   ],
+   [
+    2112,
+    1934
+   ],
+   [
+    2114,
+    1960
+   ],
+   [
+    2114,
+    1986
+   ],
+   [
+    2116,
+    2012
+   ],
+   [
+    2120,
+    2037
+   ],
+   [
+    2122,
+    2063
+   ],
+   [
+    2123,
+    2083
+   ],
+   [
+    2124,
+    2090
+   ]
+  ],
+  "closed": false,
+  "note": "hacia el sudeste, luego sur",
+  "approx": true,
+  "error_px": "eje verificado visualmente en library/aerial/caminos-overlay.png; error estimado <= 5 px donde el camino se ve (ver unknown para tramos tapados por árboles)"
+ },
+ "unknown": [
+  "destino fuera del recorte"
+ ],
+ "status": "tentative"
+}

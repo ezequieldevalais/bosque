@@ -34,58 +34,85 @@
  },
  "wings": [
   {
-   "name": "ala N",
+   "name": "ala NE",
    "center_px": [
-    1980,
-    1075
+    1994,
+    1061
    ],
-   "w_m": 14,
-   "d_m": 8,
-   "rot_deg": 25,
-   "tentative": true
+   "w_m": 11,
+   "d_m": 7,
+   "rot_deg": 60,
+   "ridge_bearing_deg": 150,
+   "ridge_dir": "caballete a lo largo de w, rumbo SSE-NNO (150 deg desde el N, eje sin sentido)",
+   "note": "",
+   "tentative": true,
+   "fit_residual_m_approx": 2.0
+  },
+  {
+   "name": "ala SE",
+   "center_px": [
+    2029,
+    1119
+   ],
+   "w_m": 10,
+   "d_m": 7,
+   "rot_deg": 60,
+   "ridge_bearing_deg": 150,
+   "ridge_dir": "caballete a lo largo de w, rumbo SSE-NNO (150 deg desde el N, eje sin sentido)",
+   "note": "",
+   "tentative": true,
+   "fit_residual_m_approx": 2.0
+  },
+  {
+   "name": "ala O",
+   "center_px": [
+    1956,
+    1101
+   ],
+   "w_m": 10,
+   "d_m": 7,
+   "rot_deg": -30,
+   "ridge_bearing_deg": 60,
+   "ridge_dir": "caballete a lo largo de w, rumbo ENE-OSO (60 deg desde el N, eje sin sentido)",
+   "note": "",
+   "tentative": true,
+   "fit_residual_m_approx": 2.0
   },
   {
    "name": "ala S",
    "center_px": [
-    1995,
-    1130
+    1974,
+    1151
    ],
-   "w_m": 14,
+   "w_m": 10,
    "d_m": 8,
-   "rot_deg": 25,
-   "tentative": true
-  },
-  {
-   "name": "ala E",
-   "center_px": [
-    2030,
-    1110
-   ],
-   "w_m": 8,
-   "d_m": 8,
-   "rot_deg": 25,
-   "tentative": true
+   "rot_deg": -30,
+   "ridge_bearing_deg": 60,
+   "ridge_dir": "caballete a lo largo de w, rumbo ENE-OSO (60 deg desde el N, eje sin sentido)",
+   "note": "",
+   "tentative": true,
+   "fit_residual_m_approx": 2.0
   }
  ],
  "footprint_m": {
   "overall": {
    "w": {
-    "value": 27,
+    "value": 25.3,
     "range": [
-     23,
-     30
+     23.3,
+     27.3
     ],
     "unit": "m",
-    "how": "cenital ~145 px / 5,3"
+    "how": "caja N-S/E-O de las 4 alas en la cenital (5,3 px/m)"
    },
    "d": {
-    "value": 27,
+    "value": 29.4,
     "range": [
-     23,
-     30
+     27.4,
+     31.4
     ],
     "unit": "m",
-    "how": "cenital ~145 px / 5,3"
+    "how": "idem"
    }
   }
  },
@@ -225,5 +252,214 @@
  "houses_in_module": 4,
  "user_facts": [
   "Usuario cree que casa 6 es roja; sin confirmar. Registrado antes como S6 azul."
- ]
+ ],
+ "facade_details": {
+  "evidence_level": "analogía",
+  "evidence_note": "sin foto a nivel de suelo; en la cenital se ven dos franjas rosadas (cabios/pared) al E",
+  "plaster": {
+   "kind": "revoque grueso rústico, pintado",
+   "aspect": "rojo (tentativo; el usuario dudaba entre rojo y azul)",
+   "color_hex": [
+    "#8a2a26",
+    "#7a1f1f"
+   ],
+   "corners": "esquinas y jambas gruesas con aristas redondeadas (foto-003, jamba junto a la puerta)",
+   "stains": "manchas verticales de humedad cerca de bajadas/puerta (foto-003); sombras de árbol aclaran/oscurecen el tono ~25 %",
+   "basis": "foto-003 (mi casa) y analogía en el resto"
+  },
+  "plinth": {
+   "material": "piedra laja irregular poligonal, junta clara de mortero",
+   "height_m": {
+    "value": 0.45,
+    "range": [
+     0.35,
+     0.55
+    ],
+    "unit": "m",
+    "how": "foto-003: ~40 px con puerta 173 px = 2 m"
+   },
+   "colors_hex": [
+    "#b0705a",
+    "#958076",
+    "#c08a78",
+    "#8c5a4a"
+   ],
+   "stone_size_m": "0,15 a 0,40 por piedra; junta ~2-3 cm",
+   "cap": "remate plano de piedra/cemento con leve saliente (~3-5 cm)",
+   "sill": "antepecho de ventana de piedra/cemento claro gris (foto-003)",
+   "basis": "foto-003; foto-004 muestra zócalo de piedra bajo las casas naranja y amarilla; resto por analogía"
+  },
+  "gable_timber": {
+   "type": "frontón de entrada pequeño: 2 aguas empinadas con cabios vistos",
+   "geometry": "dos cabios laterales gruesos (~15 cm) que se cruzan en el vértice sobresaliendo apenas; tirante horizontal en la base; poste central vertical y dos riostras en V hacia los cabios (patrón cruz/K)",
+   "width_m": {
+    "value": 3.1,
+    "range": [
+     2.7,
+     3.6
+    ],
+    "unit": "m",
+    "how": "foto-003: 270 px / 87 px/m"
+   },
+   "height_m": {
+    "value": 2.2,
+    "range": [
+     1.9,
+     2.5
+    ],
+    "unit": "m",
+    "how": "foto-003: 195 px / 87"
+   },
+   "timber_color_hex": [
+    "#cc805a",
+    "#e79e65",
+    "#8a4a2c"
+   ],
+   "fill": "revoque del color de la pared (más claro por sol) con rejilla/ventilación cuadrada chica",
+   "cap": "remate metálico oscuro en el vértice",
+   "basis": "foto-003 y foto-004 (mi casa); en foto-007 se ve igual en la casa verde; en 004 en la naranja; analogía en el resto"
+  },
+  "canopies": {
+   "kind": "marquesina/visera de chapa acanalada oscura sobre ménsulas de madera (puerta y ventana bajo el frontón)",
+   "projection_m": {
+    "value": 0.9,
+    "range": [
+     0.6,
+     1.2
+    ],
+    "unit": "m",
+    "how": "foto-004 comparado con ventana"
+   },
+   "slope_deg": {
+    "value": 22,
+    "range": [
+     15,
+     30
+    ],
+    "unit": "m",
+    "how": "foto-004"
+   },
+   "color_hex": [
+    "#4e5359",
+    "#2f3a52"
+   ],
+   "basis": "foto-004 (mi casa, derecha) y foto-007 (casa verde); resto analogía"
+  },
+  "gutters_downspouts": "unknown: no se ven canaletas ni bajadas en 003/004/007",
+  "antennas": "mi casa: mástil blanco fino sobre el techo izquierdo (~1 m sobre el faldón) en foto-003; antena menor en foto-004. Otras casas: unknown",
+  "chimney": "caño metálico plateado, redondo, ~0,25 m de diámetro, asoma sobre un faldón del ala derecha de foto-003 (solo confirmado en mi casa). Otras casas: unknown",
+  "windows": {
+   "frame_color_hex": "#2a2a2a",
+   "frame": "marco oscuro (marrón-negro) de ~6 cm, hoja doble o fija con travesaño central, vidrio oscuro",
+   "curtains": "cortinas blancas en ventanas laterales (foto-004/007)",
+   "size_m": {
+    "frontal_grande": [
+     2.0,
+     1.2
+    ],
+    "lateral": [
+     1.5,
+     1.2
+    ]
+   },
+   "sill_height_m": {
+    "value": 1.0,
+    "range": [
+     0.9,
+     1.1
+    ],
+    "unit": "m",
+    "how": "foto-003: 88 px bajo ventana / 87 px/m"
+   },
+   "basis": "foto-003/004/007"
+  },
+  "doors": {
+   "main": "hueco retranqueado bajo el alero, ~1,3 m de ancho útil x 2,0 m de alto, puerta oscura abierta en foto-003; umbral con un escalón bajo",
+   "basis": "foto-003 (mi casa); resto unknown"
+  },
+  "openings_per_wing": [
+   {
+    "wing": "todas las alas",
+    "what": "unknown; por analogía con mi casa: ventanas con cortinas, puerta retranqueada, frontón de entrada",
+    "basis": "analogía",
+    "tentative": true
+   }
+  ],
+  "unknown": [
+   "ventanas y puertas exactas por ala (excepto lo visible en 003/004)",
+   "lado trasero y patio interior del molinete",
+   "canaletas y bajadas",
+   "revoque en caras no fotografiadas"
+  ]
+ },
+ "roof_details": {
+  "evidence_level": "analogía",
+  "form": "cada ala = una casa a dos aguas (caballete a lo largo del lado w); alas encastradas en molinete alrededor de un patio: cruces de aguas y valles donde se tocan; frontones de entrada pequeños y más empinados que el techo principal",
+  "pitch_deg": {
+   "main": {
+    "value": 30,
+    "range": [
+     25,
+     36
+    ],
+    "unit": "deg",
+    "how": "foto-004: faldón de la casa amarilla ~35 deg con perspectiva; oblicua"
+   },
+   "fronton_cross_gable": {
+    "value": 54,
+    "range": [
+     48,
+     58
+    ],
+    "unit": "deg",
+    "how": "foto-003: cabio de 133 px horizontal x 195 px vertical"
+   }
+  },
+  "sheet": {
+   "material": "chapa acanalada, acanaladuras en la dirección de la pendiente",
+   "colors_by_light": {
+    "sol_directo_cielo_azul": "#6173a3 (reflejo azulado, foto-003)",
+    "nublado": "#4e5359 a #505a63 (foto-004/007)",
+    "cenital_sombra": "#2f3a52 a #3a4558"
+   },
+   "note": "sin foto; chapa oscura asumida"
+  },
+  "eave_height_m": {
+   "value": 2.6,
+   "range": [
+    2.4,
+    2.9
+   ],
+   "unit": "m",
+   "how": "foto-003: alero a ~225 px sobre el suelo / 87 px/m"
+  },
+  "ridge_height_m": {
+   "value": 5.0,
+   "range": [
+    4.2,
+    6.0
+   ],
+   "unit": "m",
+   "how": "estimado de 003/004 con pendiente 30 deg y d=7 m; tentativo"
+  },
+  "overhang_m": {
+   "value": 0.5,
+   "range": [
+    0.3,
+    0.8
+   ],
+   "unit": "m",
+   "how": "foto-003/004"
+  },
+  "blind_gable_walls": "foto-004: el hastial de la ala amarilla hacia el camino sube en diagonal y termina en remate de chapa oscura sin alero visible (tentative)",
+  "unknown": [
+   "pendiente exacta de cada ala",
+   "alturas diferentes entre alas"
+  ]
+ },
+ "wings_fit": {
+  "method": "rectángulos rotados dibujados sobre bosque.png (library/aerial/casas-overlay.png, no versionado) y ajustados a ojo con zoom 4x",
+  "tolerance_m": 2.5,
+  "note": "rot_deg medido en px con y hacia abajo: eje w = (cos rot, sin rot); el caballete corre a lo largo de w"
+ }
 }

@@ -34,55 +34,97 @@
  },
  "wings": [
   {
-   "name": "ala principal (diagonal NO-SE)",
-   "center_px": [
-    1150,
-    960
-   ],
-   "w_m": 16,
-   "d_m": 9,
-   "rot_deg": 30,
-   "tentative": true
-  },
-  {
-   "name": "ala NO",
+   "name": "cabaña NO (techo a 4 aguas)",
    "center_px": [
     1100,
-    900
+    896
    ],
-   "w_m": 8,
+   "w_m": 6,
    "d_m": 6,
-   "rot_deg": 30,
-   "tentative": true
+   "rot_deg": 47,
+   "ridge_bearing_deg": 137,
+   "ridge_dir": "caballete a lo largo de w, rumbo SE-NO (137 deg desde el N, eje sin sentido)",
+   "note": "",
+   "tentative": true,
+   "fit_residual_m_approx": 2.0
   },
   {
-   "name": "ala SE (más baja)",
+   "name": "brazo NO-SE",
    "center_px": [
-    1200,
-    1005
+    1127,
+    927
    ],
-   "w_m": 8,
-   "d_m": 7,
-   "rot_deg": 30,
-   "tentative": true
+   "w_m": 10.5,
+   "d_m": 5,
+   "rot_deg": 45,
+   "ridge_bearing_deg": 135,
+   "ridge_dir": "caballete a lo largo de w, rumbo SE-NO (135 deg desde el N, eje sin sentido)",
+   "note": "",
+   "tentative": true,
+   "fit_residual_m_approx": 2.0
+  },
+  {
+   "name": "núcleo tejas",
+   "center_px": [
+    1188,
+    970
+   ],
+   "w_m": 9,
+   "d_m": 8,
+   "rot_deg": 47,
+   "ridge_bearing_deg": 137,
+   "ridge_dir": "caballete a lo largo de w, rumbo SE-NO (137 deg desde el N, eje sin sentido)",
+   "note": "",
+   "tentative": true,
+   "fit_residual_m_approx": 2.0
+  },
+  {
+   "name": "ala SO sombreada",
+   "center_px": [
+    1148,
+    983
+   ],
+   "w_m": 9,
+   "d_m": 6,
+   "rot_deg": 55,
+   "ridge_bearing_deg": 145,
+   "ridge_dir": "caballete a lo largo de w, rumbo SE-NO (145 deg desde el N, eje sin sentido)",
+   "note": "",
+   "tentative": true,
+   "fit_residual_m_approx": 2.0
+  },
+  {
+   "name": "ala SE",
+   "center_px": [
+    1203,
+    999
+   ],
+   "w_m": 7,
+   "d_m": 6.5,
+   "rot_deg": 47,
+   "ridge_bearing_deg": 137,
+   "ridge_dir": "caballete a lo largo de w, rumbo SE-NO (137 deg desde el N, eje sin sentido)",
+   "note": "",
+   "tentative": true,
+   "fit_residual_m_approx": 2.0
   }
  ],
  "footprint_m": {
   "overall": {
    "w": {
-    "value": 24,
+    "value": 28.3,
     "range": [
-     18,
-     30
+     26.3,
+     30.3
     ],
     "unit": "m",
-    "how": "cenital ~155x180 px"
+    "how": "caja N-S/E-O de las 4 alas en la cenital (5,3 px/m)"
    },
    "d": {
-    "value": 20,
+    "value": 28.3,
     "range": [
-     14,
-     26
+     26.3,
+     30.3
     ],
     "unit": "m",
     "how": "idem"
@@ -145,5 +187,89 @@
  },
  "user_facts": [
   "Usuario: paredes rojas igual que las otras rojas."
- ]
+ ],
+ "facade_details": {
+  "evidence_level": "analogía",
+  "evidence_note": "sin foto a nivel de suelo; cenital/oblicua muestran techos terracota; fachada todo por analogía con casas rojas",
+  "plaster": {
+   "kind": "revoque grueso rústico, pintado",
+   "aspect": "unknown (usuario: paredes rojas como las otras casas rojas)",
+   "color_hex": [
+    "#7a1f1f",
+    "#8a2a26"
+   ],
+   "corners": "esquinas y jambas gruesas con aristas redondeadas (foto-003, jamba junto a la puerta)",
+   "stains": "manchas verticales de humedad cerca de bajadas/puerta (foto-003); sombras de árbol aclaran/oscurecen el tono ~25 %",
+   "basis": "foto-003 (mi casa) y analogía en el resto"
+  },
+  "plinth": {
+   "material": "unknown",
+   "basis": "sin foto"
+  },
+  "gable_timber": "unknown (oblicua: techos con piñones y aleros; sin detalle de cabios)",
+  "canopies": "unknown",
+  "gutters_downspouts": "unknown: no se ven canaletas ni bajadas en 003/004/007",
+  "antennas": "unknown",
+  "chimney": "unknown",
+  "windows": "unknown",
+  "doors": "unknown",
+  "openings_per_wing": [
+   {
+    "wing": "todas",
+    "what": "unknown",
+    "basis": "sin foto"
+   }
+  ],
+  "unknown": [
+   "ventanas y puertas exactas por ala (excepto lo visible en 003/004)",
+   "lado trasero y patio interior del molinete",
+   "canaletas y bajadas",
+   "revoque en caras no fotografiadas"
+  ]
+ },
+ "roof_details": {
+  "evidence_level": "aire (cenital y oblicua)",
+  "form": "volúmenes con techos de teja a 4 aguas (cabaña NO y núcleo en hexágono/pirámides), un brazo a 2 aguas NO-SE y una ala SE; en la cenital el techo es naranja-terracota claro con rombos/escamas y la mitad SO queda en sombra de árboles",
+  "pitch_deg": {
+   "main": {
+    "value": 40,
+    "range": [
+     30,
+     50
+    ],
+    "unit": "deg",
+    "how": "oblicua-3d, pirámides empinadas; tentativo"
+   }
+  },
+  "sheet": {
+   "material": "teja",
+   "colors_by_light": {
+    "sol": "#c9906a a #b8714f",
+    "sombra": "#5a3a30"
+   },
+   "note": "el color terracota del techo en el aire es más claro que el del spec anterior (#a8553a)"
+  },
+  "eave_height_m": null,
+  "ridge_height_m": {
+   "value": 6.5,
+   "range": [
+    5,
+    8
+   ],
+   "unit": "m",
+   "how": "oblicua, muy tentativo"
+  },
+  "overhang_m": null,
+  "unknown": [
+   "cantidad real de casas del módulo (se ven 4-5 volúmenes de techo, no un molinete claro)",
+   "forma exacta de los techos hexagonales/pirámides, no representables con un gable simple",
+   "entrada con piso de grava al SE: ubicación de la puerta"
+  ]
+ },
+ "houses_in_module": "unknown",
+ "wings_fit": {
+  "method": "rectángulos rotados dibujados sobre bosque.png (library/aerial/casas-overlay.png, no versionado) y ajustados a ojo con zoom 4x",
+  "tolerance_m": 2.5,
+  "note": "rot_deg medido en px con y hacia abajo: eje w = (cos rot, sin rot); el caballete corre a lo largo de w"
+ }
 }

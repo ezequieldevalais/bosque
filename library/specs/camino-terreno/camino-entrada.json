@@ -1,0 +1,176 @@
+{
+ "id": "camino-entrada",
+ "type": "camino-terreno",
+ "name": "Camino de entrada (Campichuelo hasta el sector de módulos)",
+ "confidence": 0.75,
+ "sources": [
+  {
+   "photo": "aerial-008-satellites-pro-limpia-z19",
+   "region": "traza sobre bosque.png (ver placement)",
+   "note": "cenital, luz de verano, camino gris-beige claro entre el verde"
+  },
+  {
+   "photo": "foto-006-parque-hacia-sur",
+   "region": "borde del camino",
+   "note": "ripio fino beige en el borde, césped, canto rodado"
+  }
+ ],
+ "material": "ripio (grava gris/beige fina con arena)",
+ "surface": "ripio (grava gris/beige fina con arena)",
+ "width_m": {
+  "value": 4.5,
+  "range": [
+   3.5,
+   5.5
+  ],
+  "unit": "m",
+  "how": "mediana 27 px / 5,3 = 5,2 m en la cenital (26 de 28 puntos); estimado 4,5-5 m"
+ },
+ "colors_hex": [
+  "#b6ae98",
+  "#a59c81",
+  "#bcb39d",
+  "#8a8463"
+ ],
+ "color_note": "tomados de bosque.png: percentiles 25/50/75 de píxeles sin color sobre el eje (#a59c81 / #b6ae98 / #bcb39d); en foto-004 el ripio húmedo es gris oscuro #6f6e6a",
+ "edges": {
+  "izquierda (norte)": "franja de pasto y coníferas / cipreses de cortina, sin piedra visible",
+  "derecha (sur)": "cerco vivo (arbustos) que lo separa de Campichuelo, que corre paralela 10-15 m al sur",
+  "cuneta": "no visible"
+ },
+ "features": [
+  "corre paralelo a Campichuelo, separado por un cerco vivo",
+  "curva cerrada al oeste: gira ~90° hacia el norte y entra al barrio",
+  "desemboca al este en la intersección con el tramo norte de Campichuelo"
+ ],
+ "connects": {
+  "from": "campichuelo (empalme con el tramo norte, cerca de la intersección)",
+  "to": "camino-interno-ripio (codo al oeste del lote de estacionamiento)"
+ },
+ "placement": {
+  "polyline_px": [
+   [
+    2493,
+    1152
+   ],
+   [
+    2465,
+    1146
+   ],
+   [
+    2438,
+    1146
+   ],
+   [
+    2413,
+    1153
+   ],
+   [
+    2388,
+    1162
+   ],
+   [
+    2365,
+    1175
+   ],
+   [
+    2341,
+    1186
+   ],
+   [
+    2316,
+    1192
+   ],
+   [
+    2290,
+    1195
+   ],
+   [
+    2265,
+    1202
+   ],
+   [
+    2241,
+    1214
+   ],
+   [
+    2218,
+    1226
+   ],
+   [
+    2195,
+    1239
+   ],
+   [
+    2171,
+    1249
+   ],
+   [
+    2147,
+    1258
+   ],
+   [
+    2122,
+    1267
+   ],
+   [
+    2098,
+    1277
+   ],
+   [
+    2074,
+    1286
+   ],
+   [
+    2049,
+    1294
+   ],
+   [
+    2024,
+    1302
+   ],
+   [
+    2000,
+    1310
+   ],
+   [
+    1974,
+    1315
+   ],
+   [
+    1948,
+    1317
+   ],
+   [
+    1922,
+    1316
+   ],
+   [
+    1896,
+    1312
+   ],
+   [
+    1873,
+    1303
+   ],
+   [
+    1854,
+    1289
+   ],
+   [
+    1837,
+    1276
+   ]
+  ],
+  "closed": false,
+  "note": "de este a oeste; el codo final (~(1840,1275)) es donde empieza el tronco interno",
+  "approx": true,
+  "error_px": "eje verificado visualmente en library/aerial/caminos-overlay.png; error estimado <= 5 px donde el camino se ve (ver unknown para tramos tapados por árboles)"
+ },
+ "unknown": [
+  "espesor/coronamiento real (crown)",
+  "tramos tapados por copas: el eje ahí es interpolado",
+  "alineación fina de postes y carteles"
+ ],
+ "status": "tentative"
+}

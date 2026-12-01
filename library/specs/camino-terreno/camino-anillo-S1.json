@@ -1,0 +1,162 @@
+{
+ "id": "camino-anillo-S1",
+ "type": "camino-terreno",
+ "name": "Anillo del módulo S1 (verde, casa 2)",
+ "confidence": 0.8,
+ "sources": [
+  {
+   "photo": "aerial-008-satellites-pro-limpia-z19",
+   "region": "traza sobre bosque.png (ver placement)",
+   "note": "cenital, luz de verano, camino gris-beige claro entre el verde"
+  }
+ ],
+ "material": "ripio (grava gris/beige fina con arena)",
+ "surface": "ripio (grava gris/beige fina con arena)",
+ "width_m": {
+  "value": 4.5,
+  "range": [
+   3.5,
+   5.5
+  ],
+  "unit": "m",
+  "how": "mediana ~26 px / 5,3 m; ramal parcial, tomado de 6-24 puntos"
+ },
+ "colors_hex": [
+  "#b6ae98",
+  "#a59c81",
+  "#bcb39d",
+  "#8a8463"
+ ],
+ "color_note": "tomados de bosque.png: percentiles 25/50/75 de píxeles sin color sobre el eje (#a59c81 / #b6ae98 / #bcb39d); en foto-004 el ripio húmedo es gris oscuro #6f6e6a",
+ "edges": {
+  "exterior": "canto rodado (piedras redondeadas de 15-30 cm, ver foto-004) alineado sobre un borde, con césped detrás; en los tramos sombreados por árboles no se distingue (visible en el óvalo de S1 y en el arco de S2)",
+  "interior": "césped / patio de las 4 casas, a veces con cerco bajo de piedra"
+ },
+ "features": [
+  "óvalo bien visible, ~16 m de ancho por ~26 m; canto rodado + cerco bajo de piedra en el lado exterior (oeste y norte)",
+  "auto estacionado en el lado sur"
+ ],
+ "connects": {
+  "from": "camino-interno-ripio (empalme ~(1600,583) y ~(1520,468))",
+  "to": "camino-anillo-S2"
+ },
+ "placement": {
+  "polyline_px": [
+   [
+    1516,
+    478
+   ],
+   [
+    1491,
+    474
+   ],
+   [
+    1469,
+    469
+   ],
+   [
+    1447,
+    467
+   ],
+   [
+    1425,
+    472
+   ],
+   [
+    1406,
+    483
+   ],
+   [
+    1391,
+    499
+   ],
+   [
+    1381,
+    518
+   ],
+   [
+    1376,
+    539
+   ],
+   [
+    1379,
+    559
+   ],
+   [
+    1387,
+    576
+   ],
+   [
+    1399,
+    592
+   ],
+   [
+    1418,
+    605
+   ],
+   [
+    1442,
+    606
+   ],
+   [
+    1467,
+    599
+   ],
+   [
+    1492,
+    597
+   ],
+   [
+    1518,
+    595
+   ],
+   [
+    1543,
+    591
+   ],
+   [
+    1569,
+    587
+   ],
+   [
+    1586,
+    580
+   ],
+   [
+    1585,
+    566
+   ],
+   [
+    1570,
+    547
+   ],
+   [
+    1553,
+    528
+   ],
+   [
+    1538,
+    507
+   ],
+   [
+    1523,
+    488
+   ],
+   [
+    1508,
+    473
+   ]
+  ],
+  "closed": true,
+  "note": "óvalo cerrado alrededor del patio; su lado este es el propio tronco",
+  "approx": true,
+  "error_px": "eje verificado visualmente en library/aerial/caminos-overlay.png; error estimado <= 5 px donde el camino se ve (ver unknown para tramos tapados por árboles)"
+ },
+ "unknown": [
+  "espesor/coronamiento real (crown)",
+  "tramos tapados por copas: el eje ahí es interpolado",
+  "alineación fina de postes y carteles",
+  "no se asigna módulo a casas por este camino; el vínculo módulo-anillo viene de la posición de los marcadores de features.json"
+ ],
+ "status": "tentative"
+}

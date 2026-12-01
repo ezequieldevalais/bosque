@@ -1,0 +1,131 @@
+{
+ "id": "camino-casa-de-tejas",
+ "type": "camino-terreno",
+ "name": "Ramal a la casa de tejas (7.º módulo)",
+ "confidence": 0.6,
+ "sources": [
+  {
+   "photo": "aerial-008-satellites-pro-limpia-z19",
+   "region": "traza sobre bosque.png (ver placement)",
+   "note": "cenital, luz de verano, camino gris-beige claro entre el verde"
+  }
+ ],
+ "material": "ripio (grava gris/beige fina con arena)",
+ "surface": "ripio (grava gris/beige fina con arena)",
+ "width_m": {
+  "value": 4,
+  "range": [
+   3,
+   5
+  ],
+  "unit": "m",
+  "how": "23 px / 5,3 = 4,3 m en la cenital (9 mediciones; resto bajo sombra de árboles)"
+ },
+ "colors_hex": [
+  "#b6ae98",
+  "#a59c81",
+  "#bcb39d",
+  "#8a8463"
+ ],
+ "color_note": "tomados de bosque.png: percentiles 25/50/75 de píxeles sin color sobre el eje (#a59c81 / #b6ae98 / #bcb39d); en foto-004 el ripio húmedo es gris oscuro #6f6e6a",
+ "edges": {
+  "norte": "prado seco y arbustos",
+  "sur": "arbustos y pasto; cerco en el lado oeste cerca de la casa",
+  "cuneta": "no visible"
+ },
+ "features": [
+  "tramo recto ~16 m hacia el oeste desde el estacionamiento, bajo sombra de árboles (tapado)",
+  "después gira al sur, rodea el lado este de la casa y sigue como pista angosta hacia el sureste en el bosque (no trazada)"
+ ],
+ "connects": {
+  "from": "camino-interno-ripio (lote de estacionamiento)",
+  "to": "casa de tejas (la rodea por el este y termina en su acceso)"
+ },
+ "placement": {
+  "polyline_px": [
+   [
+    1595,
+    985
+   ],
+   [
+    1569,
+    977
+   ],
+   [
+    1543,
+    981
+   ],
+   [
+    1517,
+    985
+   ],
+   [
+    1491,
+    985
+   ],
+   [
+    1465,
+    987
+   ],
+   [
+    1439,
+    990
+   ],
+   [
+    1413,
+    993
+   ],
+   [
+    1387,
+    992
+   ],
+   [
+    1361,
+    989
+   ],
+   [
+    1335,
+    987
+   ],
+   [
+    1309,
+    987
+   ],
+   [
+    1285,
+    991
+   ],
+   [
+    1261,
+    999
+   ],
+   [
+    1241,
+    1014
+   ],
+   [
+    1224,
+    1032
+   ],
+   [
+    1206,
+    1044
+   ],
+   [
+    1189,
+    1046
+   ]
+  ],
+  "closed": false,
+  "note": "desde el estacionamiento hacia el oeste hasta la casa de tejas",
+  "approx": true,
+  "error_px": "eje verificado visualmente en library/aerial/caminos-overlay.png; error estimado <= 5 px donde el camino se ve (ver unknown para tramos tapados por árboles)"
+ },
+ "unknown": [
+  "espesor/coronamiento real (crown)",
+  "tramos tapados por copas: el eje ahí es interpolado",
+  "alineación fina de postes y carteles",
+  "continuación hacia el SE (pista angosta, ~(1235,1065)-(1350,1180))"
+ ],
+ "status": "tentative"
+}

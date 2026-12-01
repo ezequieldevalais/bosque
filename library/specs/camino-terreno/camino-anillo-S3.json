@@ -1,0 +1,85 @@
+{
+ "id": "camino-anillo-S3",
+ "type": "camino-terreno",
+ "name": "Ramal del módulo S3 (naranja claro, casa 3)",
+ "confidence": 0.5,
+ "sources": [
+  {
+   "photo": "aerial-008-satellites-pro-limpia-z19",
+   "region": "traza sobre bosque.png (ver placement)",
+   "note": "cenital, luz de verano, camino gris-beige claro entre el verde"
+  }
+ ],
+ "material": "ripio (grava gris/beige fina con arena)",
+ "surface": "ripio (grava gris/beige fina con arena)",
+ "width_m": {
+  "value": 4.5,
+  "range": [
+   3.5,
+   5.5
+  ],
+  "unit": "m",
+  "how": "mediana ~26 px / 5,3 m; ramal parcial, tomado de 6-24 puntos"
+ },
+ "colors_hex": [
+  "#b6ae98",
+  "#a59c81",
+  "#bcb39d",
+  "#8a8463"
+ ],
+ "color_note": "tomados de bosque.png: percentiles 25/50/75 de píxeles sin color sobre el eje (#a59c81 / #b6ae98 / #bcb39d); en foto-004 el ripio húmedo es gris oscuro #6f6e6a",
+ "edges": {
+  "exterior": "canto rodado (piedras redondeadas de 15-30 cm, ver foto-004) alineado sobre un borde, con césped detrás; en los tramos sombreados por árboles no se distingue (visible en el óvalo de S1 y en el arco de S2)",
+  "interior": "césped / patio de las 4 casas, a veces con cerco bajo de piedra"
+ },
+ "features": [
+  "ramal corto que sube desde el tronco entre S1 y S3"
+ ],
+ "connects": {
+  "from": "camino-interno-ripio (~(1603,575))",
+  "to": "(extremo norte cerca de ~(1675,468))"
+ },
+ "placement": {
+  "polyline_px": [
+   [
+    1589,
+    573
+   ],
+   [
+    1616,
+    551
+   ],
+   [
+    1620,
+    525
+   ],
+   [
+    1620,
+    500
+   ],
+   [
+    1637,
+    486
+   ],
+   [
+    1660,
+    482
+   ],
+   [
+    1677,
+    483
+   ]
+  ],
+  "closed": false,
+  "note": "solo el ramal oeste/norte es visible; el resto del anillo no se distingue",
+  "approx": true,
+  "error_px": "eje verificado visualmente en library/aerial/caminos-overlay.png; error estimado <= 5 px donde el camino se ve (ver unknown para tramos tapados por árboles)"
+ },
+ "unknown": [
+  "espesor/coronamiento real (crown)",
+  "tramos tapados por copas: el eje ahí es interpolado",
+  "alineación fina de postes y carteles",
+  "no se asigna módulo a casas por este camino; el vínculo módulo-anillo viene de la posición de los marcadores de features.json"
+ ],
+ "status": "tentative"
+}

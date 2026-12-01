@@ -1,0 +1,93 @@
+{
+ "id": "camino-anillo-S5",
+ "type": "camino-terreno",
+ "name": "Ramal del módulo S5 (verde oscuro?, casa 5)",
+ "confidence": 0.45,
+ "sources": [
+  {
+   "photo": "aerial-008-satellites-pro-limpia-z19",
+   "region": "traza sobre bosque.png (ver placement)",
+   "note": "cenital, luz de verano, camino gris-beige claro entre el verde"
+  }
+ ],
+ "material": "ripio (grava gris/beige fina con arena)",
+ "surface": "ripio (grava gris/beige fina con arena)",
+ "width_m": {
+  "value": 4,
+  "range": [
+   3,
+   5
+  ],
+  "unit": "m",
+  "how": "23-26 px / 5,3; tierra/ripio más angosto, pocas mediciones"
+ },
+ "colors_hex": [
+  "#b6ae98",
+  "#a59c81",
+  "#bcb39d",
+  "#8a8463"
+ ],
+ "color_note": "tomados de bosque.png: percentiles 25/50/75 de píxeles sin color sobre el eje (#a59c81 / #b6ae98 / #bcb39d); en foto-004 el ripio húmedo es gris oscuro #6f6e6a",
+ "edges": {
+  "exterior": "canto rodado (piedras redondeadas de 15-30 cm, ver foto-004) alineado sobre un borde, con césped detrás; en los tramos sombreados por árboles no se distingue (visible en el óvalo de S1 y en el arco de S2)",
+  "interior": "césped / patio de las 4 casas, a veces con cerco bajo de piedra"
+ },
+ "features": [
+  "la franja es más ancha y de tierra clara; no se ve borde definido"
+ ],
+ "connects": {
+  "from": "camino-interno-ripio (~(1760,1160))",
+  "to": "(extremo norte cerca de ~(1740,960))"
+ },
+ "placement": {
+  "polyline_px": [
+   [
+    1741,
+    1163
+   ],
+   [
+    1751,
+    1135
+   ],
+   [
+    1748,
+    1109
+   ],
+   [
+    1748,
+    1083
+   ],
+   [
+    1748,
+    1056
+   ],
+   [
+    1741,
+    1031
+   ],
+   [
+    1735,
+    1006
+   ],
+   [
+    1738,
+    982
+   ],
+   [
+    1751,
+    961
+   ]
+  ],
+  "closed": false,
+  "note": "franja de tierra/ripio al oeste de la casa; resto oculto por la sombra de la casa",
+  "approx": true,
+  "error_px": "eje verificado visualmente en library/aerial/caminos-overlay.png; error estimado <= 5 px donde el camino se ve (ver unknown para tramos tapados por árboles)"
+ },
+ "unknown": [
+  "espesor/coronamiento real (crown)",
+  "tramos tapados por copas: el eje ahí es interpolado",
+  "alineación fina de postes y carteles",
+  "no se asigna módulo a casas por este camino; el vínculo módulo-anillo viene de la posición de los marcadores de features.json"
+ ],
+ "status": "tentative"
+}

@@ -1,31 +1,27 @@
 {
  "id": "camino-interno-ripio",
  "type": "camino-terreno",
- "name": "Camino interno de ripio",
- "confidence": 0.6,
+ "name": "Camino interno de ripio (tronco principal)",
+ "confidence": 0.7,
  "sources": [
   {
-   "photo": "foto-004-camino-desde-mi-casa",
-   "region": "todo el centro de la imagen",
-   "note": "ripio gris con charcos y piedras sueltas; curva a la izquierda al fondo"
+   "photo": "aerial-008-satellites-pro-limpia-z19",
+   "region": "traza sobre bosque.png (ver placement)",
+   "note": "cenital, luz de verano, camino gris-beige claro entre el verde"
   },
   {
-   "photo": "foto-006-parque-hacia-sur",
-   "region": "[0,1000,330,1288]",
-   "note": "tierra/ripio fino marrón claro en el borde"
+   "photo": "foto-004-camino-desde-mi-casa",
+   "region": "todo el centro",
+   "note": "ripio gris con charcos, canto rodado en ambos bordes, postes de madera con luz, curva a la izquierda al fondo"
   },
   {
    "photo": "foto-007-camino-hacia-sureste",
-   "region": "[0,700,280,1100]",
-   "note": "ripio claro, más seco"
-  },
-  {
-   "photo": "aerial-008-satellites-pro-limpia-z19",
-   "region": "[1500,300,1900,1300]",
-   "note": "ancho en cenital ~20-25 px"
+   "region": "camino",
+   "note": "ripio claro y seco, borde de canto rodado"
   }
  ],
- "material": "ripio (grava gris con arena y piedras redondeadas sueltas)",
+ "material": "ripio (grava gris/beige fina con arena)",
+ "surface": "ripio (grava gris/beige fina con arena)",
  "width_m": {
   "value": 4.5,
   "range": [
@@ -33,85 +29,202 @@
    5.5
   ],
   "unit": "m",
-  "how": "cenital ~24 px/5,3; catalog 4-5 m; auto 1,8 m de ancho cabe con margen en foto-004"
+  "how": "mediana de 26 px perpendiculares al eje en la cenital (24-30 px entre 10-26 puntos) / 5,3 px/m = 4,9 m incluyendo banquina de ripio suelto; sin banquina ~4,5 m; en foto-004 cabe un auto de 1,8 m con ~2 m libres a cada lado"
  },
  "colors_hex": [
-  "#7d7b78",
-  "#5a5856",
-  "#a9a8a3",
-  "#8a7a66"
+  "#b6ae98",
+  "#a59c81",
+  "#bcb39d",
+  "#8a8463"
  ],
- "color_note": "gris medio con tonos más oscuros húmedos; en foto-006/007 más claro y beige #b3a58c",
- "crown_cm": {
-  "value": 10,
-  "range": [
-   5,
-   15
-  ],
-  "unit": "cm",
-  "how": "no medible; sugerido por charcos al centro-derecha (depresiones)"
+ "color_note": "tomados de bosque.png: percentiles 25/50/75 de píxeles sin color sobre el eje (#a59c81 / #b6ae98 / #bcb39d); en foto-004 el ripio húmedo es gris oscuro #6f6e6a",
+ "edges": {
+  "izquierda y derecha": "canto rodado (piedras redondeadas de 15-30 cm, ver foto-004) alineado sobre un borde, con césped detrás; en los tramos sombreados por árboles no se distingue; tramos de césped seco al oeste (prado) y estacionamiento de ripio ancho al sur"
  },
- "edge": "borde de canto rodado (ver piedras-borde); césped a ambos lados, 5-15 cm de franja de ripio suelto",
  "features": [
-  "charcos de 0,5-2 m (agua gris-celeste #b9c0c8, fondo marrón #8c7456) en la mitad izquierda del camino en foto-004, ~10 charcos",
-  "huellas de rodadura más oscuras y lisas",
-  "piedras sueltas de 3-8 cm esparcidas",
-  "partes húmedas más oscuras"
+  "~(1595,990): lote de estacionamiento de ripio (~12x10 m) donde salen el ramal a la casa de tejas (oeste) y el anillo S5",
+  "curva cerrada en S entre el estacionamiento y el módulo S4",
+  "~(1700,845): empalme con el anillo S4",
+  "~(1600,583): empalme con el anillo S1 y el ramal a S3",
+  "charcos y huellas de rodadura (foto-004)"
  ],
- "texture_ref": "ripio de 1-3 cm con matriz arenosa, normal map grava",
+ "connects": {
+  "from": "camino-entrada",
+  "to": "camino-anillo-S1 / camino-anillo-S2 (extremo norte), con ramales a S3, S4, S5, S6 y camino-casa-de-tejas"
+ },
  "placement": {
   "polyline_px": [
    [
-    1750,
-    1170
+    1837,
+    1276
    ],
    [
-    1680,
-    1070
+    1822,
+    1254
    ],
    [
-    1580,
-    970
+    1806,
+    1234
    ],
    [
-    1600,
-    850
+    1790,
+    1214
    ],
    [
-    1680,
-    730
+    1772,
+    1195
    ],
    [
-    1700,
-    610
+    1753,
+    1177
    ],
    [
-    1630,
-    570
+    1735,
+    1158
    ],
    [
-    1500,
-    540
+    1720,
+    1137
    ],
    [
-    1550,
-    440
+    1703,
+    1117
+   ],
+   [
+    1679,
+    1104
+   ],
+   [
+    1654,
+    1093
+   ],
+   [
+    1635,
+    1075
+   ],
+   [
+    1622,
+    1051
+   ],
+   [
+    1610,
+    1027
+   ],
+   [
+    1597,
+    1004
+   ],
+   [
+    1593,
+    979
+   ],
+   [
+    1598,
+    952
+   ],
+   [
+    1608,
+    928
+   ],
+   [
+    1624,
+    907
+   ],
+   [
+    1643,
+    889
+   ],
+   [
+    1662,
+    871
+   ],
+   [
+    1679,
+    854
+   ],
+   [
+    1688,
+    831
+   ],
+   [
+    1695,
+    806
+   ],
+   [
+    1698,
+    781
+   ],
+   [
+    1693,
+    756
+   ],
+   [
+    1682,
+    733
+   ],
+   [
+    1668,
+    711
+   ],
+   [
+    1657,
+    688
+   ],
+   [
+    1646,
+    664
+   ],
+   [
+    1638,
+    639
+   ],
+   [
+    1627,
+    615
+   ],
+   [
+    1610,
+    595
+   ],
+   [
+    1592,
+    578
+   ],
+   [
+    1579,
+    557
+   ],
+   [
+    1564,
+    536
+   ],
+   [
+    1544,
+    518
+   ],
+   [
+    1526,
+    499
+   ],
+   [
+    1513,
+    482
+   ],
+   [
+    1506,
+    474
    ]
   ],
-  "note": "eje aproximado del camino interno desde el empalme sur con el camino de acceso hasta el bucle norte; ramales secundarios: [[1300,990],[1450,980],[1560,940]] (oeste) y [[1740,840],[1850,820]] (este)",
-  "approx": true
+  "closed": false,
+  "note": "del codo de la entrada hacia el norte hasta el empalme con S1/S2; es el eje que consume el código",
+  "approx": true,
+  "error_px": "eje verificado visualmente en library/aerial/caminos-overlay.png; error estimado <= 5 px donde el camino se ve (ver unknown para tramos tapados por árboles)"
  },
  "unknown": [
-  "trazado preciso (aprox. 15 px de error)",
-  "espesor/crown real"
+  "espesor/coronamiento real (crown)",
+  "tramos tapados por copas: el eje ahí es interpolado",
+  "alineación fina de postes y carteles",
+  "tramo ~(1790-1840,1200-1275) bajo copas: eje interpolado"
  ],
- "render_hints": {
-  "technique": "mesh + decal charcos",
-  "lod": [
-   "ribbon con textura repetida"
-  ],
-  "triangle_budget": 400,
-  "variations": 2
- },
  "status": "tentative"
 }
