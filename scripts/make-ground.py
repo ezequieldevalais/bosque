@@ -5,6 +5,15 @@ Needs: pip install opencv-python-headless numpy. Same UV space as bosque.png."""
 import cv2, numpy as np
 src = cv2.imread('public/imagery/bosque.png')            # BGR
 h, w = src.shape[:2]
+# map-viewer leftovers outside the ruler cut-out: thin near-white bars (+ their chevron) and the "Online Map Service" box at the bottom right
+white = (src.min(axis=2) > 225).astype(np.uint8)
+n, lab, st, _ = cv2.connectedComponentsWithStats(white, connectivity=8)
+bad = np.zeros((h, w), np.uint8)
+for i in range(1, n):
+    x, y, cw, ch, a = st[i]
+    if (cw >= 150 and ch <= 35) or (cw >= 800 and y > h - 140): bad[lab == i] = 255
+bad = cv2.dilate(bad, np.ones((29, 29), np.uint8))   # also the grey border / blue text of the box and the bars' anti-aliasing
+src = cv2.inpaint(src, bad, 7, cv2.INPAINT_TELEA)
 den = cv2.medianBlur(src, 31)                              # ~6 m: erases cars, labels, small objects
 den = cv2.GaussianBlur(den, (0, 0), 4)
 hsv = cv2.cvtColor(den, cv2.COLOR_BGR2HSV).astype(np.float32)

@@ -1,7 +1,7 @@
-import { ArrowHelper, CanvasTexture, Sprite, SpriteMaterial, Color, DirectionalLight, GridHelper, HemisphereLight, Mesh, MeshBasicMaterial, MeshLambertMaterial, OrthographicCamera, PerspectiveCamera, Scene, SRGBColorSpace, TextureLoader, Vector3, WebGLRenderer } from 'three';
+import { ArrowHelper, BufferGeometry, CanvasTexture, CapsuleGeometry, Fog, Group, Line, LineBasicMaterial, SphereGeometry, Sprite, SpriteMaterial, Color, DirectionalLight, GridHelper, HemisphereLight, Mesh, MeshBasicMaterial, MeshLambertMaterial, OrthographicCamera, PerspectiveCamera, Scene, SRGBColorSpace, TextureLoader, Vector3, WebGLRenderer } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { PointerLockControls } from 'three/examples/jsm/controls/PointerLockControls.js';
-import { buildParcelGeometry } from './parcel';
+import { buildSkirtGeometry, buildTerrainGeometry, parcelOutline } from './parcel';
 import { pushOut, type Box, type House } from './houses';
 import { buildHouse, wingsOf } from './elements/house';
 import { specsOf } from './elements/specs';
@@ -11,12 +11,15 @@ import { buildPoles, buildProps } from './elements/furniture';
 import { buildRoads, clearFor, roadSamples } from './elements/road';
 import { buildStones, placeStones } from './elements/stones';
 import { sampleDem, type Dem } from './dem';
-import { latLngToLocal, type Calibration } from './geo';
+import { imageBounds, latLngToLocal, type Calibration } from './geo';
 import { islandMesh, islandStones } from './elements/island';
 import { buildConstrucciones, discsOf, obstacles, solids } from './elements/construcciones';
 import { buildTrees, type PlacedTree } from './elements/tree';
 
 const EYE = 1.7;
+export const WALK_SPEED = 6, RUN_FACTOR = 3; // m/s: base speed (was the old "run"); Shift multiplies it (18 m/s)
+const STEP_MAX = 0.3; // m per collision substep: at 18 m/s no wall is skipped
+export const PERSON_H = 1.7;
 
 export function startScene(container: HTMLElement, c: Calibration, dem: Dem | undefined, textureUrl: string, houses: House[], trees: PlacedTree[]): void {
   const ground = (x: number, z: number) => (dem ? sampleDem(dem, x, z) : 0);
@@ -26,6 +29,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
 
   const scene = new Scene();
   scene.background = new Color(0x9fc3e8);
+  scene.fog = new Fog(0xb4cbd8, 900, 4500); // soft: only the far skirt / horizon fade
   scene.add(new HemisphereLight(0xffffff, 0x445533, 1.6));
   const sun = new DirectionalLight(0xfff2d6, 1.2);
   sun.position.set(-100, 200, 80);
@@ -34,8 +38,12 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   const tex = new TextureLoader().load(textureUrl);
   tex.colorSpace = SRGBColorSpace;
   tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const geo = buildParcelGeometry(c, dem);
+  const geo = buildTerrainGeometry(c, dem); // whole mosaic, UV = px / image size
   scene.add(new Mesh(geo, new MeshLambertMaterial({ map: tex, color: 0xb0b0b0 }))); // procedural spring ground (see scripts/make-ground.py)
+  const skirt = new Mesh(buildSkirtGeometry(geo, c), new MeshLambertMaterial({ color: 0x3a5230 })); // forest-green apron, same palette as the ground: no hard edge
+  skirt.name = 'falda'; scene.add(skirt);
+  const outline = new Line(new BufferGeometry().setFromPoints([...parcelOutline(c), parcelOutline(c)[0]].map(([x, z]) => new Vector3(x, ground(x, z) + 1.5, z))), new LineBasicMaterial({ color: 0xffe14d, transparent: true, opacity: 0.55 }));
+  outline.name = 'contorno-original'; outline.visible = false; scene.add(outline); // Q: the original ruler cut-out
 
   const casas = Object.values(specsOf('casas'));
   const shed: Box[] = [...wingsOf(specsOf('casas')['galpon'] ?? {}, c), ...solids(c)]; // no road, curb stone or post goes over the shed or the new constructions
@@ -79,16 +87,18 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
 
   geo.computeBoundingBox();
   const bb = geo.boundingBox!;
-  const center = bb.getCenter(new Vector3());
-  const grid = new GridHelper(400, 8, 0xffffff, 0x888888); // 50 m cells
+  const center = bb.getCenter(new Vector3()); // center of the whole mosaic
+  const ib = imageBounds(c), mosaic = Math.max(ib.x1 - ib.x0, ib.z1 - ib.z0);
+  const grid = new GridHelper(Math.ceil(mosaic / 50) * 50, Math.ceil(mosaic / 50), 0xffffff, 0x888888); // 50 m cells, whole mosaic
   grid.position.set(center.x, bb.min.y - 0.05, center.z);
   scene.add(grid);
-  scene.add(new ArrowHelper(new Vector3(0, 0, -1), new Vector3(center.x, bb.max.y + 2, bb.min.z - 20), 25, 0xff4040)); // north
+  scene.add(new ArrowHelper(new Vector3(0, 0, -1), new Vector3(center.x, bb.max.y + 2, bb.min.z - 20), 40, 0xff4040)); // north
 
-  const persp = new PerspectiveCamera(50, 1, 0.3, 5000);
-  persp.position.set(center.x, center.y + 220, center.z + 260);
-  const ortho = new OrthographicCamera(-1, 1, 1, -1, 1, 5000);
-  ortho.position.set(center.x, 1000, center.z);
+  const overview = () => persp.position.set(center.x, center.y + mosaic * 0.55, center.z + mosaic * 0.75); // shows the whole mosaic
+  const persp = new PerspectiveCamera(50, 1, 0.3, 9000);
+  overview();
+  const ortho = new OrthographicCamera(-1, 1, 1, -1, 1, 9000);
+  ortho.position.set(center.x, 1500, center.z);
   ortho.up.set(0, 0, -1);
   ortho.lookAt(center);
   let cam: PerspectiveCamera | OrthographicCamera = persp;
@@ -97,20 +107,34 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   orbit.target.copy(center);
   orbit.maxPolarAngle = Math.PI / 2 - 0.05;
   orbit.minDistance = 5;
-  orbit.maxDistance = 800;
+  orbit.maxDistance = 1500;
   const look = new PointerLockControls(persp, renderer.domElement);
   const keys = new Set<string>();
   let walking = false;
   const hud = document.getElementById('hud')!;
-  const setHud = () => (hud.textContent = walking ? 'caminata: WASD · Shift correr · mouse mirar · F/Esc salir' : 'F: caminar · T: cenital · G: grilla · L: etiquetas · R: objetos removibles');
+  const setHud = () => (hud.textContent = walking
+    ? `caminata ${keys.has('shift') ? WALK_SPEED * RUN_FACTOR : WALK_SPEED} m/s: WASD (${WALK_SPEED} m/s) · Shift x${RUN_FACTOR} (${WALK_SPEED * RUN_FACTOR} m/s) · mouse mirar · H: persona 1,7 m · F/Esc salir`
+    : 'F: caminar · T: cenital · G: grilla · L: etiquetas · R: removibles · H: persona 1,7 m · Q: contorno original · P: fotos');
+
+  // H: 1.7 m reference silhouette (removable) to judge scale; stands 4 m ahead of the camera when walking / in photo view, else at the orbit target
+  const person = new Group(), pm = new MeshLambertMaterial({ color: 0xd9482b });
+  const body = new Mesh(new CapsuleGeometry(0.19, PERSON_H - 0.22 - 0.38, 4, 10), pm); body.position.y = (PERSON_H - 0.22) / 2; body.scale.z = 0.65;
+  const head = new Mesh(new SphereGeometry(0.11, 12, 8), pm); head.position.y = PERSON_H - 0.11;
+  person.add(body, head); person.name = 'persona-1.7m'; person.visible = false; scene.add(person);
+  const placePerson = () => {
+    if (!person.visible) return;
+    const f = new Vector3(); persp.getWorldDirection(f); f.y = 0; f.normalize();
+    const [px, pz] = walking || fixed ? [persp.position.x + f.x * 4, persp.position.z + f.z * 4] : [orbit.target.x, orbit.target.z];
+    person.position.set(px, ground(px, pz), pz);
+  };
 
   const startWalk = () => {
     walking = true; orbit.enabled = false; cam = persp;
-    persp.position.set(center.x, ground(center.x, center.z) + EYE, center.z);
+    persp.position.set(0, ground(0, 0) + EYE, 0); // local origin = ruler centroid, inside the parcel
     persp.rotation.set(0, 0, 0);
     look.lock(); setHud();
   };
-  const stopWalk = () => { walking = false; orbit.enabled = true; look.unlock(); persp.position.set(center.x, center.y + 220, center.z + 260); orbit.target.copy(center); setHud(); };
+  const stopWalk = () => { walking = false; orbit.enabled = true; look.unlock(); overview(); orbit.target.copy(center); setHud(); };
   look.addEventListener('unlock', () => { if (walking) stopWalk(); });
 
   // P: cycle through reference photos (library/photos.json is git-ignored; absent in builds -> feature stays off)
@@ -130,7 +154,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
     hud.textContent = `foto ${i + 1}/${photos.length}: ${p.id} (P: siguiente)`;
   };
   const resize = () => {
-    const w = container.clientWidth, h = container.clientHeight, half = 200;
+    const w = container.clientWidth, h = container.clientHeight, half = Math.max(((ib.z1 - ib.z0) / 2) * 1.04, (((ib.x1 - ib.x0) / 2) * 1.04) / (w / h)); // top view fits the whole mosaic
     renderer.setSize(w, h);
     persp.aspect = w / h; persp.updateProjectionMatrix();
     ortho.left = -half * (w / h); ortho.right = half * (w / h); ortho.top = half; ortho.bottom = -half; ortho.updateProjectionMatrix();
@@ -141,27 +165,35 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
     const k = e.key.toLowerCase();
     keys.add(k);
     if (k === 'g') grid.visible = !grid.visible;
+    if (k === 'q') outline.visible = !outline.visible;
+    if (k === 'h') person.visible = !person.visible;
+    if (k === 'shift' && walking) setHud();
     if (k === 'r') removibles.toggle();
     if (k === 'l') labels.forEach((l) => (l.visible = !l.visible));
     if (k === 't' && !walking) { cam = cam === persp ? ortho : persp; orbit.enabled = cam === persp; }
     if (k === 'p' && photos.length) goPhoto(photoIdx + 1 < photos.length ? photoIdx + 1 : -1);
     if (k === 'f') { fixed = false; persp.fov = 50; persp.updateProjectionMatrix(); (walking ? stopWalk : startWalk)(); }
   });
-  addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
+  addEventListener('keyup', (e) => { keys.delete(e.key.toLowerCase()); if (e.key === 'Shift' && walking) setHud(); });
 
-  (window as any).__bosque = { renderer, scene, removibles, persp, ortho, orbit, goPhoto, photos: () => photos }; // debugging / capture helper
+  (window as any).__bosque = { renderer, scene, person, outline, walkTo: (x: number, z: number) => { walking = true; orbit.enabled = false; cam = persp; persp.position.set(x, ground(x, z) + EYE, z); }, removibles, persp, ortho, orbit, goPhoto, photos: () => photos }; // debugging / capture helper
   let last = performance.now();
   renderer.setAnimationLoop((now) => {
     const dt = Math.min((now - last) / 1000, 0.1); last = now;
     if (walking) {
-      const v = (keys.has('shift') ? 6 : 2.5) * dt;
+      const v = WALK_SPEED * (keys.has('shift') ? RUN_FACTOR : 1) * dt;
       const fwd = (keys.has('w') ? 1 : 0) - (keys.has('s') ? 1 : 0), side = (keys.has('d') ? 1 : 0) - (keys.has('a') ? 1 : 0);
-      if (fwd) look.moveForward(fwd * v);
-      if (side) look.moveRight(side * v);
-      let { x, z } = persp.position;
-      for (const h of colliders) [x, z] = pushOut(h, x, z, 0.4);
-      persp.position.set(x, ground(x, z) + EYE, z);
+      const n = Math.max(1, Math.ceil(v / STEP_MAX)); // substeps: collisions are resolved every <= 0.3 m, so houses are never skipped even at 18 m/s
+      for (let s = 0; s < n; s++) {
+        if (fwd) look.moveForward((fwd * v) / n);
+        if (side) look.moveRight((side * v) / n);
+        let { x, z } = persp.position;
+        for (const h of colliders) [x, z] = pushOut(h, x, z, 0.4);
+        persp.position.set(x, 0, z);
+      }
+      persp.position.y = ground(persp.position.x, persp.position.z) + EYE;
     } else if (!fixed) orbit.update();
+    placePerson();
     forest.userData.update(persp.position);
     renderer.render(scene, cam);
   });

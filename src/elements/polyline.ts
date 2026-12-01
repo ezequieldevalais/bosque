@@ -1,5 +1,4 @@
 import { localToPx, pxToLocal, type Calibration } from '../geo';
-import { inQuad } from '../trees';
 
 export type Pt = { x: number; z: number; tx: number; tz: number };
 type PxLine = [number, number][];
@@ -7,12 +6,13 @@ type PxLine = [number, number][];
 /** Spec polylines are either one line or a list of lines. */
 export const asLines = (p: any): PxLine[] => (Array.isArray(p) && Array.isArray(p[0]) && Array.isArray(p[0][0]) ? p : p ? [p] : []) as PxLine[];
 
-/** Resample a px polyline every `step` m into runs of points (with unit tangent) that lie inside the calibrated quad. */
+/** Resample a px polyline every `step` m into runs of points (with unit tangent) that lie inside the image mosaic. */
 export function runs(c: Calibration, line: PxLine, step: number): Pt[][] {
   const pts = line.map((p) => pxToLocal(c, p)), out: Pt[][] = [];
   let cur: Pt[] = [];
   const push = (x: number, z: number, tx: number, tz: number) => {
-    if (inQuad(c.cornersPx, localToPx(c, x, z))) cur.push({ x, z, tx, tz });
+    const [u, v] = localToPx(c, x, z);
+    if (u >= 0 && v >= 0 && u < c.imageSize[0] && v < c.imageSize[1]) cur.push({ x, z, tx, tz });
     else if (cur.length) { out.push(cur); cur = []; }
   };
   for (let i = 0; i + 1 < pts.length; i++) {

@@ -20,3 +20,15 @@ it('keeps clear of avoid zones and is deterministic', () => {
   expect(t.some((q) => Math.hypot(q.x, q.z) < 15)).toBe(false);
   expect(scatterTrees(c, solid(20, 60, 30), [])).toEqual(scatterTrees(c, solid(20, 60, 30), []));
 });
+it('grey roofs and light ripio are not planted, even if dark', () => {
+  expect(scatterTrees(c, solid(70, 72, 75), [])).toHaveLength(0); // dark slate roof
+  expect(scatterTrees(c, solid(200, 200, 190), [])).toHaveLength(0);
+});
+it('plants over the whole image, thinned outside the ruler quad', () => {
+  const q: Calibration = { ...c, cornersPx: [[30, 30], [70, 30], [70, 70], [30, 70]] };
+  const t = scatterTrees(q, solid(20, 60, 30), [], 1, 2, {}, 0.5);
+  const inside = t.filter((p) => Math.abs(p.x) < 45 && Math.abs(p.z) < 45).length / 8100; // quad = 100 x 100 m (0.4 px/m), image 250 m
+  const outside = t.filter((p) => Math.abs(p.x) >= 55 || Math.abs(p.z) >= 55).length / (62500 - 110 * 110);
+  expect(t.some((p) => Math.abs(p.x) > 60)).toBe(true);
+  expect(outside).toBeLessThan(inside * 0.7);
+});

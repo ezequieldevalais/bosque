@@ -49,3 +49,9 @@ export function latLngToLocal(c: Calibration, lat: number, lng: number): [number
   const [lat0, lng0] = c.centerLatLng;
   return [ix + (lng - lng0) * M_PER_DEG * Math.cos((lat0 * Math.PI) / 180), iz - (lat - lat0) * M_PER_DEG];
 }
+
+/** local-meter bounds of the whole image mosaic (the terrain, DEM and textures cover all of it, not just the ruler quad) */
+export function imageBounds(c: Calibration): { x0: number; x1: number; z0: number; z1: number } {
+  const [x0, z0] = pxToLocal(c, [0, 0]), [x1, z1] = pxToLocal(c, c.imageSize);
+  return { x0, x1, z0, z1 };
+}
