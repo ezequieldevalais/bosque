@@ -58,8 +58,8 @@
   {
    "name": "ala N",
    "center_px": [
-    1565,
-    393.6
+    1570.3,
+    398
    ],
    "w_m": 12.5,
    "d_m": 6.8,
@@ -73,12 +73,12 @@
   {
    "name": "ala NE",
    "center_px": [
-    1617.8,
-    400.3
+    1622.7,
+    408.6
    ],
-   "w_m": 9.3,
-   "d_m": 7.3,
-   "rot_deg": -90,
+   "w_m": 7.3,
+   "d_m": 8.7,
+   "rot_deg": 0,
    "ridge_bearing_deg": 90,
    "ridge_dir": "caballete a lo largo de w, rumbo E-O (90 deg desde el N, eje sin sentido)",
    "note": "",
@@ -94,12 +94,12 @@
   {
    "name": "ala S",
    "center_px": [
-    1609.6,
-    461
+    1597.1,
+    465.4
    ],
-   "w_m": 10.4,
-   "d_m": 7.5,
-   "rot_deg": 0,
+   "w_m": 7.5,
+   "d_m": 8.5,
+   "rot_deg": 90,
    "ridge_bearing_deg": 0,
    "ridge_dir": "caballete a lo largo de w, rumbo N-S (0 deg desde el N, eje sin sentido)",
    "note": "",
@@ -109,12 +109,12 @@
   {
    "name": "ala O",
    "center_px": [
-    1556.8,
-    446.4
+    1547.9,
+    441
    ],
-   "w_m": 13,
+   "w_m": 10,
    "d_m": 9.4,
-   "rot_deg": -90,
+   "rot_deg": 0,
    "ridge_bearing_deg": 90,
    "ridge_dir": "caballete a lo largo de w, rumbo E-O (90 deg desde el N, eje sin sentido)",
    "note": "",
@@ -494,7 +494,7 @@
   "method": "rectángulos rotados dibujados sobre bosque.png (library/aerial/casas-overlay.png, no versionado) y ajustados a ojo con zoom 4x",
   "tolerance_m": 1,
   "note": "rot_deg medido en px con y hacia abajo: eje w = (cos rot, sin rot); el caballete corre a lo largo de w",
-  "shared_walls": "alas reajustadas (scripts/fit-modules.mjs) en molinete de 19.8 m de lado: casas contiguas comparten muro y techo, pasillo de 3 m; medidas originales desplazadas <= unos metros"
+  "shared_walls": "medidas (w_m, d_m, rot_deg) = las de la cenital, sin agrandar; solo se trasladaron las alas (scripts/snap-modules.mjs) para que las vecinas se toquen; el patio es el que da la geometria real"
  },
  "photo_evidence": [
   "S2: techo gris carbón; frontones 35-40°; muro este ciego de ~6 m con cubierta de una agua (E04-S); zócalo más gris que rojizo (sin aplicar: el usuario dijo laja rojiza en todas)"
@@ -521,7 +521,7 @@
    "ala NE",
    "ala S"
   ],
-  "width_m": 3,
+  "width_m": 2.5,
   "confirmed": true
  }
 }

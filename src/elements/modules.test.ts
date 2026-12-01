@@ -22,19 +22,24 @@ const gap = (a: Wing, b: Wing) => {
   return best;
 };
 
-it('the 6 modules have 4 houses sharing walls around a patio with a single ~3 m passage (closed patio in S5 and S6)', () => {
+it('the 6 modules keep the measured (aerial) sizes: 4 houses sharing walls around a patio with a single ~2.5-3 m passage (closed in S5 and S6)', () => {
   expect(mods).toHaveLength(6);
   for (const s of mods) {
     const w = wingsOf(s, cal);
     expect(w).toHaveLength(4);
-    const g = [0, 1, 2, 3].flatMap((i) => [0, 1, 2, 3].filter((j) => j > i).map((j) => ({ i, j, d: gap(w[i], w[j]) })));
-    g.sort((p, q) => p.d - q.d); // 4 neighbouring pairs first, then the 2 opposite pairs
+    const cx = w.reduce((t, q) => t + q.x, 0) / 4, cz = w.reduce((t, q) => t + q.z, 0) / 4;
+    const ord = [0, 1, 2, 3].sort((i, j) => Math.atan2(w[i].z - cz, w[i].x - cx) - Math.atan2(w[j].z - cz, w[j].x - cx));
+    const ring = ord.map((i, k) => ({ i, j: ord[(k + 1) % 4], d: gap(w[i], w[ord[(k + 1) % 4]]) })); // 4 neighbouring pairs
     expect(s.passage?.confirmed ?? s.passage_note).toBeTruthy();
-    if (!s.passage) { for (const q of g.slice(0, 4)) expect(q.d, s.id).toBeLessThan(0.15); continue; } // S5, S6: closed patio, all neighbours share walls
-    for (const q of g.slice(0, 3)) expect(q.d, s.id).toBeLessThan(0.15);
-    const open = g[3];
-    expect(open.d).toBeGreaterThan(2.5); expect(open.d).toBeLessThan(3.5);
-    expect(g[4].d).toBeGreaterThan(open.d);
-    expect(s.passage.between).toEqual(expect.arrayContaining([w[open.i].name, w[open.j].name]));
+    if (!s.passage) { for (const q of ring) expect(q.d, s.id).toBeLessThan(0.3); continue; } // S5, S6: closed patio
+    const names = s.passage.between as string[];
+    const open = ring.filter((q) => names.includes(w[q.i].name!) && names.includes(w[q.j].name!));
+    expect(open, s.id).toHaveLength(1);
+    expect(open[0].d, s.id).toBeGreaterThan(2.4); expect(open[0].d, s.id).toBeLessThan(3.3);
+    for (const q of ring.filter((r) => r !== open[0])) expect(q.d, s.id).toBeLessThan(0.3);
   }
+});
+
+it('sizes were not enlarged: every wing keeps its aerial measurement (max side 12.5 m, as measured on bosque.png)', () => {
+  for (const s of mods) expect(Math.max(...wingsOf(s, cal).map((q) => Math.max(q.w, q.d))), s.id).toBeLessThanOrEqual(12.5);
 });

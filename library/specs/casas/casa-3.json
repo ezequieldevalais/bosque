@@ -67,10 +67,10 @@
   {
    "name": "ala N",
    "center_px": [
-    1704.1,
-    509.1
+    1702.4,
+    519.3
    ],
-   "w_m": 10.5,
+   "w_m": 11,
    "d_m": 7.5,
    "rot_deg": 35,
    "ridge_bearing_deg": 125,
@@ -88,12 +88,12 @@
   {
    "name": "ala E",
    "center_px": [
-    1747.7,
-    560.8
+    1746.4,
+    558.7
    ],
-   "w_m": 14,
+   "w_m": 11,
    "d_m": 8,
-   "rot_deg": -55,
+   "rot_deg": 35,
    "ridge_bearing_deg": 125,
    "ridge_dir": "caballete a lo largo de w, rumbo SE-NO (125 deg desde el N, eje sin sentido)",
    "note": "",
@@ -103,10 +103,10 @@
   {
    "name": "ala S",
    "center_px": [
-    1701.7,
-    598.5
+    1705.9,
+    601
    ],
-   "w_m": 14,
+   "w_m": 10,
    "d_m": 7.5,
    "rot_deg": 35,
    "ridge_bearing_deg": 125,
@@ -118,12 +118,12 @@
   {
    "name": "ala O",
    "center_px": [
-    1664.7,
-    551.5
+    1672.3,
+    547
    ],
-   "w_m": 14,
+   "w_m": 12,
    "d_m": 7.5,
-   "rot_deg": -55,
+   "rot_deg": 35,
    "ridge_bearing_deg": 125,
    "ridge_dir": "caballete a lo largo de w, rumbo SE-NO (125 deg desde el N, eje sin sentido)",
    "note": "",
@@ -501,7 +501,7 @@
   "method": "rectángulos rotados dibujados sobre bosque.png (library/aerial/casas-overlay.png, no versionado) y ajustados a ojo con zoom 4x",
   "tolerance_m": 1,
   "note": "rot_deg medido en px con y hacia abajo: eje w = (cos rot, sin rot); el caballete corre a lo largo de w",
-  "shared_walls": "alas reajustadas (scripts/fit-modules.mjs) en molinete de 21.5 m de lado: casas contiguas comparten muro y techo, pasillo de 3 m; medidas originales desplazadas <= unos metros"
+  "shared_walls": "medidas (w_m, d_m, rot_deg) = las de la cenital, sin agrandar; solo se trasladaron las alas (scripts/snap-modules.mjs) para que las vecinas se toquen; el patio es el que da la geometria real"
  },
  "photo_evidence": [
   "S3: dos tonos (naranja #e08a2a y crema #e8c080); frontones 35-40°; muro norte ciego ~5 m (E05-S); caños sobre el techo NO modelados (pregunta pendiente)"
@@ -518,10 +518,10 @@
  "passage": {
   "side": "E",
   "between": [
-   "ala N",
-   "ala E"
+   "ala E",
+   "ala S"
   ],
-  "width_m": 3,
+  "width_m": 3.1,
   "confirmed": true
  }
 }

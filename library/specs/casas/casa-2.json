@@ -67,10 +67,10 @@
   {
    "name": "ala NE",
    "center_px": [
-    1474.8,
-    512.1
+    1473.3,
+    517.4
    ],
-   "w_m": 11.8,
+   "w_m": 7.9,
    "d_m": 6.8,
    "rot_deg": 63,
    "ridge_bearing_deg": 153,
@@ -82,10 +82,10 @@
   {
    "name": "ala E",
    "center_px": [
-    1485.7,
-    562.8
+    1484,
+    556.5
    ],
-   "w_m": 11.8,
+   "w_m": 10.5,
    "d_m": 7,
    "rot_deg": -27,
    "ridge_bearing_deg": 63,
@@ -97,8 +97,8 @@
   {
    "name": "ala S",
    "center_px": [
-    1439.2,
-    582
+    1441.4,
+    575.5
    ],
    "w_m": 8.5,
    "d_m": 7,
@@ -112,8 +112,8 @@
   {
    "name": "ala O",
    "center_px": [
-    1424.7,
-    524.2
+    1420.3,
+    523.6
    ],
    "w_m": 12,
    "d_m": 7.3,
@@ -505,7 +505,7 @@
   "method": "rectángulos rotados dibujados sobre bosque.png (library/aerial/casas-overlay.png, no versionado) y ajustados a ojo con zoom 4x",
   "tolerance_m": 1,
   "note": "rot_deg medido en px con y hacia abajo: eje w = (cos rot, sin rot); el caballete corre a lo largo de w",
-  "shared_walls": "alas reajustadas (scripts/fit-modules.mjs) en molinete de 18.8 m de lado: casas contiguas comparten muro y techo, pasillo de 3 m; medidas originales desplazadas <= unos metros"
+  "shared_walls": "medidas (w_m, d_m, rot_deg) = las de la cenital, sin agrandar; solo se trasladaron las alas (scripts/snap-modules.mjs) para que las vecinas se toquen; el patio es el que da la geometria real"
  },
  "photo_evidence": [
   "S1: chapa galvanizada gris claro; muro oeste ciego de ~5,5 m con cubierta de una agua (E02-E); zócalo más gris (sin aplicar)"
@@ -525,7 +525,7 @@
    "ala S",
    "ala O"
   ],
-  "width_m": 3,
+  "width_m": 2.6,
   "confirmed": true
  }
 }

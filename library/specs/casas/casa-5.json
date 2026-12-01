@@ -42,10 +42,10 @@
   {
    "name": "ala N",
    "center_px": [
-    1784.4,
-    980.7
+    1812.4,
+    985.8
    ],
-   "w_m": 15,
+   "w_m": 9,
    "d_m": 7,
    "rot_deg": -20,
    "ridge_bearing_deg": 70,
@@ -57,10 +57,10 @@
   {
    "name": "ala E",
    "center_px": [
-    1850.2,
-    982.3
+    1864.4,
+    997.3
    ],
-   "w_m": 16,
+   "w_m": 12,
    "d_m": 8,
    "rot_deg": 70,
    "ridge_bearing_deg": 160,
@@ -72,10 +72,10 @@
   {
    "name": "ala S",
    "center_px": [
-    1856.1,
-    1045.4
+    1831.7,
+    1046.3
    ],
-   "w_m": 14,
+   "w_m": 10,
    "d_m": 7,
    "rot_deg": -20,
    "ridge_bearing_deg": 70,
@@ -87,12 +87,12 @@
   {
    "name": "ala O",
    "center_px": [
-    1790.3,
-    1043.8
+    1767.5,
+    1024.6
    ],
-   "w_m": 16,
+   "w_m": 12,
    "d_m": 9,
-   "rot_deg": 70,
+   "rot_deg": -20,
    "ridge_bearing_deg": 70,
    "ridge_dir": "caballete a lo largo de w, rumbo ENE-OSO (70 deg desde el N, eje sin sentido)",
    "note": "",
@@ -470,7 +470,7 @@
   "method": "rectángulos rotados dibujados sobre bosque.png (library/aerial/casas-overlay.png, no versionado) y ajustados a ojo con zoom 4x",
   "tolerance_m": 2.5,
   "note": "rot_deg medido en px con y hacia abajo: eje w = (cos rot, sin rot); el caballete corre a lo largo de w",
-  "shared_walls": "alas reajustadas (scripts/fit-modules.mjs) en molinete de 23.0 m de lado: casas contiguas comparten muro y techo, pasillo de 0 m; medidas originales desplazadas <= unos metros"
+  "shared_walls": "medidas (w_m, d_m, rot_deg) = las de la cenital, sin agrandar; solo se trasladaron las alas (scripts/snap-modules.mjs) para que las vecinas se toquen; el patio es el que da la geometria real"
  },
  "photo_evidence": [
   "S5: verde medio #3a8450 visto a ~28 m (tentativo)"
