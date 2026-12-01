@@ -14,11 +14,7 @@
   "common": "Espino de flor roja",
   "scientific": "Crataegus laevigata 'Paul's Scarlet' (o C. x media)",
   "confidence": 0.5,
-  "alternatives": [
-   "Prunus cerasifera 'Pissardii' (ciruelo de hoja roja; follaje, no flores)",
-   "Malus (manzano de flor)",
-   "Prunus (cerezo ornamental)"
-  ],
+  "alternatives": [],
   "distinguishing_features": [
    "copa globosa densa con manchas rojo-carmín (flores dobles) sobre hojas verdes",
    "porte bajo y ramificado desde abajo",
@@ -93,5 +89,8 @@
   "triangle_budget": 500,
   "variations": 2
  },
- "status": "tentative"
+ "status": "tentative",
+ "user_facts": [
+  "Usuario: no es cerezo ni manzano; especie sin identificar."
+ ]
 }

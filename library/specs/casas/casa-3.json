@@ -4,7 +4,7 @@
  "name": "Casa 3",
  "status": "tentative",
  "confidence": 0.35,
- "module": "sin asignar",
+ "module": "S3 naranja claro",
  "sources": [
   {
    "photo": "aerial-005-cenital-alternativa",
@@ -98,8 +98,7 @@
   "material": "revoque grueso (por analogía con mi casa y foto-007)",
   "color_hex": [
    "#f2b36b",
-   "#e0a060",
-   "#d49050"
+   "#e0924a"
   ],
   "texture": "naranja rugoso, revoque grueso; zócalo de piedra con juntas claras (foto-004)"
  },
@@ -227,5 +226,10 @@
   ],
   "triangle_budget": 3000,
   "variations": 1
- }
+ },
+ "houses_in_module": 4,
+ "user_facts": [
+  "Usuario: casa 3 es naranja claro (S3)."
+ ],
+ "module_confirmed_by_user": true
 }

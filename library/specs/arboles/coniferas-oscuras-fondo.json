@@ -101,5 +101,8 @@
   "triangle_budget": 400,
   "variations": 4
  },
- "status": "tentative"
+ "status": "tentative",
+ "user_facts": [
+  "Usuario: cree que son pinos."
+ ]
 }

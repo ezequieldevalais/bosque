@@ -86,5 +86,16 @@
   "triangle_budget": 60,
   "variations": 1
  },
- "status": "tentative"
+ "status": "tentative",
+ "user_facts": [
+  "Usuario: todos iguales, separación aprox. 5 m."
+ ],
+ "spacing_m": {
+  "value": 5,
+  "range": [
+   4,
+   6
+  ],
+  "how": "usuario"
+ }
 }

@@ -285,5 +285,10 @@
   ],
   "triangle_budget": 3000,
   "variations": 1
- }
+ },
+ "houses_in_module": 4,
+ "user_facts": [
+  "Usuario: el módulo amarillo tiene 4 casas (los 4 'alas' del molinete son las 4 casas); sin medidas."
+ ],
+ "module_confirmed_by_user": true
 }

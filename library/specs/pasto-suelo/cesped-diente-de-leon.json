@@ -108,5 +108,9 @@
   "triangle_budget": 100,
   "variations": 2
  },
- "status": "tentative"
+ "status": "tentative",
+ "user_facts": [
+  "Usuario: estación de referencia = primavera (verde)."
+ ],
+ "season": "primavera"
 }

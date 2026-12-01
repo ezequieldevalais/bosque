@@ -4,7 +4,7 @@
  "name": "Casa 1",
  "status": "tentative",
  "confidence": 0.3,
- "module": "sin asignar",
+ "module": "S2 rojo oscuro",
  "sources": [
   {
    "photo": "aerial-005-cenital-alternativa",
@@ -223,5 +223,10 @@
   ],
   "triangle_budget": 3000,
   "variations": 1
- }
+ },
+ "houses_in_module": 4,
+ "user_facts": [
+  "Usuario: casa 1 es roja (S2). Cada marcador del mapa es un módulo de 4 casas."
+ ],
+ "module_confirmed_by_user": true
 }

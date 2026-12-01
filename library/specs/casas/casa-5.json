@@ -4,7 +4,7 @@
  "name": "Casa 5",
  "status": "tentative",
  "confidence": 0.2,
- "module": "sin asignar",
+ "module": "S5 verde oscuro (tentativo)",
  "sources": [
   {
    "photo": "aerial-005-cenital-alternativa",
@@ -92,7 +92,8 @@
  "walls": {
   "material": "revoque grueso (por analogía con mi casa y foto-007)",
   "color_hex": [
-   "#cfc6b5"
+   "#1f4a2b",
+   "#2f6a45"
   ],
   "texture": "desconocida"
  },
@@ -222,5 +223,9 @@
   ],
   "triangle_budget": 3000,
   "variations": 1
- }
+ },
+ "houses_in_module": 4,
+ "user_facts": [
+  "Usuario cree que casa 5 es verde (por satelital); sin confirmar."
+ ]
 }

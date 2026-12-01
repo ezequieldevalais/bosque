@@ -24,8 +24,7 @@
   "placement: desconocido con certeza"
  ],
  "placement": {
-  "area_ref": "casa-2",
-  "note": "probable es casa 2; desconocido"
+  "area_ref": "casa-2"
  },
  "wings": [
   {
@@ -168,5 +167,7 @@
   ],
   "triangle_budget": 3000,
   "variations": 1
- }
+ },
+ "same_as": "casa-2",
+ "module_confirmed_by_user": true
 }

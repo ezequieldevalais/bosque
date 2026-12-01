@@ -182,5 +182,8 @@
   "triangle_budget": 1200,
   "variations": 3
  },
- "status": "tentative"
+ "status": "tentative",
+ "user_facts": [
+  "Usuario: posiblemente Picea pungens."
+ ]
 }

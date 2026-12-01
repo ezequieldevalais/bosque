@@ -103,5 +103,8 @@
   "triangle_budget": 300,
   "variations": 1
  },
- "status": "tentative"
+ "status": "tentative",
+ "user_facts": [
+  "Usuario: Campichuelo es de ripio."
+ ]
 }

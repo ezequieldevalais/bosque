@@ -92,7 +92,8 @@
  "walls": {
   "material": "desconocido",
   "color_hex": [
-   "#d9c9a8"
+   "#7a1f1f",
+   "#8a2a26"
   ],
   "texture": "desconocida"
  },
@@ -141,5 +142,8 @@
   ],
   "triangle_budget": 3000,
   "variations": 1
- }
+ },
+ "user_facts": [
+  "Usuario: paredes rojas igual que las otras rojas."
+ ]
 }

@@ -2,7 +2,8 @@
  "modules": {
   "S1": {
    "color": "verde",
-   "hex": "#4f9a4a"
+   "hex": "#4f9a4a",
+   "casas": "casa 2"
   },
   "S2": {
    "color": "rojo oscuro",
@@ -34,7 +35,7 @@
  "houses": [
   {
    "name": "casa 1",
-   "module": "sin asignar",
+   "module": "S2 rojo oscuro",
    "px": [
     1572,
     416
@@ -44,12 +45,12 @@
    "rot": 25,
    "wallH": 4.5,
    "roofH": 4,
-   "wall": "#cfc6b5",
+   "wall": "#7a1f1f",
    "roof": "#2f3a52"
   },
   {
    "name": "casa 2",
-   "module": "sin asignar",
+   "module": "S1 verde",
    "px": [
     1446,
     527
@@ -59,12 +60,12 @@
    "rot": 25,
    "wallH": 4.5,
    "roofH": 4,
-   "wall": "#cfc6b5",
+   "wall": "#3f8a52",
    "roof": "#2f3a52"
   },
   {
    "name": "casa 3",
-   "module": "sin asignar",
+   "module": "S3 naranja claro",
    "px": [
     1703,
     546
@@ -74,7 +75,7 @@
    "rot": 25,
    "wallH": 4.5,
    "roofH": 4,
-   "wall": "#cfc6b5",
+   "wall": "#f2b36b",
    "roof": "#2f3a52"
   },
   {
@@ -94,7 +95,7 @@
   },
   {
    "name": "casa 5",
-   "module": "sin asignar",
+   "module": "S5 verde oscuro?",
    "px": [
     1815,
     1010
@@ -104,12 +105,12 @@
    "rot": 25,
    "wallH": 5,
    "roofH": 5,
-   "wall": "#cfc6b5",
+   "wall": "#1f4a2b",
    "roof": "#2f3a52"
   },
   {
    "name": "casa 6",
-   "module": "sin asignar",
+   "module": "S6 (¿rojo?)",
    "px": [
     1984,
     1099
@@ -119,12 +120,12 @@
    "rot": 25,
    "wallH": 5,
    "roofH": 5,
-   "wall": "#cfc6b5",
+   "wall": "#8a2a26",
    "roof": "#3a2f2b"
   },
   {
    "name": "casa de tejas",
-   "module": "",
+   "module": "7º módulo",
    "px": [
     1151,
     963
@@ -134,7 +135,7 @@
    "rot": 30,
    "wallH": 4.5,
    "roofH": 5,
-   "wall": "#d9c9a8",
+   "wall": "#7a1f1f",
    "roof": "#8a5a3c"
   },
   {

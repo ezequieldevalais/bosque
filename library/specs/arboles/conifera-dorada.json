@@ -11,8 +11,8 @@
   }
  ],
  "species": {
-  "common": "Tuya/ciprés dorado",
-  "scientific": "Thuja occidentalis 'Aurea' o Chamaecyparis sp.",
+  "common": "Ciprés limón (probable)",
+  "scientific": "Cupressus macrocarpa 'Goldcrest' (probable)",
   "confidence": 0.35,
   "alternatives": [
    "Platycladus orientalis 'Aurea'",
@@ -92,5 +92,8 @@
   "triangle_budget": 300,
   "variations": 3
  },
- "status": "tentative"
+ "status": "tentative",
+ "user_facts": [
+  "Usuario: recuerda que el nombre incluye 'limón' (probable ciprés limón, Cupressus macrocarpa 'Goldcrest'); son los cercanos al módulo verde (S1)."
+ ]
 }

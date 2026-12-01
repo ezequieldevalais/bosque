@@ -131,5 +131,8 @@
   "triangle_budget": 50,
   "variations": 2
  },
- "status": "tentative"
+ "status": "tentative",
+ "user_facts": [
+  "Usuario: estación de referencia = primavera; revisar si el tostado de la cenital (verano) aplica."
+ ]
 }

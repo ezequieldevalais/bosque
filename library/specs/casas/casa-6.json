@@ -4,7 +4,7 @@
  "name": "Casa 6",
  "status": "tentative",
  "confidence": 0.25,
- "module": "sin asignar",
+ "module": "S6 (tentativo: el usuario cree rojo por satelital; antes recordaba azul)",
  "sources": [
   {
    "photo": "aerial-005-cenital-alternativa",
@@ -92,6 +92,7 @@
  "walls": {
   "material": "revoque grueso (por analogía con mi casa y foto-007)",
   "color_hex": [
+   "#8a2a26",
    "#7a1f1f"
   ],
   "texture": "desconocida"
@@ -220,5 +221,9 @@
   ],
   "triangle_budget": 3000,
   "variations": 1
- }
+ },
+ "houses_in_module": 4,
+ "user_facts": [
+  "Usuario cree que casa 6 es roja; sin confirmar. Registrado antes como S6 azul."
+ ]
 }

@@ -4,7 +4,7 @@
  "name": "Casa 2",
  "status": "tentative",
  "confidence": 0.4,
- "module": "sin asignar",
+ "module": "S1 verde",
  "sources": [
   {
    "photo": "aerial-005-cenital-alternativa",
@@ -97,9 +97,9 @@
  "walls": {
   "material": "revoque grueso (por analogía con mi casa y foto-007)",
   "color_hex": [
-   "#4f9a4a",
-   "#2f6a3a",
-   "#3d7a45"
+   "#3f8a52",
+   "#4a8a58",
+   "#2f6a45"
   ],
   "texture": "foto-007: revoque verde liso-rugoso, mate"
  },
@@ -229,5 +229,10 @@
   ],
   "triangle_budget": 3000,
   "variations": 1
- }
+ },
+ "houses_in_module": 4,
+ "user_facts": [
+  "Usuario: casa 2 es verde (S1); es la casa verde de foto-007."
+ ],
+ "module_confirmed_by_user": true
 }
