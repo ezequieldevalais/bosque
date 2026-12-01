@@ -9,7 +9,7 @@ type Round = { x: number; z: number; r: number };
 
 const mulberry32 = (a: number) => () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
-function inQuad(q: [number, number][], [x, y]: [number, number]): boolean {
+export function inQuad(q: [number, number][], [x, y]: [number, number]): boolean {
   let inside = false;
   for (let i = 0, j = q.length - 1; i < q.length; j = i++)
     if ((q[i][1] > y) !== (q[j][1] > y) && x < ((q[j][0] - q[i][0]) * (y - q[i][1])) / (q[j][1] - q[i][1]) + q[i][0]) inside = !inside;

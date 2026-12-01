@@ -1,0 +1,50 @@
+import { Color, DynamicDrawUsage, IcosahedronGeometry, InstancedMesh, Matrix4, MeshLambertMaterial, Quaternion, Vector3, Euler, type BufferGeometry } from 'three';
+import type { Calibration } from '../geo';
+import { asLines, runs } from './polyline';
+import { mulberry32, num } from './specs';
+
+export type Stone = { x: number; z: number; sx: number; sy: number; sz: number; ry: number; sink: number; color: string };
+
+/** Stones along both sides of the road polyline(s). Sizes: triangular around `typical` between min and max (cm in the spec). */
+export function placeStones(spec: any, road: any, c: Calibration, seed = 11): Stone[] {
+  const rnd = mulberry32(seed), out: Stone[] = [];
+  const mn = num(spec.size_cm?.min, 15) / 100, ty = num(spec.size_cm?.typical, 35) / 100, mx = num(spec.size_cm?.max, 55) / 100;
+  const gap = num(spec.spacing_m, 0.1), embed = num(spec.embed_depth, 0.5), cols: string[] = spec.colors_hex ?? ['#9d9d99'];
+  const off = num(road.width_m, 4.5) / 2 + 0.25;
+  const size = () => { const u = rnd(); return u < (ty - mn) / (mx - mn) ? mn + Math.sqrt(u * (mx - mn) * (ty - mn)) : mx - Math.sqrt((1 - u) * (mx - mn) * (mx - ty)); };
+  for (const line of asLines(road.placement.polyline_px)) for (const run of runs(c, line, 0.05)) for (const side of [1, -1]) {
+    let d = 0, next = 0;
+    for (const p of run) {
+      d += 0.05;
+      if (d < next) continue;
+      const s = size(); next = d + s + gap * rnd() * 2 + (rnd() < 0.08 ? 0.3 : 0); // occasional gaps
+      const o = off + (rnd() - 0.5) * 0.2;
+      out.push({ x: p.x + p.tz * side * o, z: p.z - p.tx * side * o, sx: s * 1.3, sy: s * (0.5 + rnd() * 0.15), sz: s * (0.75 + rnd() * 0.25), ry: Math.atan2(-p.tz, p.tx) + (rnd() - 0.5) * 0.5, sink: embed, color: cols[Math.floor(rnd() * cols.length)] });
+    }
+  }
+  return out;
+}
+
+function stoneGeometry(): BufferGeometry {
+  const g = new IcosahedronGeometry(0.5, 1), p = g.getAttribute('position');
+  for (let i = 0; i < p.count; i++) { // shared vertices move together (hash by position)
+    const v = Math.sin(p.getX(i) * 91.3 + p.getY(i) * 37.1 + p.getZ(i) * 53.7) * 4375.5;
+    const k = 0.85 + 0.3 * (v - Math.floor(v));
+    p.setXYZ(i, p.getX(i) * k, p.getY(i) * k, p.getZ(i) * k);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+
+export function buildStones(stones: Stone[], ground: (x: number, z: number) => number): InstancedMesh {
+  const im = new InstancedMesh(stoneGeometry(), new MeshLambertMaterial(), stones.length), m = new Matrix4(), q = new Quaternion();
+  stones.forEach((s, i) => {
+    q.setFromEuler(new Euler(0, s.ry, 0));
+    m.compose(new Vector3(s.x, ground(s.x, s.z) + s.sy * (0.5 - s.sink), s.z), q, new Vector3(s.sx, s.sy, s.sz));
+    im.setMatrixAt(i, m);
+    im.setColorAt(i, new Color(s.color));
+  });
+  im.name = 'piedras-borde';
+  im.instanceMatrix.setUsage(DynamicDrawUsage);
+  return im;
+}
