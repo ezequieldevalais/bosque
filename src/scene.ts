@@ -6,6 +6,7 @@ import { pushOut, type Box, type House } from './houses';
 import { buildHouse, wingsOf } from './elements/house';
 import { specsOf } from './elements/specs';
 import { buildGrass } from './elements/grass';
+import { buildPoles } from './elements/furniture';
 import { buildRoad } from './elements/road';
 import { buildStones, placeStones } from './elements/stones';
 import { sampleDem, type Dem } from './dem';
@@ -41,6 +42,8 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   const camino = specsOf('camino-terreno')['camino-interno-ripio'];
   const piedras = specsOf('piedras-borde')['canto-rodado-camino-interno'];
   if (camino && piedras) scene.add(buildStones(placeStones(piedras, camino, c), ground));
+  const poste = specsOf('mobiliario')['poste-baliza-luz'];
+  if (poste && camino) scene.add(buildPoles(poste, camino, c, ground));
   const colliders: Box[] = casas.flatMap((s) => wingsOf(s, c));
 
   // labels (toggle with L): "módulo · casa"
