@@ -1,6 +1,9 @@
 import { localToPx, pxToLocal, type Calibration } from './geo';
 
-export type Tree = { x: number; z: number; h: number };
+export type Tree = { x: number; z: number; h: number; sp: string };
+/** species id -> [min, max] height in m (from specs); neutral fallback when missing */
+export type Sizes = Record<string, [number, number]>;
+const AZUL = 'abeto-azul-ejemplar', OSCURA = 'coniferas-oscuras-fondo', CADUC = 'arbol-caducifolio-grande';
 export type Img = { data: Uint8ClampedArray; width: number; height: number };
 type Round = { x: number; z: number; r: number };
 
@@ -14,7 +17,7 @@ function inQuad(q: [number, number][], [x, y]: [number, number]): boolean {
 }
 
 /** Trees where the imagery is dark green (forest); bluish canopy = tall planted firs. step = grid cell in meters. */
-export function scatterTrees(c: Calibration, img: Img, avoid: Round[], seed = 1, step = 4): Tree[] {
+export function scatterTrees(c: Calibration, img: Img, avoid: Round[], seed = 1, step = 4, sizes: Sizes = {}): Tree[] {
   const rnd = mulberry32(seed), out: Tree[] = [];
   const loc = c.cornersPx.map((p) => pxToLocal(c, p));
   const [x0, x1] = [Math.min(...loc.map((p) => p[0])), Math.max(...loc.map((p) => p[0]))];
@@ -29,7 +32,10 @@ export function scatterTrees(c: Calibration, img: Img, avoid: Round[], seed = 1,
     const p = g >= r * 0.95 && lum < 110 ? 0.95 : g >= r && lum < 150 ? 0.4 : 0;
     if (rnd() > p) continue;
     if (avoid.some((a) => Math.hypot(a.x - tx, a.z - tz) < a.r)) continue;
-    out.push({ x: tx, z: tz, h: b > r + 5 ? 16 + rnd() * 6 : 8 + rnd() * 8 });
+    // mix from bosque-denso: bluish = blue fir; dark = mostly dark conifer; lighter = deciduous
+    const sp = b > r + 5 ? AZUL : lum < 110 ? (rnd() < 0.55 ? OSCURA : CADUC) : CADUC;
+    const [lo, hi] = sizes[sp] ?? [6, 12];
+    out.push({ x: tx, z: tz, h: lo + rnd() * (hi - lo), sp });
   }
   return out;
 }

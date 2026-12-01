@@ -1,4 +1,4 @@
-import { ArrowHelper, BufferGeometry, CanvasTexture, Sprite, SpriteMaterial, Color, ConeGeometry, CylinderGeometry, DirectionalLight, GridHelper, HemisphereLight, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, OrthographicCamera, PerspectiveCamera, Scene, SRGBColorSpace, TextureLoader, Vector3, WebGLRenderer } from 'three';
+import { ArrowHelper, CanvasTexture, Sprite, SpriteMaterial, Color, DirectionalLight, GridHelper, HemisphereLight, Mesh, MeshBasicMaterial, OrthographicCamera, PerspectiveCamera, Scene, SRGBColorSpace, TextureLoader, Vector3, WebGLRenderer } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { PointerLockControls } from 'three/examples/jsm/controls/PointerLockControls.js';
 import { buildParcelGeometry } from './parcel';
@@ -7,11 +7,11 @@ import { buildHouse, wingsOf } from './elements/house';
 import { specsOf } from './elements/specs';
 import { sampleDem, type Dem } from './dem';
 import { latLngToLocal, type Calibration } from './geo';
-import type { Tree } from './trees';
+import { buildTrees, type PlacedTree } from './elements/tree';
 
 const EYE = 1.7;
 
-export function startScene(container: HTMLElement, c: Calibration, dem: Dem | undefined, textureUrl: string, houses: House[], trees: Tree[]): void {
+export function startScene(container: HTMLElement, c: Calibration, dem: Dem | undefined, textureUrl: string, houses: House[], trees: PlacedTree[]): void {
   const ground = (x: number, z: number) => (dem ? sampleDem(dem, x, z) : 0);
   const renderer = new WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -49,18 +49,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
     return sp;
   });
 
-  // trees: one instanced trunk + one instanced crown (unit tree is 1 m tall, scaled to tree.h)
-  const trunkG: BufferGeometry = new CylinderGeometry(0.03, 0.04, 0.3, 6).translate(0, 0.15, 0);
-  const crownG: BufferGeometry = new ConeGeometry(0.2, 0.85, 8).translate(0, 0.575, 0);
-  const trunks = new InstancedMesh(trunkG, new MeshLambertMaterial({ color: 0x4a3626 }), trees.length);
-  const crowns = new InstancedMesh(crownG, new MeshLambertMaterial({ color: 0x2f5a3a }), trees.length);
-  const m = new Matrix4();
-  trees.forEach((t, i) => {
-    m.makeScale(t.h, t.h, t.h).setPosition(t.x, ground(t.x, t.z), t.z);
-    trunks.setMatrixAt(i, m);
-    crowns.setMatrixAt(i, m);
-  });
-  scene.add(trunks, crowns);
+  scene.add(buildTrees(trees, specsOf('arboles') && { ...specsOf('arboles'), ...specsOf('arbustos-plantas') }, ground));
 
   geo.computeBoundingBox();
   const bb = geo.boundingBox!;

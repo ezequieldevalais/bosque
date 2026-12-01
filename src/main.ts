@@ -1,6 +1,9 @@
 import { startScene } from './scene';
 import { placeHouses, type HouseSpec } from './houses';
 import { scatterTrees } from './trees';
+import { rowTrees, type PlacedTree } from './elements/tree';
+import { specsOf, num } from './elements/specs';
+import { pxToLocal } from './geo';
 import type { Calibration } from './geo';
 import type { Dem } from './dem';
 
@@ -16,6 +19,33 @@ const cv = new OffscreenCanvas(bmp.width, bmp.height);
 const ctx = cv.getContext('2d')!;
 ctx.drawImage(bmp, 0, 0);
 const img = ctx.getImageData(0, 0, bmp.width, bmp.height);
-const trees = scatterTrees(cal, img, houses.map((h) => ({ x: h.x, z: h.z, r: Math.max(h.w, h.d) / 2 + 3 })));
+const A = specsOf('arboles'), S = specsOf('arbustos-plantas'), casas = specsOf('casas'), road = specsOf('camino-terreno')['camino-interno-ripio'];
+const H = (id: string) => num((A[id] ?? S[id])?.dimensions?.height_m, 6);
+const sizes = Object.fromEntries(Object.entries({ ...A, ...S }).map(([id, s]: [string, any]) => [id, (s.dimensions?.height_m?.range ?? [H(id) * 0.8, H(id) * 1.2]) as [number, number]]));
+
+// planted features first, so the scatter can keep clear of them
+const hil = A['abeto-azul-hileras'];
+const planted: PlacedTree[] = rowTrees(cal, hil.placement.polyline_px, num(hil.spacing_m ?? hil.dimensions.spacing_m, 3.5), num(hil.dimensions.rows, 2), 4, { id: 'abeto-azul-ejemplar', h: num(hil.dimensions.height_m, 9) });
+let seed = 3; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const near = (id: string, n: number, spread: number, at?: [number, number]) => {
+  const px = at ?? A[id]?.placement?.px ?? S[id]?.placement?.px; if (!px) return;
+  const [x, z] = pxToLocal(cal, px);
+  for (let i = 0; i < n; i++) planted.push({ x: x + (rnd() - 0.5) * spread, z: z + (rnd() - 0.5) * spread, h: H(id) * (0.85 + rnd() * 0.3), sp: id });
+};
+near('conifera-dorada', 3, 6); near('arbol-caducifolio-grande', 1, 0); near('espino-rojo', 1, 0); near('retama-amarilla', 3, 4);
+// no px in spec: birches by the S4 front wing, round shrubs by S1/S3 (estimate: offsets from the first wing)
+const w0 = (id: string) => casas[id]?.wings?.[0]?.center_px as [number, number] | undefined;
+if (w0('mi-casa')) near('abedul-joven', 2, 3, [w0('mi-casa')![0] - 25, w0('mi-casa')![1] + 25]);
+for (const id of ['casa-2', 'casa-3']) if (w0(id)) near('arbusto-redondo-verde', 3, 4, [w0(id)![0] + 20, w0(id)![1] + 20]);
+
+const roadPts = ((road?.placement?.polyline_px ?? []) as [number, number][]).map((p) => pxToLocal(cal, p));
+const roadSamples: { x: number; z: number; r: number }[] = [];
+const roadW = num(road?.width_m, 4.5) / 2 + 3;
+for (let i = 0; i + 1 < roadPts.length; i++) {
+  const [a, b] = [roadPts[i], roadPts[i + 1]], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3);
+  for (let k = 0; k <= n; k++) roadSamples.push({ x: a[0] + ((b[0] - a[0]) * k) / n, z: a[1] + ((b[1] - a[1]) * k) / n, r: roadW });
+}
+const avoid = [...houses.map((h) => ({ x: h.x, z: h.z, r: Math.max(h.w, h.d) / 2 + 3 })), ...roadSamples, ...planted.map((t) => ({ x: t.x, z: t.z, r: 2.5 }))];
+const trees = [...planted, ...scatterTrees(cal, img, avoid, 1, 4, sizes)];
 
 startScene(document.getElementById('app')!, cal, dem, base + cal.image, houses, trees);
