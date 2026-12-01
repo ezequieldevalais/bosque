@@ -8,6 +8,7 @@ import { specsOf, num } from './specs';
 import { pxToLocal, type Calibration } from '../geo';
 import { clearPlants, roadAxes, type Plant, type Report } from './clearance';
 import type { House } from '../houses';
+import { assignIds } from '../builder/ids';
 
 /** Every plant of the scene (planted by spec + scattered forest) through ONE filter against the road network (role margins) and the footprints. Points / clumps are relocated, rows and scattered trees are skipped where they cross a road; hedges (cypress rings, live hedge of the entrance street) are never moved and only need to be off the ribbon. */
 export function plantAll(cal: Calibration, img: Img, houses: House[]): { trees: PlacedTree[]; report: Record<string, Report> } {
@@ -72,6 +73,6 @@ const P = clearPlants(planted, axes, feet, { move: true }), R = clearPlants(rows
 const avoid = [...lawnAvoid, ...houses.map((h) => ({ x: h.x, z: h.z, r: Math.max(h.w, h.d) / 2 + 3 })), ...roadSamplesAll, ...[...P.plants, ...R.plants, ...Hd.plants].map((t) => ({ x: t.x, z: t.z, r: 2.5 }))];
 const built = obstacles(cal); // user constructions + galpon + casa de tejas: no tree within 2.5 m
 const S0 = scatterTrees(cal, img, avoid, 1, 4, sizes).filter((t) => clearOf(built, t.x, t.z, 2.5)), Sc = clearPlants(S0, axes, feet, { move: false });
-return { trees: [...P.plants, ...R.plants, ...Hd.plants.filter((t) => clearOf(built, t.x, t.z, 2.5)), ...Sc.plants], report: { planted: P.report, rows: R.report, hedges: Hd.report, scattered: Sc.report } };
+return { trees: assignIds([...P.plants, ...R.plants, ...Hd.plants.filter((t) => clearOf(built, t.x, t.z, 2.5)), ...Sc.plants]), report: { planted: P.report, rows: R.report, hedges: Hd.report, scattered: Sc.report } };
 }
 

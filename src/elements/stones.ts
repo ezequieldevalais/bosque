@@ -29,7 +29,7 @@ export function placeStones(spec: any, road: any, c: Calibration, seed = 11, avo
   return out;
 }
 
-function stoneGeometry(): BufferGeometry {
+export function stoneGeometry(): BufferGeometry {
   const g = new IcosahedronGeometry(0.5, 1), p = g.getAttribute('position');
   for (let i = 0; i < p.count; i++) { // shared vertices move together (hash by position)
     const v = Math.sin(p.getX(i) * 91.3 + p.getY(i) * 37.1 + p.getZ(i) * 53.7) * 4375.5;
@@ -51,4 +51,11 @@ export function buildStones(stones: Stone[], ground: (x: number, z: number) => n
   im.name = 'piedras-borde';
   im.instanceMatrix.setUsage(DynamicDrawUsage);
   return im;
+}
+
+/** A loose stone of `cm` (0 = triangular around the spec's typical size) with the same proportions / embed depth as the road-edge ones. */
+export function looseStone(spec: any, x: number, z: number, cm: number, seed: number): Stone {
+  const rnd = mulberry32(seed), mn = num(spec.size_cm?.min, 15), ty = num(spec.size_cm?.typical, 35), mx = num(spec.size_cm?.max, 55), cols: string[] = spec.colors_hex ?? ['#9d9d99'];
+  const u = rnd(), size = (cm || (u < (ty - mn) / (mx - mn) ? mn + Math.sqrt(u * (mx - mn) * (ty - mn)) : mx - Math.sqrt((1 - u) * (mx - mn) * (mx - ty)))) / 100;
+  return { x, z, sx: size * 1.3, sy: size * (0.5 + rnd() * 0.15), sz: size * (0.75 + rnd() * 0.25), ry: rnd() * Math.PI * 2, sink: 0.25, color: cols[Math.floor(rnd() * cols.length)] };
 }

@@ -40,3 +40,20 @@ it('LOD: near trees use the rich geometry, far ones the cheap solid', () => {
   const counts = g.children.map((m: any) => m.count);
   expect(counts).toEqual([1, 0, 1]);
 });
+
+it('edit api: stable ids, move / hide / add (capacity grows) / restore without rebuilding the forest', () => {
+  const spec = mk('abeto-azul-x', 'arboles', 9, 5);
+  const trees = [0, 1, 2, 3].map((i) => ({ x: i * 10, z: 0, h: 9, sp: 'abeto-azul-x' }));
+  const g = buildTrees(trees, { 'abeto-azul-x': spec }, () => 0, 1), api = g.userData.api, near = (n: number) => g.children.reduce((s: number, m: any) => s + m.count, 0) === n;
+  g.userData.update(new Vector3(0, 0, 0));
+  expect(api.get('abeto-azul-x:2')!.x).toBe(20);
+  const im = api.pickables()[0]; expect(api.pick(im, 0)).toBe('abeto-azul-x:0');
+  api.set('abeto-azul-x:2', { x: 25, k: 1.5 });
+  expect(api.get('abeto-azul-x:2')).toMatchObject({ x: 25, h: 13.5 });
+  api.setAlive('abeto-azul-x:1', false); expect(near(3)).toBe(true);
+  for (let i = 0; i < 80; i++) expect(api.add({ id: `add-${i}`, sp: 'abeto-azul-x', h: 9, x: i, z: 5, rot: 0, k: 1, seed: 1 })).toBe(true); // > 32 headroom
+  expect(near(83)).toBe(true);
+  api.remove('add-3'); expect(near(82)).toBe(true); expect(api.get('add-3')).toBeUndefined();
+  api.restore('abeto-azul-x:2'); api.restore('abeto-azul-x:1');
+  expect(api.get('abeto-azul-x:2')).toMatchObject({ x: 20, k: 1 }); expect(near(83)).toBe(true);
+});

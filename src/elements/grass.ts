@@ -31,7 +31,7 @@ export function lawnPoints(spec: any, c: Calibration, seed = 21, avoid: { x: num
   return out;
 }
 
-function tuftGeometry(h: number): BufferGeometry {
+export function tuftGeometry(h: number): BufferGeometry {
   const parts: BufferGeometry[] = [];
   for (let i = 0; i < 4; i++) {
     const a = (i / 4) * Math.PI, c = Math.cos(a), s = Math.sin(a), w = 0.025, lean = 0.04 * (i % 2 ? 1 : -1), hh = h * (0.7 + 0.1 * i);

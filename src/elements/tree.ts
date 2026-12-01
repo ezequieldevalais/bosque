@@ -1,9 +1,10 @@
-import { BufferGeometry, Color, ConeGeometry, CylinderGeometry, Float32BufferAttribute, Group, IcosahedronGeometry, InstancedMesh, Matrix4, MeshLambertMaterial, Quaternion, Vector3 } from 'three';
+import { BufferGeometry, Color, ConeGeometry, CylinderGeometry, Float32BufferAttribute, Group, IcosahedronGeometry, InstancedMesh, Matrix4, MeshLambertMaterial, Quaternion, Vector3, type Object3D } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { pxToLocal, type Calibration } from '../geo';
 import { mulberry32, num } from './specs';
+import { assignIds } from '../builder/ids';
 
-export type PlacedTree = { x: number; z: number; h: number; sp: string };
+export type PlacedTree = { x: number; z: number; h: number; sp: string; id?: string };
 export type Family = 'cone' | 'column' | 'blob' | 'shrub';
 
 export const familyOf = (spec: any): Family =>
@@ -108,47 +109,85 @@ export function rowTrees(c: Calibration, lines: [number, number][][], spacing: n
 const mat = new MeshLambertMaterial({ vertexColors: true });
 export const LOD_NEAR = 45, LOD_MID = 140; // m: full detail / reduced / single solid
 
-export type TreeLod = Group & { userData: { update: (cam: Vector3) => void } };
+type Grp = { sp: string; v: number; spec: any; meshes: InstancedMesh[]; entries: TreeEntry[]; slot: number[][]; cap: number; geos: BufferGeometry[] };
+/** One plant of the forest: stable id + the numbers the builder mode edits (position, yaw in rad, scale factor k over the generated height). */
+export type TreeEntry = { id: string; sp: string; x: number; z: number; h0: number; jit: number; rot: number; k: number; tone: number; alive: boolean; added: boolean; gr: Grp; m: Matrix4; base: { x: number; z: number; rot: number; k: number } };
+export type TreeInfo = { id: string; sp: string; x: number; z: number; h: number; rot: number; k: number; alive: boolean; added: boolean; base: { x: number; z: number; rot: number; k: number }; color: string };
+export type TreeApi = {
+  pickables(): InstancedMesh[];
+  pick(o: Object3D, instanceId: number): string | undefined;
+  get(id: string): TreeInfo | undefined;
+  set(id: string, p: { x?: number; z?: number; rot?: number; k?: number }): void;
+  setAlive(id: string, alive: boolean): void;
+  restore(id: string): void;
+  add(t: { id: string; sp: string; h: number; x: number; z: number; rot: number; k: number; seed: number }): boolean;
+  remove(id: string): void;
+  size(): number;
+};
+export type TreeLod = Group & { userData: { update: (cam: Vector3) => void; api: TreeApi } };
 
-/** Per (species, variant): 3 InstancedMeshes (near / mid / far geometry). Instances are redistributed by camera distance (update(cam), call every frame; it only re-sorts after the camera moved > 4 m). */
+/** Per (species, variant): 3 InstancedMeshes (near / mid / far geometry). Instances are redistributed by camera distance (update(cam), call every frame; it only re-sorts after the camera moved > 4 m). The `api` edits single plants (builder mode): only the group of the edited plant is re-sorted. */
 export function buildTrees(trees: PlacedTree[], specs: Record<string, any>, ground: (x: number, z: number) => number, variants = 3): TreeLod {
-  const g = new Group() as TreeLod, rnd = mulberry32(99);
-  const bySp = new Map<string, PlacedTree[]>();
-  for (const t of trees) if (specs[t.sp]) (bySp.get(t.sp) ?? bySp.set(t.sp, []).get(t.sp)!).push(t);
-  const m = new Matrix4(), q = new Quaternion(), up = new Vector3(0, 1, 0);
-  type Grp = { meshes: InstancedMesh[]; mats: Matrix4[]; cols: Color[]; pos: Vector3[] };
-  const groups: Grp[] = [];
-  for (const [id, list] of bySp) {
-    const spec = specs[id], H = num(spec.dimensions?.height_m, 6);
-    for (let v = 0; v < variants; v++) {
-      const mine = list.filter((_, i) => i % variants === v);
-      if (!mine.length) continue;
-      const gr: Grp = { meshes: [0, 1, 2].map((lv) => { const im = new InstancedMesh(treeGeometry(spec, v, lv), mat, mine.length); im.name = `${id}#${v}/L${lv}`; im.frustumCulled = false; im.count = 0; return im; }), mats: [], cols: [], pos: [] };
-      mine.forEach((t) => {
-        const s = t.h / H, sw = s * (0.9 + rnd() * 0.2), y = ground(t.x, t.z);
-        gr.mats.push(m.clone().compose(new Vector3(t.x, y, t.z), q.setFromAxisAngle(up, rnd() * 6.28), new Vector3(sw, s, sw)));
-        gr.cols.push(new Color().setScalar(0.85 + rnd() * 0.25));
-        gr.pos.push(new Vector3(t.x, y, t.z));
-      });
-      gr.meshes.forEach((im) => g.add(im));
-      groups.push(gr);
-    }
-  }
-  let last: Vector3 | undefined;
-  const update = (cam: Vector3) => {
-    if (last && last.distanceToSquared(cam) < 16) return;
-    last = cam.clone();
-    for (const gr of groups) {
-      const n = [0, 0, 0];
-      gr.pos.forEach((p, i) => {
-        const d = Math.hypot(p.x - cam.x, p.z - cam.z), lv = d < LOD_NEAR ? 0 : d < LOD_MID ? 1 : 2, im = gr.meshes[lv];
-        im.setMatrixAt(n[lv], gr.mats[i]); im.setColorAt(n[lv], gr.cols[i]); n[lv]++;
-      });
-      gr.meshes.forEach((im, lv) => { im.count = n[lv]; im.visible = n[lv] > 0; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; });
-    }
+  const g = new Group() as TreeLod, rnd = mulberry32(99), list = trees.every((t) => t.id) ? trees as (PlacedTree & { id: string })[] : assignIds(trees);
+  const bySp = new Map<string, (PlacedTree & { id: string })[]>(), groups = new Map<string, Grp>(), byId = new Map<string, TreeEntry>();
+  for (const t of list) if (specs[t.sp]) (bySp.get(t.sp) ?? bySp.set(t.sp, []).get(t.sp)!).push(t);
+  const up = new Vector3(0, 1, 0), q = new Quaternion(), col = new Color(), HOF = (sp: string) => num(specs[sp].dimensions?.height_m, 6);
+  const compose = (e: TreeEntry) => { const s = (e.h0 / HOF(e.sp)) * e.k, sw = s * e.jit; e.m.compose(new Vector3(e.x, ground(e.x, e.z), e.z), q.setFromAxisAngle(up, e.rot), new Vector3(sw, s, sw)); };
+  const mk = (gr: Grp) => {
+    gr.meshes.forEach((im) => { g.remove(im); im.dispose(); });
+    gr.meshes = [0, 1, 2].map((lv) => { const im = new InstancedMesh((gr.geos[lv] ??= treeGeometry(gr.spec, gr.v, lv)), mat, gr.cap); im.name = `${gr.sp}#${gr.v}/L${lv}`; im.frustumCulled = false; im.count = 0; im.userData = { gr, lv }; g.add(im); return im; });
   };
-  g.userData.update = update;
-  update(new Vector3(1e9, 0, 1e9)); // initial: everything far; the scene calls update with the real camera
+  const group = (sp: string, v: number, n: number): Grp => {
+    const key = `${sp}#${v}`; let gr = groups.get(key);
+    if (!gr) { gr = { sp, v, spec: specs[sp], meshes: [], entries: [], slot: [[], [], []], cap: n + 32, geos: [] }; groups.set(key, gr); mk(gr); }
+    return gr;
+  };
+  const entry = (gr: Grp, t: { id: string; x: number; z: number; h: number }, jit: number, rot: number, k: number, tone: number, added: boolean) => {
+    const e: TreeEntry = { id: t.id, sp: gr.sp, x: t.x, z: t.z, h0: t.h, jit, rot, k, tone, alive: true, added, gr, m: new Matrix4(), base: { x: t.x, z: t.z, rot, k } };
+    compose(e); gr.entries.push(e); byId.set(e.id, e); return e;
+  };
+  for (const [id, l] of bySp) for (let v = 0; v < variants; v++) {
+    const mine = l.filter((_, i) => i % variants === v);
+    if (!mine.length) continue;
+    const gr = group(id, v, mine.length);
+    mine.forEach((t) => { const jit = 0.9 + rnd() * 0.2, rot = rnd() * 6.28, tone = 0.85 + rnd() * 0.25; entry(gr, t, jit, rot, 1, tone, false); });
+  }
+  let cam = new Vector3(1e9, 0, 1e9), last: Vector3 | undefined;
+  const distribute = (gr: Grp) => {
+    const n = [0, 0, 0]; gr.slot = [[], [], []];
+    gr.entries.forEach((e, i) => {
+      if (!e.alive) return;
+      const d = Math.hypot(e.x - cam.x, e.z - cam.z), lv = d < LOD_NEAR ? 0 : d < LOD_MID ? 1 : 2, im = gr.meshes[lv];
+      im.setMatrixAt(n[lv], e.m); im.setColorAt(n[lv], col.setScalar(e.tone)); gr.slot[lv][n[lv]] = i; n[lv]++;
+    });
+    gr.meshes.forEach((im, lv) => { im.count = n[lv]; im.visible = n[lv] > 0; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; });
+  };
+  const update = (c: Vector3) => {
+    cam = c;
+    if (last && last.distanceToSquared(c) < 16) return;
+    last = c.clone();
+    groups.forEach(distribute);
+  };
+  const touch = (e: TreeEntry) => { compose(e); distribute(e.gr); };
+  const api: TreeApi = {
+    pickables: () => [...groups.values()].flatMap((gr) => gr.meshes.filter((im) => im.count > 0)),
+    pick: (o, i) => { const gr: Grp | undefined = o.userData.gr; return gr?.entries[gr.slot[o.userData.lv][i]]?.id; },
+    get: (id) => { const e = byId.get(id); return e && { id, sp: e.sp, x: e.x, z: e.z, h: e.h0 * e.k, rot: e.rot, k: e.k, alive: e.alive, added: e.added, base: e.base, color: (e.gr.spec.foliage?.colors_hex ?? ['#3f6f35'])[0] }; },
+    set: (id, p) => { const e = byId.get(id); if (!e) return; Object.assign(e, p); touch(e); },
+    setAlive: (id, a) => { const e = byId.get(id); if (!e || e.alive === a) return; e.alive = a; distribute(e.gr); },
+    restore: (id) => { const e = byId.get(id); if (!e) return; Object.assign(e, e.base, { alive: true }); touch(e); },
+    add: (t) => {
+      if (!specs[t.sp] || byId.has(t.id)) return false;
+      const r = mulberry32(t.seed), v = Math.abs(Math.floor(t.seed)) % variants, gr = group(t.sp, v, 0);
+      entry(gr, t, 0.9 + r() * 0.2, t.rot, t.k, 0.85 + r() * 0.25, true);
+      if (gr.entries.length > gr.cap) { gr.cap = Math.ceil(gr.entries.length * 1.5) + 32; mk(gr); }
+      distribute(gr); return true;
+    },
+    remove: (id) => { const e = byId.get(id); if (!e) return; e.alive = false; byId.delete(id); distribute(e.gr); },
+    size: () => [...groups.values()].reduce((n, gr) => n + gr.entries.filter((e) => e.alive).length, 0),
+  };
+  g.userData.update = update; g.userData.api = api;
+  update(cam); // initial: everything far; the scene calls update with the real camera
   last = undefined;
   return g;
 }

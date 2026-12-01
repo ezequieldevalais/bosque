@@ -202,31 +202,33 @@ export function corridorGeometry(spec: any, path: { x: number; z: number }[], gr
   return g;
 }
 
-/** Build every construction of the specs as groups (positioned in the world); `removable` ones are meant for the removibles registry. The galpón and the casa de tejas are houses (house.ts) and are not built here. */
-export function buildConstrucciones(ctx: Ctx): { id: string; removable: boolean; obj: Group }[] {
-  const out: { id: string; removable: boolean; obj: Group }[] = [];
-  for (const spec of Object.values(specsOf('construcciones'))) {
-    const grp = new Group(); grp.name = spec.id;
-    const mesh = (g: BufferGeometry, m: any, order = 0) => { const q = new Mesh(g, m); q.renderOrder = order; grp.add(q); return q; };
-    if (spec.id.startsWith('pasillo')) {
-      const path = corridorPath(spec, ctx.c);
-      mesh(corridorGeometry(spec, path, ctx.ground), new MeshLambertMaterial({ vertexColors: true, side: DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), 2);
+/** One construction as a positioned group (+ its footprint, absent for the pasillo). undefined for the galpón / casa de tejas (houses). `removable` ones are meant for the removibles registry. */
+export function buildOne(spec: any, ctx: Ctx): { id: string; removable: boolean; obj: Group; fp?: Footprint } | undefined {
+  const grp = new Group(); grp.name = spec.id;
+  const mesh = (g: BufferGeometry, m: any, order = 0) => { const q = new Mesh(g, m); q.renderOrder = order; grp.add(q); return q; };
+  let fp: Footprint | undefined;
+  if (spec.id.startsWith('pasillo')) {
+    const path = corridorPath(spec, ctx.c);
+    mesh(corridorGeometry(spec, path, ctx.ground), new MeshLambertMaterial({ vertexColors: true, side: DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), 2);
+  } else {
+    const f = (fp = footprintOf(spec, ctx.c)!), g0 = ctx.ground(f.x, f.z), cos = Math.cos(f.ry), sin = Math.sin(f.ry);
+    const rel = (lx: number, lz: number) => ctx.ground(f.x + lx * cos + lz * sin, f.z - lx * sin + lz * cos) - g0;
+    grp.position.set(f.x, g0, f.z); grp.rotation.y = f.ry;
+    if (spec.kind === 'cancha') {
+      const p = pitchGeometry(spec, f, rel);
+      mesh(p.surface, new MeshLambertMaterial({ vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), 2);
+      mesh(p.goal, mats.opaque);
     } else {
-      const f = footprintOf(spec, ctx.c)!, g0 = ctx.ground(f.x, f.z), cos = Math.cos(f.ry), sin = Math.sin(f.ry);
-      const rel = (lx: number, lz: number) => ctx.ground(f.x + lx * cos + lz * sin, f.z - lx * sin + lz * cos) - g0;
-      grp.position.set(f.x, g0, f.z); grp.rotation.y = f.ry;
-      if (spec.kind === 'cancha') {
-        const p = pitchGeometry(spec, f, rel);
-        mesh(p.surface, new MeshLambertMaterial({ vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), 2);
-        mesh(p.goal, mats.opaque);
-      } else {
-        const parts = spec.kind === 'trailer' ? trailerGeometry(spec) : spec.kind === 'invernadero' ? greenhouseGeometry(spec) : spec.kind === 'gimnasio' ? gymGeometry(spec) : spec.kind === 'tanque' ? tankGeometry(spec) : spec.kind === 'pozo' ? wellGeometry(spec, rel) : spec.kind === 'choza' || spec.kind === 'cabana' ? gableGeometry(spec) : undefined;
-        if (!parts) continue; // galpón / casa de tejas live in casas/
-        mesh(parts.opaque, mats.opaque);
-        if (parts.glass) mesh(parts.glass, mats.glass, 3);
-      }
+      const parts = spec.kind === 'trailer' ? trailerGeometry(spec) : spec.kind === 'invernadero' ? greenhouseGeometry(spec) : spec.kind === 'gimnasio' ? gymGeometry(spec) : spec.kind === 'tanque' ? tankGeometry(spec) : spec.kind === 'pozo' ? wellGeometry(spec, rel) : spec.kind === 'choza' || spec.kind === 'cabana' ? gableGeometry(spec) : undefined;
+      if (!parts) return undefined; // galpón / casa de tejas live in casas/
+      mesh(parts.opaque, mats.opaque);
+      if (parts.glass) mesh(parts.glass, mats.glass, 3);
     }
-    out.push({ id: spec.id, removable: spec.render_hints?.removable === true, obj: grp });
   }
-  return out;
+  return { id: spec.id, removable: spec.render_hints?.removable === true, obj: grp, fp };
+}
+
+/** Build every construction of the specs as groups (positioned in the world). */
+export function buildConstrucciones(ctx: Ctx): { id: string; removable: boolean; obj: Group; fp?: Footprint }[] {
+  return Object.values(specsOf('construcciones')).map((spec) => buildOne(spec, ctx)).filter((b): b is NonNullable<typeof b> => !!b);
 }

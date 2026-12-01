@@ -59,12 +59,14 @@ export function propGeometry(spec: any): BufferGeometry {
 }
 
 const propMat = new MeshLambertMaterial({ vertexColors: true });
+/** One prop Mesh at a local position (shared material; pass the cached geometry). */
+export function propMesh(g: BufferGeometry, id: string, x: number, z: number, rotDeg: number, ground: (x: number, z: number) => number): Mesh {
+  const m = new Mesh(g, propMat);
+  m.position.set(x, ground(x, z), z); m.rotation.y = (rotDeg * Math.PI) / 180; m.name = id;
+  return m;
+}
 /** One Mesh per item (own id, shared geometry/material) so each can be removed. */
 export function buildProps(spec: any, c: Calibration, ground: (x: number, z: number) => number): { id: string; category: string; obj: Mesh }[] {
   const g = propGeometry(spec);
-  return (spec.placement.items as any[]).map((it) => {
-    const [x, z] = pxToLocal(c, it.px), m = new Mesh(g, propMat);
-    m.position.set(x, ground(x, z), z); m.rotation.y = ((it.rot_deg ?? 0) * Math.PI) / 180; m.name = it.id;
-    return { id: it.id, category: spec.category, obj: m };
-  });
+  return (spec.placement.items as any[]).map((it) => { const [x, z] = pxToLocal(c, it.px); return { id: it.id, category: spec.category, obj: propMesh(g, it.id, x, z, it.rot_deg ?? 0, ground) }; });
 }
