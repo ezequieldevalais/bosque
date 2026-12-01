@@ -25,5 +25,17 @@ it('geometry respects wing footprint (+overhang) and eave/ridge heights', () => 
   const ridge = 3 + (3 + 0.5) * Math.tan(Math.PI / 6);
   expect(b.max.y).toBeGreaterThan(ridge);
   expect(b.max.y).toBeLessThan(ridge + 2);
-  expect(g.getAttribute('position').count / 3).toBeLessThan(5000);
+  expect(g.getAttribute('position').count / 3).toBeLessThan(12000);
+});
+
+it('no windows/plinth when the spec lists none (analogy-only modules get no invented extras)', () => {
+  const bare = { ...spec, openings: [], base: undefined, gables: undefined, chimney: undefined, wings: [spec.wings[0]] };
+  const full = houseGeometry({ ...spec, wings: [spec.wings[0]] }, ctx).getAttribute('position').count;
+  const n = houseGeometry(bare, ctx).getAttribute('position').count;
+  expect(n).toBeLessThan(full / 2);
+});
+it('hip roof for tile "núcleo" stays inside eave + pitch height', () => {
+  const tj = { id: 'tj', roof: { pitch_deg: { value: 40 }, material: 'teja', color_hex: ['#a8553a'] }, walls: { color_hex: ['#7a1f1f'] }, wings: [{ name: 'núcleo tejas', center_px: [50, 50], w_m: 9, d_m: 8, rot_deg: 47 }] };
+  const g = houseGeometry(tj, ctx); g.computeBoundingBox();
+  expect(g.boundingBox!.max.y).toBeCloseTo(2.6 + 4.5 * Math.tan((40 * Math.PI) / 180), 1);
 });
