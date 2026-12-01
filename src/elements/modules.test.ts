@@ -1,6 +1,6 @@
 import { it, expect } from 'vitest';
 import calibration from '../../public/imagery/calibration.json';
-import { specsOf } from './specs';
+import { specsOf, num } from './specs';
 import { wingsOf, type Wing } from './house';
 import type { Calibration } from '../geo';
 
@@ -57,4 +57,22 @@ it('roofs of touching wings connect: same storeys per module (same eave level), 
   }
   expect(mods.filter((s) => [1, 2].includes(wingsOf(s, cal)[0].floors ?? 1)).length).toBe(6);
   for (const id of ['casa-1', 'casa-3', 'mi-casa']) expect(wingsOf(mods.find((s) => s.id === id)!, cal).every((q) => q.floors === 2), id).toBe(true);
+});
+
+import { roofProfile, houseGeometry } from './house';
+import { Color } from 'three';
+it('S2, S3, S4: 2 storeys only at the rear, 1 at the front; one continuous roof (same front eave level, both slopes meet at the ridge); no upper-floor windows', () => {
+  for (const id of ['casa-1', 'casa-3', 'mi-casa']) {
+    const spec = mods.find((s) => s.id === id)!, tn = Math.tan((num(spec.roof.pitch_deg, 30) * Math.PI) / 180), eave1 = num(spec.roof.eave_height_m, 2.6), ov = num(spec.roof.overhang_m, 0.5);
+    for (const w of wingsOf(spec, cal)) {
+      expect([w.floorsFront, w.floorsRear], id).toEqual([1, 2]);
+      const p = roofProfile(w.d, eave1, ov, Math.atan(tn), 1, 2);
+      expect(Math.abs(p.hFront - (eave1 + ov * tn)), id).toBeLessThan(0.05); // front eave ~2.6 m (+ overhang rise)
+      expect(Math.abs(p.hRear - (2 * eave1 + ov * tn)), id).toBeLessThan(1e-9);
+      expect(Math.abs(p.hRear + p.ur * p.tn - p.H) + Math.abs(p.hFront + (w.d - p.ur) * p.tn - p.H), id).toBeLessThan(1e-9); // no gap at the ridge
+    }
+    const g = houseGeometry(spec, { c: cal, ground: () => 0 }), col = g.getAttribute('color'), pos = g.getAttribute('position'), glass = new Color('#1c2630');
+    for (let i = 0; i < pos.count; i++) if (Math.abs(col.getX(i) - glass.r) < 1e-4 && Math.abs(col.getY(i) - glass.g) < 1e-4 && Math.abs(col.getZ(i) - glass.b) < 1e-4) expect(pos.getY(i), id).toBeLessThan(2.6);
+  }
+  for (const id of ['casa-2', 'casa-5', 'casa-6']) expect(wingsOf(mods.find((s) => s.id === id)!, cal).every((w) => w.floorsFront === 1 && w.floorsRear === 1), id).toBe(true);
 });

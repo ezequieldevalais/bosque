@@ -53,7 +53,8 @@
   "alturas y aberturas: solo por analogía con mi casa, no medidas",
   "chimenea no vista",
   "módulo/color: ver unknown de color",
-  "zócalo: en fotos S1/S2 se ve más gris que rojizo; se mantiene laja rojiza (hecho del usuario) hasta que confirme"
+  "zócalo: en fotos S1/S2 se ve más gris que rojizo; se mantiene laja rojiza (hecho del usuario) hasta que confirme",
+  "si tiene primer piso (el usuario no sabe): se modela de 1 planta"
  ],
  "placement": {
   "px": [
@@ -527,5 +528,7 @@
   ],
   "width_m": 2.6,
   "confirmed": true
- }
+ },
+ "floors_front": 1,
+ "floors_rear": 1
 }

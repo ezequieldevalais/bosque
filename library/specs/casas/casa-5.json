@@ -28,7 +28,8 @@
   "alturas y aberturas: solo por analogía con mi casa, no medidas",
   "chimenea no vista",
   "módulo/color: ver unknown de color",
-  "tapas de bronce, rejillas blancas, bajadas negras, cabios vistos y macetas de ventana vistos en fotos: sin modelar"
+  "tapas de bronce, rejillas blancas, bajadas negras, cabios vistos y macetas de ventana vistos en fotos: sin modelar",
+  "si tiene primer piso (el usuario no sabe): se modela de 1 planta"
  ],
  "placement": {
   "px": [
@@ -476,5 +477,7 @@
   "S5: verde medio #3a8450 visto a ~28 m (tentativo)"
  ],
  "passage": null,
- "passage_note": "patio cerrado, sin acceso (usuario): las 4 casas forman un volumen continuo alrededor del patio"
+ "passage_note": "patio cerrado, sin acceso (usuario): las 4 casas forman un volumen continuo alrededor del patio",
+ "floors_front": 1,
+ "floors_rear": 1
 }
