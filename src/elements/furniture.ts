@@ -1,0 +1,42 @@
+import { BufferGeometry, BoxGeometry, Color, CylinderGeometry, Float32BufferAttribute, InstancedMesh, Matrix4, MeshLambertMaterial, SphereGeometry, Quaternion, Vector3 } from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import type { Calibration } from '../geo';
+import { asLines, runs } from './polyline';
+import { num } from './specs';
+
+/** Posts every `spacing` m on the left (west when going north) side of the road, 1 m beyond the edge stones. */
+export function polePositions(spec: any, road: any, c: Calibration): [number, number][] {
+  const sp = num(spec.spacing_m, 5), off = num(road.width_m, 4.5) / 2 + 0.25 + 1, out: [number, number][] = [];
+  for (const line of asLines(road.placement.polyline_px)) for (const run of runs(c, line, 0.25)) {
+    let d = 0, next = 0;
+    run.forEach((p, i) => {
+      if (i) d += 0.25;
+      if (d >= next) { out.push([p.x + p.tz * off, p.z - p.tx * off]); next += sp; }
+    });
+  }
+  return out;
+}
+
+/** Post + lantern + electric box, one vertex-colored geometry. */
+export function poleGeometry(spec: any): BufferGeometry {
+  const H = num(spec.dimensions_m?.height, 1.2), R = num(spec.dimensions_m?.diameter, 0.18) / 2, cols: string[] = spec.colors_hex ?? ['#8a8274', '#6f685a', '#f2f2f0', '#cfd6d8'];
+  const parts: [BufferGeometry, string][] = [
+    [new CylinderGeometry(R * 0.85, R, H, 8).translate(0, H / 2, 0), cols[0]],
+    [new BoxGeometry(0.08, 0.12, 0.05).translate(0, H * 0.8, R + 0.02), cols[2]],
+    [new SphereGeometry(0.07, 8, 6).translate(0, H + 0.04, 0), cols[3]],
+  ];
+  return mergeGeometries(parts.map(([g, hex]) => {
+    const ng = g.toNonIndexed(); ng.deleteAttribute('uv');
+    const col = new Color(hex), a: number[] = [];
+    for (let i = 0; i < ng.getAttribute('position').count; i++) a.push(col.r, col.g, col.b);
+    ng.setAttribute('color', new Float32BufferAttribute(a, 3));
+    return ng;
+  }))!;
+}
+
+export function buildPoles(spec: any, road: any, c: Calibration, ground: (x: number, z: number) => number): InstancedMesh {
+  const pts = polePositions(spec, road, c), im = new InstancedMesh(poleGeometry(spec), new MeshLambertMaterial({ vertexColors: true }), pts.length), m = new Matrix4();
+  pts.forEach(([x, z], i) => { m.compose(new Vector3(x, ground(x, z), z), new Quaternion(), new Vector3(1, 1, 1)); im.setMatrixAt(i, m); });
+  im.name = spec.id;
+  return im;
+}

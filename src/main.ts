@@ -1,6 +1,6 @@
 import { startScene } from './scene';
 import { placeHouses, type HouseSpec } from './houses';
-import { scatterTrees } from './trees';
+import { scatterTrees, inQuad } from './trees';
 import { rowTrees, type PlacedTree } from './elements/tree';
 import { specsOf, num } from './elements/specs';
 import { pxToLocal } from './geo';
@@ -45,7 +45,14 @@ for (let i = 0; i + 1 < roadPts.length; i++) {
   const [a, b] = [roadPts[i], roadPts[i + 1]], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3);
   for (let k = 0; k <= n; k++) roadSamples.push({ x: a[0] + ((b[0] - a[0]) * k) / n, z: a[1] + ((b[1] - a[1]) * k) / n, r: roadW });
 }
-const avoid = [...houses.map((h) => ({ x: h.x, z: h.z, r: Math.max(h.w, h.d) / 2 + 3 })), ...roadSamples, ...planted.map((t) => ({ x: t.x, z: t.z, r: 2.5 }))];
+// keep lawns (parque común / jardines) free of scattered forest
+const lawnAvoid: { x: number; z: number; r: number }[] = [];
+const lw = specsOf('pasto-suelo')['cesped-diente-de-leon']?.placement;
+for (const poly of (lw ? [lw.polygon_px, ...(lw.others ?? [])] : []) as [number, number][][]) {
+  const xs = poly.map((p) => p[0]), ys = poly.map((p) => p[1]);
+  for (let x = Math.min(...xs); x <= Math.max(...xs); x += 20) for (let y = Math.min(...ys); y <= Math.max(...ys); y += 20) if (inQuad(poly, [x, y])) { const [lx, lz] = pxToLocal(cal, [x, y]); lawnAvoid.push({ x: lx, z: lz, r: 5 }); }
+}
+const avoid = [...lawnAvoid, ...houses.map((h) => ({ x: h.x, z: h.z, r: Math.max(h.w, h.d) / 2 + 3 })), ...roadSamples, ...planted.map((t) => ({ x: t.x, z: t.z, r: 2.5 }))];
 const trees = [...planted, ...scatterTrees(cal, img, avoid, 1, 4, sizes)];
 
 startScene(document.getElementById('app')!, cal, dem, base + cal.image, houses, trees);

@@ -5,6 +5,7 @@ import { buildParcelGeometry } from './parcel';
 import { pushOut, type Box, type House } from './houses';
 import { buildHouse, wingsOf } from './elements/house';
 import { specsOf } from './elements/specs';
+import { buildGrass } from './elements/grass';
 import { buildRoad } from './elements/road';
 import { buildStones, placeStones } from './elements/stones';
 import { sampleDem, type Dem } from './dem';
@@ -32,6 +33,8 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   const geo = buildParcelGeometry(c, dem);
   scene.add(new Mesh(geo, new MeshBasicMaterial({ map: tex }))); // no lights: the photo already has shadows
 
+  const cesped = specsOf('pasto-suelo')['cesped-diente-de-leon'];
+  if (cesped) scene.add(buildGrass(cesped, c, geo, ground));
   const casas = Object.values(specsOf('casas'));
   casas.forEach((s) => scene.add(buildHouse(s, { c, ground })));
   Object.values(specsOf('camino-terreno')).forEach((r) => scene.add(buildRoad(r, c, ground)));
@@ -128,7 +131,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   });
   addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
 
-  (window as any).__bosque = { renderer, goPhoto, photos: () => photos }; // debugging / capture helper
+  (window as any).__bosque = { renderer, scene, goPhoto, photos: () => photos }; // debugging / capture helper
   let last = performance.now();
   renderer.setAnimationLoop((now) => {
     const dt = Math.min((now - last) / 1000, 0.1); last = now;
