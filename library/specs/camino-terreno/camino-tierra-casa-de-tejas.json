@@ -1,0 +1,174 @@
+{
+ "id": "camino-tierra-casa-de-tejas",
+ "type": "camino-terreno",
+ "name": "Camino de tierra desde la casa de tejas hasta Campichuelo (sureste)",
+ "status": "confirmed",
+ "confidence": 0.85,
+ "role": "tierra",
+ "sources": [
+  {
+   "photo": "senital-con-calles",
+   "note": "líneas dibujadas por el usuario sobre la cenital (rojo=principal, naranja=secundarias, azul=peatonales); extraídas por color y registradas contra bosque.png (escala 1,686, sin rotación)"
+  }
+ ],
+ "placement": {
+  "polyline_px": [
+   [
+    1700,
+    1548
+   ],
+   [
+    1683,
+    1533
+   ],
+   [
+    1663,
+    1514
+   ],
+   [
+    1643,
+    1500
+   ],
+   [
+    1623,
+    1490
+   ],
+   [
+    1603,
+    1479
+   ],
+   [
+    1582,
+    1468
+   ],
+   [
+    1564,
+    1455
+   ],
+   [
+    1544,
+    1443
+   ],
+   [
+    1523,
+    1430
+   ],
+   [
+    1503,
+    1416
+   ],
+   [
+    1483,
+    1405
+   ],
+   [
+    1463,
+    1395
+   ],
+   [
+    1443,
+    1384
+   ],
+   [
+    1422,
+    1373
+   ],
+   [
+    1402,
+    1362
+   ],
+   [
+    1382,
+    1351
+   ],
+   [
+    1363,
+    1336
+   ],
+   [
+    1355,
+    1316
+   ],
+   [
+    1353,
+    1296
+   ],
+   [
+    1350,
+    1276
+   ],
+   [
+    1342,
+    1256
+   ],
+   [
+    1334,
+    1237
+   ],
+   [
+    1324,
+    1217
+   ],
+   [
+    1313,
+    1197
+   ],
+   [
+    1301,
+    1176
+   ],
+   [
+    1289,
+    1156
+   ],
+   [
+    1278,
+    1136
+   ],
+   [
+    1267,
+    1116
+   ],
+   [
+    1253,
+    1095
+   ],
+   [
+    1239,
+    1075
+   ],
+   [
+    1225,
+    1055
+   ],
+   [
+    1218,
+    1047
+   ]
+  ]
+ },
+ "width_m": {
+  "value": 3.5,
+  "range": [
+   3,
+   4
+  ],
+  "how": "usuario (jerarquía de caminos) + fotos de estaciones"
+ },
+ "surface": "tierra",
+ "colors_hex": [
+  "#9a7a56",
+  "#8a6a4a",
+  "#a8885f"
+ ],
+ "unknown": [
+  "borde exacto bajo copas de árboles"
+ ],
+ "user_facts": [
+  "Trazado dibujado por el usuario."
+ ],
+ "connects": {
+  "from": "casa de tejas",
+  "to": "Campichuelo"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "id": "senda-peatonal-s6",
+ "type": "camino-terreno",
+ "name": "Senda peatonal corta junto a S6",
+ "status": "confirmed",
+ "confidence": 0.85,
+ "role": "peatonal",
+ "sources": [
+  {
+   "photo": "senital-con-calles",
+   "note": "líneas dibujadas por el usuario sobre la cenital (rojo=principal, naranja=secundarias, azul=peatonales); extraídas por color y registradas contra bosque.png (escala 1,686, sin rotación)"
+  }
+ ],
+ "placement": {
+  "polyline_px": [
+   [
+    2233,
+    1209
+   ],
+   [
+    2215,
+    1195
+   ],
+   [
+    2194,
+    1176
+   ],
+   [
+    2174,
+    1163
+   ],
+   [
+    2156,
+    1147
+   ],
+   [
+    2135,
+    1141
+   ],
+   [
+    2116,
+    1137
+   ],
+   [
+    2115,
+    1137
+   ]
+  ]
+ },
+ "width_m": {
+  "value": 1.0,
+  "range": [
+   0.8,
+   1.2
+  ],
+  "how": "usuario (jerarquía de caminos) + fotos de estaciones"
+ },
+ "surface": "tierra pisada",
+ "colors_hex": [
+  "#9a8a6a",
+  "#8a7a5a",
+  "#a89a78"
+ ],
+ "unknown": [
+  "borde exacto bajo copas de árboles"
+ ],
+ "user_facts": [
+  "Trazado dibujado por el usuario."
+ ],
+ "pedestrian_only": true
+}

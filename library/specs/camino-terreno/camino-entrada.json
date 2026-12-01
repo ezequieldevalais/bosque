@@ -1,176 +1,242 @@
 {
  "id": "camino-entrada",
  "type": "camino-terreno",
- "name": "Camino de entrada (Campichuelo hasta el sector de módulos)",
- "confidence": 0.75,
+ "name": "Calle principal – entrada desde Campichuelo",
+ "status": "confirmed",
+ "confidence": 0.85,
+ "role": "principal",
  "sources": [
   {
-   "photo": "aerial-008-satellites-pro-limpia-z19",
-   "region": "traza sobre bosque.png (ver placement)",
-   "note": "cenital, luz de verano, camino gris-beige claro entre el verde"
-  },
-  {
-   "photo": "foto-006-parque-hacia-sur",
-   "region": "borde del camino",
-   "note": "ripio fino beige en el borde, césped, canto rodado"
+   "photo": "senital-con-calles",
+   "note": "líneas dibujadas por el usuario sobre la cenital (rojo=principal, naranja=secundarias, azul=peatonales); extraídas por color y registradas contra bosque.png (escala 1,686, sin rotación)"
   }
  ],
- "material": "ripio (grava gris/beige fina con arena)",
- "surface": "ripio (grava gris/beige fina con arena)",
- "width_m": {
-  "value": 4.5,
-  "range": [
-   3.5,
-   5.5
-  ],
-  "unit": "m",
-  "how": "mediana 27 px / 5,3 = 5,2 m en la cenital (26 de 28 puntos); estimado 4,5-5 m"
- },
- "colors_hex": [
-  "#b6ae98",
-  "#a59c81",
-  "#bcb39d",
-  "#8a8463"
- ],
- "color_note": "tomados de bosque.png: percentiles 25/50/75 de píxeles sin color sobre el eje (#a59c81 / #b6ae98 / #bcb39d); en foto-004 el ripio húmedo es gris oscuro #6f6e6a",
- "edges": {
-  "izquierda (norte)": "franja de pasto y coníferas / cipreses de cortina, sin piedra visible",
-  "derecha (sur)": "cerco vivo (arbustos) que lo separa de Campichuelo, que corre paralela 10-15 m al sur",
-  "cuneta": "no visible"
- },
- "features": [
-  "corre paralelo a Campichuelo, separado por un cerco vivo",
-  "curva cerrada al oeste: gira ~90° hacia el norte y entra al barrio",
-  "desemboca al este en la intersección con el tramo norte de Campichuelo"
- ],
- "connects": {
-  "from": "campichuelo (empalme con el tramo norte, cerca de la intersección)",
-  "to": "camino-interno-ripio (codo al oeste del lote de estacionamiento)"
- },
  "placement": {
   "polyline_px": [
    [
-    2493,
-    1152
+    1586,
+    951
    ],
    [
-    2465,
-    1146
+    1594,
+    969
    ],
    [
-    2438,
-    1146
+    1608,
+    989
    ],
    [
-    2413,
-    1153
+    1623,
+    1009
    ],
    [
-    2388,
-    1162
+    1639,
+    1030
    ],
    [
-    2365,
-    1175
+    1655,
+    1050
    ],
    [
-    2341,
-    1186
+    1667,
+    1070
    ],
    [
-    2316,
-    1192
+    1679,
+    1090
    ],
    [
-    2290,
-    1195
+    1691,
+    1111
    ],
    [
-    2265,
-    1202
+    1708,
+    1129
    ],
    [
-    2241,
-    1214
+    1726,
+    1144
    ],
    [
-    2218,
-    1226
+    1742,
+    1163
    ],
    [
-    2195,
-    1239
+    1760,
+    1183
    ],
    [
-    2171,
-    1249
+    1774,
+    1203
    ],
    [
-    2147,
-    1258
+    1790,
+    1222
    ],
    [
-    2122,
-    1267
+    1810,
+    1240
    ],
    [
-    2098,
+    1829,
+    1257
+   ],
+   [
+    1842,
     1277
    ],
    [
-    2074,
-    1286
+    1861,
+    1292
    ],
    [
-    2049,
-    1294
+    1881,
+    1301
    ],
    [
-    2024,
-    1302
+    1901,
+    1307
    ],
    [
-    2000,
-    1310
+    1921,
+    1309
    ],
    [
-    1974,
-    1315
+    1942,
+    1311
    ],
    [
-    1948,
-    1317
+    1962,
+    1313
    ],
    [
-    1922,
-    1316
+    1982,
+    1311
    ],
    [
-    1896,
-    1312
+    2002,
+    1307
    ],
    [
-    1873,
-    1303
+    2022,
+    1301
    ],
    [
-    1854,
-    1289
+    2043,
+    1293
    ],
    [
-    1837,
-    1276
+    2063,
+    1287
+   ],
+   [
+    2083,
+    1278
+   ],
+   [
+    2103,
+    1270
+   ],
+   [
+    2124,
+    1264
+   ],
+   [
+    2144,
+    1257
+   ],
+   [
+    2164,
+    1251
+   ],
+   [
+    2184,
+    1244
+   ],
+   [
+    2205,
+    1239
+   ],
+   [
+    2225,
+    1234
+   ],
+   [
+    2245,
+    1227
+   ],
+   [
+    2265,
+    1220
+   ],
+   [
+    2286,
+    1214
+   ],
+   [
+    2306,
+    1204
+   ],
+   [
+    2326,
+    1197
+   ],
+   [
+    2346,
+    1184
+   ],
+   [
+    2366,
+    1167
+   ],
+   [
+    2387,
+    1154
+   ],
+   [
+    2407,
+    1146
+   ],
+   [
+    2427,
+    1137
+   ],
+   [
+    2447,
+    1128
+   ],
+   [
+    2468,
+    1117
+   ],
+   [
+    2484,
+    1111
    ]
-  ],
-  "closed": false,
-  "note": "de este a oeste; el codo final (~(1840,1275)) es donde empieza el tronco interno",
-  "approx": true,
-  "error_px": "eje verificado visualmente en library/aerial/caminos-overlay.png; error estimado <= 5 px donde el camino se ve (ver unknown para tramos tapados por árboles)"
+  ]
  },
- "unknown": [
-  "espesor/coronamiento real (crown)",
-  "tramos tapados por copas: el eje ahí es interpolado",
-  "alineación fina de postes y carteles"
+ "width_m": {
+  "value": 7,
+  "range": [
+   6.5,
+   9
+  ],
+  "how": "usuario (jerarquía de caminos) + fotos de estaciones"
+ },
+ "surface": "ripio",
+ "colors_hex": [
+  "#b6ae98",
+  "#a59c81",
+  "#bcb39d"
  ],
- "status": "tentative"
+ "unknown": [
+  "borde exacto bajo copas de árboles"
+ ],
+ "user_facts": [
+  "Trazado dibujado por el usuario."
+ ],
+ "connects": {
+  "from": "Campichuelo / Los Molles",
+  "to": "camino-interno-ripio"
+ }
 }

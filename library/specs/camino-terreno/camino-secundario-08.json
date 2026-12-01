@@ -1,0 +1,123 @@
+{
+ "id": "camino-secundario-08",
+ "type": "camino-terreno",
+ "name": "Calle secundaria que rodea los módulos (pasa un solo auto)",
+ "status": "confirmed",
+ "confidence": 0.85,
+ "role": "secundario",
+ "sources": [
+  {
+   "photo": "senital-con-calles",
+   "note": "líneas dibujadas por el usuario sobre la cenital (rojo=principal, naranja=secundarias, azul=peatonales); extraídas por color y registradas contra bosque.png (escala 1,686, sin rotación)"
+  }
+ ],
+ "placement": {
+  "polyline_px": [
+   [
+    1927,
+    1028
+   ],
+   [
+    1924,
+    1009
+   ],
+   [
+    1918,
+    989
+   ],
+   [
+    1911,
+    969
+   ],
+   [
+    1899,
+    949
+   ],
+   [
+    1879,
+    932
+   ],
+   [
+    1859,
+    922
+   ],
+   [
+    1839,
+    917
+   ],
+   [
+    1818,
+    918
+   ],
+   [
+    1798,
+    922
+   ],
+   [
+    1778,
+    931
+   ],
+   [
+    1759,
+    949
+   ],
+   [
+    1746,
+    969
+   ],
+   [
+    1740,
+    989
+   ],
+   [
+    1738,
+    1009
+   ],
+   [
+    1736,
+    1030
+   ],
+   [
+    1737,
+    1050
+   ],
+   [
+    1736,
+    1070
+   ],
+   [
+    1731,
+    1090
+   ],
+   [
+    1716,
+    1108
+   ],
+   [
+    1711,
+    1111
+   ]
+  ]
+ },
+ "width_m": {
+  "value": 3.75,
+  "range": [
+   3.5,
+   4.0
+  ],
+  "how": "usuario (jerarquía de caminos) + fotos de estaciones"
+ },
+ "surface": "ripio",
+ "colors_hex": [
+  "#b6ae98",
+  "#a59c81",
+  "#bcb39d"
+ ],
+ "unknown": [
+  "borde exacto bajo copas de árboles"
+ ],
+ "user_facts": [
+  "Trazado dibujado por el usuario."
+ ],
+ "around": "módulos S1–S6 (aros cerrados)"
+}

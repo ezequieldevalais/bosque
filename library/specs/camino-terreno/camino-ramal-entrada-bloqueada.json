@@ -1,0 +1,59 @@
+{
+ "id": "camino-ramal-entrada-bloqueada",
+ "type": "camino-terreno",
+ "name": "Ramal corto desde el camino principal a una entrada bloqueada",
+ "status": "confirmed",
+ "confidence": 0.85,
+ "role": "tierra",
+ "sources": [
+  {
+   "photo": "senital-con-calles",
+   "note": "líneas dibujadas por el usuario sobre la cenital (rojo=principal, naranja=secundarias, azul=peatonales); extraídas por color y registradas contra bosque.png (escala 1,686, sin rotación)"
+  }
+ ],
+ "placement": {
+  "polyline_px": [
+   [
+    1884,
+    1316
+   ],
+   [
+    1896,
+    1335
+   ],
+   [
+    1910,
+    1355
+   ],
+   [
+    1925,
+    1372
+   ]
+  ]
+ },
+ "width_m": {
+  "value": 3.5,
+  "range": [
+   3,
+   4
+  ],
+  "how": "usuario (jerarquía de caminos) + fotos de estaciones"
+ },
+ "surface": "tierra",
+ "colors_hex": [
+  "#9a7a56",
+  "#8a6a4a",
+  "#a8885f"
+ ],
+ "unknown": [
+  "borde exacto bajo copas de árboles"
+ ],
+ "user_facts": [
+  "Trazado dibujado por el usuario."
+ ],
+ "blocked_end": true,
+ "connects": {
+  "from": "camino-entrada",
+  "to": "entrada bloqueada sobre Campichuelo"
+ }
+}

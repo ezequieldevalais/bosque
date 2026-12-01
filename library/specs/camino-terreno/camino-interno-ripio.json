@@ -1,283 +1,122 @@
 {
  "id": "camino-interno-ripio",
  "type": "camino-terreno",
- "name": "Camino interno de ripio (tronco principal)",
- "confidence": 0.7,
+ "name": "Calle principal – tronco hacia el norte (módulos)",
+ "status": "confirmed",
+ "confidence": 0.85,
+ "role": "principal",
  "sources": [
   {
-   "photo": "aerial-008-satellites-pro-limpia-z19",
-   "region": "traza sobre bosque.png (ver placement)",
-   "note": "cenital, luz de verano, camino gris-beige claro entre el verde"
-  },
-  {
-   "photo": "foto-004-camino-desde-mi-casa",
-   "region": "todo el centro",
-   "note": "ripio gris con charcos, canto rodado en ambos bordes, postes de madera con luz, curva a la izquierda al fondo"
-  },
-  {
-   "photo": "foto-007-camino-hacia-sureste",
-   "region": "camino",
-   "note": "ripio claro y seco, borde de canto rodado"
-  },
-  {
-   "photo": "E06-S",
-   "region": "ver notas de la estación",
-   "note": "ancho del tronco 6,5-9 m"
-  },
-  {
-   "photo": "E08-N",
-   "region": "ver notas de la estación",
-   "note": "ancho del tronco 6,5-9 m"
-  },
-  {
-   "photo": "E09-N",
-   "region": "ver notas de la estación",
-   "note": "ancho del tronco 6,5-9 m"
-  },
-  {
-   "photo": "E09-O",
-   "region": "ver notas de la estación",
-   "note": "ancho del tronco 6,5-9 m"
+   "photo": "senital-con-calles",
+   "note": "líneas dibujadas por el usuario sobre la cenital (rojo=principal, naranja=secundarias, azul=peatonales); extraídas por color y registradas contra bosque.png (escala 1,686, sin rotación)"
   }
  ],
- "material": "ripio (grava gris/beige fina con arena)",
- "surface": "ripio (grava gris/beige fina con arena)",
+ "placement": {
+  "polyline_px": [
+   [
+    1588,
+    944
+   ],
+   [
+    1603,
+    929
+   ],
+   [
+    1621,
+    915
+   ],
+   [
+    1641,
+    901
+   ],
+   [
+    1662,
+    883
+   ],
+   [
+    1679,
+    863
+   ],
+   [
+    1695,
+    842
+   ],
+   [
+    1702,
+    822
+   ],
+   [
+    1706,
+    802
+   ],
+   [
+    1703,
+    782
+   ],
+   [
+    1693,
+    762
+   ],
+   [
+    1687,
+    741
+   ],
+   [
+    1682,
+    721
+   ],
+   [
+    1668,
+    701
+   ],
+   [
+    1653,
+    681
+   ],
+   [
+    1640,
+    660
+   ],
+   [
+    1632,
+    640
+   ],
+   [
+    1627,
+    620
+   ],
+   [
+    1624,
+    600
+   ],
+   [
+    1623,
+    598
+   ]
+  ]
+ },
  "width_m": {
   "value": 7,
   "range": [
    6.5,
    9
   ],
-  "unit": "m",
-  "how": "usuario: tronco E01-E09 más ancho, ~7 m típico; fotos E06-S 6,5 m, E08-N 9 m, E09-N 7,5 m"
+  "how": "usuario (jerarquía de caminos) + fotos de estaciones"
  },
+ "surface": "ripio",
  "colors_hex": [
   "#b6ae98",
   "#a59c81",
-  "#bcb39d",
-  "#8a8463"
+  "#bcb39d"
  ],
- "color_note": "tomados de bosque.png: percentiles 25/50/75 de píxeles sin color sobre el eje (#a59c81 / #b6ae98 / #bcb39d); en foto-004 el ripio húmedo es gris oscuro #6f6e6a",
- "edges": {
-  "izquierda y derecha": "canto rodado (piedras redondeadas de 15-30 cm, ver foto-004) alineado sobre un borde, con césped detrás; en los tramos sombreados por árboles no se distingue; tramos de césped seco al oeste (prado) y estacionamiento de ripio ancho al sur"
- },
- "features": [
-  "~(1595,990): lote de estacionamiento de ripio (~12x10 m) donde salen el ramal a la casa de tejas (oeste) y el anillo S5",
-  "curva cerrada en S entre el estacionamiento y el módulo S4",
-  "~(1700,845): empalme con el anillo S4",
-  "~(1600,583): empalme con el anillo S1 y el ramal a S3",
-  "charcos y huellas de rodadura (foto-004)"
+ "unknown": [
+  "borde exacto bajo copas de árboles"
+ ],
+ "user_facts": [
+  "Trazado dibujado por el usuario."
  ],
  "connects": {
   "from": "camino-entrada",
-  "to": "camino-anillo-S1 / camino-anillo-S2 (extremo norte), con ramales a S3, S4, S5, S6 y camino-casa-de-tejas"
- },
- "placement": {
-  "polyline_px": [
-   [
-    1837,
-    1276
-   ],
-   [
-    1822,
-    1254
-   ],
-   [
-    1806,
-    1234
-   ],
-   [
-    1790,
-    1214
-   ],
-   [
-    1772,
-    1195
-   ],
-   [
-    1753,
-    1177
-   ],
-   [
-    1735,
-    1158
-   ],
-   [
-    1720,
-    1137
-   ],
-   [
-    1703,
-    1117
-   ],
-   [
-    1679,
-    1104
-   ],
-   [
-    1654,
-    1093
-   ],
-   [
-    1635,
-    1075
-   ],
-   [
-    1622,
-    1051
-   ],
-   [
-    1610,
-    1027
-   ],
-   [
-    1597,
-    1004
-   ],
-   [
-    1593,
-    979
-   ],
-   [
-    1598,
-    952
-   ],
-   [
-    1608,
-    928
-   ],
-   [
-    1624,
-    907
-   ],
-   [
-    1643,
-    889
-   ],
-   [
-    1662,
-    871
-   ],
-   [
-    1679,
-    854
-   ],
-   [
-    1688,
-    831
-   ],
-   [
-    1695,
-    806
-   ],
-   [
-    1698,
-    781
-   ],
-   [
-    1693,
-    756
-   ],
-   [
-    1682,
-    733
-   ],
-   [
-    1668,
-    711
-   ],
-   [
-    1657,
-    688
-   ],
-   [
-    1646,
-    664
-   ],
-   [
-    1638,
-    639
-   ],
-   [
-    1627,
-    615
-   ],
-   [
-    1610,
-    595
-   ],
-   [
-    1592,
-    578
-   ],
-   [
-    1579,
-    557
-   ],
-   [
-    1564,
-    536
-   ],
-   [
-    1544,
-    518
-   ],
-   [
-    1526,
-    499
-   ],
-   [
-    1513,
-    482
-   ],
-   [
-    1506,
-    474
-   ]
-  ],
-  "closed": false,
-  "note": "del codo de la entrada hacia el norte hasta el empalme con S1/S2; es el eje que consume el código",
-  "approx": true,
-  "error_px": "eje verificado visualmente en library/aerial/caminos-overlay.png; error estimado <= 5 px donde el camino se ve (ver unknown para tramos tapados por árboles)"
- },
- "unknown": [
-  "espesor/coronamiento real (crown)",
-  "tramos tapados por copas: el eje ahí es interpolado",
-  "alineación fina de postes y carteles",
-  "tramo ~(1790-1840,1200-1275) bajo copas: eje interpolado"
- ],
- "status": "tentative",
- "user_facts": [
-  "Usuario: el galpón no está sobre el camino.",
-  "Usuario: el camino principal E01-E09 (tronco) es el más ancho: 6,5-9 m, ~7 m típico; ya no es duda \"ensanche por uso\"."
- ],
- "width_zones": [
-  {
-   "center_px": [
-    1535,
-    510
-   ],
-   "radius_m": 22,
-   "width_m": 4,
-   "how": "norte de la bifurcación: ramas de anillos S1/S2 (~4,5-5 m, E01)"
-  },
-  {
-   "center_px": [
-    1690,
-    735
-   ],
-   "radius_m": 14,
-   "width_m": 9,
-   "how": "empalme S4 con isla (E08-N, E09-N)"
-  },
-  {
-   "center_px": [
-    1697,
-    830
-   ],
-   "radius_m": 12,
-   "width_m": 7.5,
-   "how": "E09-N: ~7,5 m"
-  }
- ]
+  "to": "aros de S1-S3"
+ }
 }
