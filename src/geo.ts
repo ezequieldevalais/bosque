@@ -42,3 +42,10 @@ export function localToPx(c: Calibration, x: number, z: number): [number, number
   const s = pxPerMeter(c);
   return [x * s + cx, z * s + cy];
 }
+
+/** inverse of localToLatLng: [lat, lng] -> local meters [x east, z south] */
+export function latLngToLocal(c: Calibration, lat: number, lng: number): [number, number] {
+  const [ix, iz] = pxToLocal(c, [c.imageSize[0] / 2, c.imageSize[1] / 2]);
+  const [lat0, lng0] = c.centerLatLng;
+  return [ix + (lng - lng0) * M_PER_DEG * Math.cos((lat0 * Math.PI) / 180), iz - (lat - lat0) * M_PER_DEG];
+}

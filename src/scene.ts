@@ -2,9 +2,11 @@ import { ArrowHelper, BufferGeometry, CanvasTexture, Sprite, SpriteMaterial, Col
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { PointerLockControls } from 'three/examples/jsm/controls/PointerLockControls.js';
 import { buildParcelGeometry } from './parcel';
-import { houseMesh, pushOut, type House } from './houses';
+import { pushOut, type Box, type House } from './houses';
+import { buildHouse, wingsOf } from './elements/house';
+import { specsOf } from './elements/specs';
 import { sampleDem, type Dem } from './dem';
-import type { Calibration } from './geo';
+import { latLngToLocal, type Calibration } from './geo';
 import type { Tree } from './trees';
 
 const EYE = 1.7;
@@ -28,7 +30,9 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   const geo = buildParcelGeometry(c, dem);
   scene.add(new Mesh(geo, new MeshBasicMaterial({ map: tex }))); // no lights: the photo already has shadows
 
-  houses.forEach((h) => scene.add(houseMesh(h, ground(h.x, h.z))));
+  const casas = Object.values(specsOf('casas'));
+  casas.forEach((s) => scene.add(buildHouse(s, { c, ground })));
+  const colliders: Box[] = casas.flatMap((s) => wingsOf(s, c));
 
   // labels (toggle with L): "módulo · casa"
   const labels = houses.map((h) => {
@@ -94,6 +98,22 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   const stopWalk = () => { walking = false; orbit.enabled = true; look.unlock(); persp.position.set(center.x, center.y + 220, center.z + 260); orbit.target.copy(center); setHud(); };
   look.addEventListener('unlock', () => { if (walking) stopWalk(); });
 
+  // P: cycle through reference photos (library/photos.json is git-ignored; absent in builds -> feature stays off)
+  type Photo = { id: string; location?: { lat: number; lng: number }; heading_deg?: number | null; camera_height_m?: number | null };
+  let photos: Photo[] = [];
+  let photoIdx = -1, fixed = false;
+  fetch('/library/photos.json').then((r) => r.json()).then((j) => { photos = (j.photos as Photo[]).filter((p) => p.location && p.heading_deg != null && p.camera_height_m != null); }).catch(() => {});
+  const goPhoto = (i: number) => {
+    const p = photos[i];
+    if (!p) { fixed = false; photoIdx = -1; orbit.enabled = true; persp.fov = 50; persp.updateProjectionMatrix(); return; }
+    const [x, z] = latLngToLocal(c, p.location!.lat, p.location!.lng);
+    walking = false; look.unlock(); orbit.enabled = false; fixed = true; cam = persp; photoIdx = i;
+    persp.position.set(x, ground(x, z) + p.camera_height_m!, z);
+    persp.rotation.set(0, (-p.heading_deg! * Math.PI) / 180, 0, 'YXZ');
+    persp.fov = (2 * Math.atan(Math.tan((32.5 * Math.PI) / 180) / persp.aspect) * 180) / Math.PI; // ~65° horizontal, like a phone
+    persp.updateProjectionMatrix();
+    hud.textContent = `foto ${i + 1}/${photos.length}: ${p.id} (P: siguiente)`;
+  };
   const resize = () => {
     const w = container.clientWidth, h = container.clientHeight, half = 200;
     renderer.setSize(w, h);
@@ -108,10 +128,12 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
     if (k === 'g') grid.visible = !grid.visible;
     if (k === 'l') labels.forEach((l) => (l.visible = !l.visible));
     if (k === 't' && !walking) { cam = cam === persp ? ortho : persp; orbit.enabled = cam === persp; }
-    if (k === 'f') (walking ? stopWalk : startWalk)();
+    if (k === 'p' && photos.length) goPhoto(photoIdx + 1 < photos.length ? photoIdx + 1 : -1);
+    if (k === 'f') { fixed = false; persp.fov = 50; persp.updateProjectionMatrix(); (walking ? stopWalk : startWalk)(); }
   });
   addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
 
+  (window as any).__bosque = { renderer, goPhoto, photos: () => photos }; // debugging / capture helper
   let last = performance.now();
   renderer.setAnimationLoop((now) => {
     const dt = Math.min((now - last) / 1000, 0.1); last = now;
@@ -121,9 +143,9 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
       if (fwd) look.moveForward(fwd * v);
       if (side) look.moveRight(side * v);
       let { x, z } = persp.position;
-      for (const h of houses) [x, z] = pushOut(h, x, z, 0.4);
+      for (const h of colliders) [x, z] = pushOut(h, x, z, 0.4);
       persp.position.set(x, ground(x, z) + EYE, z);
-    } else orbit.update();
+    } else if (!fixed) orbit.update();
     renderer.render(scene, cam);
   });
 }
