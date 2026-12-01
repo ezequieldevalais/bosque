@@ -39,3 +39,14 @@ it('hip roof for tile "núcleo" stays inside eave + pitch height', () => {
   const g = houseGeometry(tj, ctx); g.computeBoundingBox();
   expect(g.boundingBox!.max.y).toBeCloseTo(2.6 + 4.5 * Math.tan((40 * Math.PI) / 180), 1);
 });
+
+it('shed (one-slope) wing: high wall reaches high_wall_m on the requested side only', () => {
+  const sj = { ...spec, wings: [{ center_px: [50, 50], w_m: 10, d_m: 6, rot_deg: 0, shed_roof: { high_side_bearing_deg: 270, high_wall_m: 5.25 } }] };
+  const g = houseGeometry(sj, ctx); g.computeBoundingBox();
+  const b = g.boundingBox!, p = g.getAttribute('position');
+  expect(b.max.y).toBeGreaterThan(5.2);
+  let hiWest = 0, hiEast = 0;
+  for (let i = 0; i < p.count; i++) if (p.getY(i) > 5) (p.getX(i) < 0 ? hiWest++ : hiEast++);
+  expect(hiWest).toBeGreaterThan(0);
+  expect(hiEast).toBe(0);
+});

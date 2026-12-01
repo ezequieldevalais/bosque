@@ -22,7 +22,8 @@
   "techo notablemente más oscuro (#3a2f2b en features.json): ¿otro material? no verificable",
   "alturas y aberturas: solo por analogía con mi casa, no medidas",
   "chimenea no vista",
-  "módulo/color: ver unknown de color"
+  "módulo/color: ver unknown de color",
+  "tapas de bronce, rejillas blancas, bajadas negras, cabios vistos y macetas de ventana vistos en fotos: sin modelar"
  ],
  "placement": {
   "px": [
@@ -137,8 +138,8 @@
   },
   "material": "chapa acanalada",
   "color_hex": [
-   "#3a2f2b",
-   "#2f3a52"
+   "#44474d",
+   "#33363b"
   ],
   "overhang_m": {
    "value": 0.5,
@@ -175,13 +176,13 @@
  "base": {
   "material": "laja rojiza (confirmado por el usuario: todas las casas)",
   "height_m": {
-   "value": 0.5,
+   "value": 0.7,
    "range": [
-    0.4,
-    0.7
+    0.6,
+    0.8
    ],
    "unit": "m",
-   "how": "foto-003, ~1/4 de puerta"
+   "how": "fotos de estación: laja multicolor con cuchilla de cemento ondulada"
   },
   "color_hex": [
    "#b0705a",
@@ -270,13 +271,13 @@
   "plinth": {
    "material": "piedra laja irregular poligonal, junta clara de mortero",
    "height_m": {
-    "value": 0.45,
+    "value": 0.7,
     "range": [
-     0.35,
-     0.55
+     0.6,
+     0.8
     ],
     "unit": "m",
-    "how": "foto-003: ~40 px con puerta 173 px = 2 m"
+    "how": "fotos de estación: laja multicolor con cuchilla de cemento ondulada"
    },
    "colors_hex": [
     "#b0705a",
@@ -460,5 +461,8 @@
   "method": "rectángulos rotados dibujados sobre bosque.png (library/aerial/casas-overlay.png, no versionado) y ajustados a ojo con zoom 4x",
   "tolerance_m": 2.5,
   "note": "rot_deg medido en px con y hacia abajo: eje w = (cos rot, sin rot); el caballete corre a lo largo de w"
- }
+ },
+ "photo_evidence": [
+  "techo carbón por analogía con los demás módulos"
+ ]
 }

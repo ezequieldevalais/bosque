@@ -3,7 +3,7 @@
  "type": "casas",
  "name": "Casa 5",
  "status": "tentative",
- "confidence": 0.2,
+ "confidence": 0.3,
  "module": "S5 verde oscuro (tentativo)",
  "sources": [
   {
@@ -15,6 +15,11 @@
     1075
    ],
    "note": "techos oscuros en forma de L/molinete con patio de pasto al S; casi tapada por coníferas; paredes no visibles"
+  },
+  {
+   "photo": "E09-S",
+   "region": "ver notas de la estación",
+   "note": "S5: verde medio #3a8450 visto a ~28 m (tentativo)"
   }
  ],
  "unknown": [
@@ -22,7 +27,8 @@
   "módulo sin asignar",
   "alturas y aberturas: solo por analogía con mi casa, no medidas",
   "chimenea no vista",
-  "módulo/color: ver unknown de color"
+  "módulo/color: ver unknown de color",
+  "tapas de bronce, rejillas blancas, bajadas negras, cabios vistos y macetas de ventana vistos en fotos: sin modelar"
  ],
  "placement": {
   "px": [
@@ -119,7 +125,7 @@
  "walls": {
   "material": "revoque grueso (por analogía con mi casa y foto-007)",
   "color_hex": [
-   "#1f4a2b",
+   "#3a8450",
    "#2f6a45"
   ],
   "texture": "desconocida"
@@ -137,8 +143,8 @@
   },
   "material": "chapa acanalada",
   "color_hex": [
-   "#2f3a52",
-   "#3a4558"
+   "#44474d",
+   "#33363b"
   ],
   "overhang_m": {
    "value": 0.5,
@@ -175,13 +181,13 @@
  "base": {
   "material": "laja rojiza (confirmado por el usuario: todas las casas)",
   "height_m": {
-   "value": 0.5,
+   "value": 0.7,
    "range": [
-    0.4,
-    0.7
+    0.6,
+    0.8
    ],
    "unit": "m",
-   "how": "foto-003, ~1/4 de puerta"
+   "how": "fotos de estación: laja multicolor con cuchilla de cemento ondulada"
   },
   "color_hex": [
    "#b0705a",
@@ -272,13 +278,13 @@
   "plinth": {
    "material": "piedra laja irregular poligonal, junta clara de mortero",
    "height_m": {
-    "value": 0.45,
+    "value": 0.7,
     "range": [
-     0.35,
-     0.55
+     0.6,
+     0.8
     ],
     "unit": "m",
-    "how": "foto-003: ~40 px con puerta 173 px = 2 m"
+    "how": "fotos de estación: laja multicolor con cuchilla de cemento ondulada"
    },
    "colors_hex": [
     "#b0705a",
@@ -462,5 +468,8 @@
   "method": "rectángulos rotados dibujados sobre bosque.png (library/aerial/casas-overlay.png, no versionado) y ajustados a ojo con zoom 4x",
   "tolerance_m": 2.5,
   "note": "rot_deg medido en px con y hacia abajo: eje w = (cos rot, sin rot); el caballete corre a lo largo de w"
- }
+ },
+ "photo_evidence": [
+  "S5: verde medio #3a8450 visto a ~28 m (tentativo)"
+ ]
 }

@@ -3,7 +3,7 @@
  "type": "casas",
  "name": "Casa 2",
  "status": "tentative",
- "confidence": 0.4,
+ "confidence": 0.5,
  "module": "S1 verde",
  "sources": [
   {
@@ -20,6 +20,31 @@
    "photo": "foto-007-camino-hacia-sureste",
    "region": "casa verde a la derecha del camino, ~25 m de la cámara; cerca de la punta del rumbo SE",
    "note": "foto-007: casa verde (S1 según usuario) cuya ubicación coincide con casa 2 por rumbo y distancia, tentativo"
+  },
+  {
+   "photo": "E02-E",
+   "region": "ver notas de la estación",
+   "note": "S1: chapa galvanizada gris claro; muro oeste ciego de ~5,5 m con cubierta de una agua (E02-E); zócalo más gris (sin aplicar)"
+  },
+  {
+   "photo": "E01-S",
+   "region": "ver notas de la estación",
+   "note": "S1: chapa galvanizada gris claro; muro oeste ciego de ~5,5 m con cubierta de una agua (E02-E); zócalo más gris (sin aplicar)"
+  },
+  {
+   "photo": "E01-O",
+   "region": "ver notas de la estación",
+   "note": "S1: chapa galvanizada gris claro; muro oeste ciego de ~5,5 m con cubierta de una agua (E02-E); zócalo más gris (sin aplicar)"
+  },
+  {
+   "photo": "E07-N",
+   "region": "ver notas de la estación",
+   "note": "S1: chapa galvanizada gris claro; muro oeste ciego de ~5,5 m con cubierta de una agua (E02-E); zócalo más gris (sin aplicar)"
+  },
+  {
+   "photo": "E05-O",
+   "region": "ver notas de la estación",
+   "note": "S1: chapa galvanizada gris claro; muro oeste ciego de ~5,5 m con cubierta de una agua (E02-E); zócalo más gris (sin aplicar)"
   }
  ],
  "unknown": [
@@ -27,7 +52,8 @@
   "tono de verde exacto (foto-007: verde medio, tipo #3d7a45 al sol; sombras más oscuras)",
   "alturas y aberturas: solo por analogía con mi casa, no medidas",
   "chimenea no vista",
-  "módulo/color: ver unknown de color"
+  "módulo/color: ver unknown de color",
+  "zócalo: en fotos S1/S2 se ve más gris que rojizo; se mantiene laja rojiza (hecho del usuario) hasta que confirme"
  ],
  "placement": {
   "px": [
@@ -96,7 +122,13 @@
    "ridge_dir": "caballete a lo largo de w, rumbo ENE-OSO (63 deg desde el N, eje sin sentido)",
    "note": "",
    "tentative": false,
-   "fit_residual_m_approx": 1.0
+   "fit_residual_m_approx": 1.0,
+   "shed_roof": {
+    "high_side_bearing_deg": 270,
+    "high_wall_m": 5.25,
+    "tentative": true,
+    "how": "muro ciego de 5-5,5 m con cubierta de una agua visto en foto; ala asignada por posición respecto de la estación"
+   }
   }
  ],
  "footprint_m": {
@@ -143,8 +175,8 @@
   },
   "material": "chapa acanalada",
   "color_hex": [
-   "#2f3a52",
-   "#3a4558"
+   "#8d949a",
+   "#a3aab0"
   ],
   "overhang_m": {
    "value": 0.5,
@@ -181,13 +213,13 @@
  "base": {
   "material": "laja rojiza (confirmado por el usuario: todas las casas)",
   "height_m": {
-   "value": 0.5,
+   "value": 0.7,
    "range": [
-    0.4,
-    0.7
+    0.6,
+    0.8
    ],
    "unit": "m",
-   "how": "foto-003, ~1/4 de puerta"
+   "how": "fotos de estación: laja multicolor con cuchilla de cemento ondulada"
   },
   "color_hex": [
    "#b0705a",
@@ -280,13 +312,13 @@
   "plinth": {
    "material": "piedra laja irregular poligonal, junta clara de mortero",
    "height_m": {
-    "value": 0.45,
+    "value": 0.7,
     "range": [
-     0.35,
-     0.55
+     0.6,
+     0.8
     ],
     "unit": "m",
-    "how": "foto-003: ~40 px con puerta 173 px = 2 m"
+    "how": "fotos de estación: laja multicolor con cuchilla de cemento ondulada"
    },
    "colors_hex": [
     "#b0705a",
@@ -471,5 +503,8 @@
   "method": "rectángulos rotados dibujados sobre bosque.png (library/aerial/casas-overlay.png, no versionado) y ajustados a ojo con zoom 4x",
   "tolerance_m": 1.0,
   "note": "rot_deg medido en px con y hacia abajo: eje w = (cos rot, sin rot); el caballete corre a lo largo de w"
- }
+ },
+ "photo_evidence": [
+  "S1: chapa galvanizada gris claro; muro oeste ciego de ~5,5 m con cubierta de una agua (E02-E); zócalo más gris (sin aplicar)"
+ ]
 }

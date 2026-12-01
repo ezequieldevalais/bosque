@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { pxToLocal, type Calibration } from '../geo';
 import { mulberry32, num } from './specs';
 
-export type Wing = { x: number; z: number; w: number; d: number; ry: number; name?: string; note?: string };
+export type Wing = { x: number; z: number; w: number; d: number; ry: number; name?: string; note?: string; shed?: { bearing: number; high: number } };
 export type Ctx = { c: Calibration; ground: (x: number, z: number) => number };
 
 const first = <T>(v: T | T[] | undefined, d: T): T => (Array.isArray(v) ? v[0] ?? d : v ?? d);
@@ -19,7 +19,7 @@ export function wingsOf(spec: any, c: Calibration): Wing[] {
     .filter((w: any) => w.center_px && w.center_px[0] != null && w.w_m && w.d_m)
     .map((w: any) => {
       const [x, z] = pxToLocal(c, w.center_px);
-      return { x, z, w: w.w_m, d: w.d_m, ry: (-(w.rot_deg ?? spec.placement?.rot_deg ?? 0) * Math.PI) / 180, name: w.name, note: w.note };
+      return { x, z, w: w.w_m, d: w.d_m, ry: (-(w.rot_deg ?? spec.placement?.rot_deg ?? 0) * Math.PI) / 180, name: w.name, note: w.note, shed: w.shed_roof && { bearing: w.shed_roof.high_side_bearing_deg, high: w.shed_roof.high_wall_m } };
     });
 }
 
@@ -66,7 +66,7 @@ export function houseGeometry(spec: any, ctx: Ctx): BufferGeometry {
   const ov = num(spec.roof?.overhang_m, 0.5);
   const plinthH = spec.id === 'galpon' ? 0 : num(spec.base?.height_m, 0.45); // user: reddish slate plinth on ALL houses (spec may lack `base`)
   const timber = spec.gables?.timber_color_hex as string | undefined;
-  const roofHex = first(spec.roof?.color_hex, '#2f3a52'), glassHex = '#1c2630';
+  const roofHex = first(spec.roof?.color_hex, '#3d4046'), glassHex = '#1c2630';
   const isTile = /teja/.test(spec.roof?.material ?? '');
   const win = (spec.openings ?? []).find((o: any) => /ventana/.test(o.kind));
   const ww = num(win?.w_m, 2.0), wh = num(win?.h_m, 1.2), frame = win?.frame_color_hex ?? '#2a2a2a';
@@ -124,6 +124,17 @@ export function houseGeometry(spec: any, ctx: Ctx): BufferGeometry {
       rib([a, eave, sp], [-a, eave, sp], [-Lh, ridge, 0], [Lh, ridge, 0]);
       add(tri(-a, eave, sp, -a, eave, -sp, -Lh, ridge, 0), roofHex, new Matrix4(), () => 0.95);
       add(tri(a, eave, -sp, a, eave, sp, Lh, ridge, 0), roofHex, new Matrix4(), () => 0.95);
+    } else if (wg.shed) { // blind wall (photos): one-slope roof rising to the outer side; bearing -> which local axis/sign is "high"
+      const bx = Math.sin((wg.shed.bearing * Math.PI) / 180), bz = -Math.cos((wg.shed.bearing * Math.PI) / 180);
+      const dx = bx * Math.cos(wg.ry) - bz * Math.sin(wg.ry), dz = bx * Math.sin(wg.ry) + bz * Math.cos(wg.ry);
+      const alongX = Math.abs(dx) > Math.abs(dz), sg = (alongX ? dx : dz) >= 0 ? 1 : -1, A = alongX ? w : d, B = alongX ? d : w; // A: slope direction, B: across
+      const hs = wg.shed.high, k = (hs - eave) / (A / 2 + ov), top = eave + k * (A + 2 * ov), P = (aa: number, bb: number, y: number) => (alongX ? [aa, y, bb] : [bb, y, aa]);
+      const lo = -sg * (A / 2 + ov), hi = sg * (A / 2 + ov), bw = B / 2 + ov;
+      rib(P(lo, -bw, eave), P(lo, bw, eave), P(hi, bw, top), P(hi, -bw, top));
+      for (const e of [B / 2 + 0.01, -B / 2 - 0.01]) add(tri(...P(-sg * A / 2, e, eave), ...P(sg * A / 2, e, eave), ...P(sg * A / 2, e, hs)), wallHex, new Matrix4(), tone);
+      const hw = sg * (A / 2 + 0.01);
+      add(tri(...P(hw, -B / 2, eave), ...P(hw, B / 2, eave), ...P(hw, B / 2, hs)), wallHex, new Matrix4(), tone);
+      add(tri(...P(hw, -B / 2, eave), ...P(hw, B / 2, hs), ...P(hw, -B / 2, hs)), wallHex, new Matrix4(), tone);
     } else {
       rib([-a, eave, -sp], [a, eave, -sp], [a, ridge, 0], [-a, ridge, 0]);
       rib([a, eave, sp], [-a, eave, sp], [-a, ridge, 0], [a, ridge, 0]);

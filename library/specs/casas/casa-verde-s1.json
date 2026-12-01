@@ -73,8 +73,8 @@
   },
   "material": "chapa acanalada oscura",
   "color_hex": [
-   "#3a4558",
-   "#2f3a52"
+   "#8d949a",
+   "#a3aab0"
   ],
   "overhang_m": {
    "value": 0.5,
@@ -171,5 +171,8 @@
  "module_confirmed_by_user": true,
  "user_facts": [
   "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta."
+ ],
+ "photo_evidence": [
+  "S1 galvanizado gris claro (E07-N, E05-O, E06-O)"
  ]
 }

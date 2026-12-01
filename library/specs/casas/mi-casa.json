@@ -3,7 +3,7 @@
  "type": "casas",
  "name": "Mi casa (módulo S4 amarillo)",
  "status": "confirmed",
- "confidence": 0.7,
+ "confidence": 0.6,
  "module": "S4 amarillo",
  "sources": [
   {
@@ -25,6 +25,26 @@
     800
    ],
    "note": "planta en molinete de 3-4 alas, techos oscuros"
+  },
+  {
+   "photo": "E08-E",
+   "region": "ver notas de la estación",
+   "note": "S4: amarillo limón #d8dc30; muro oeste ciego ~5,5 m (E08-E); mástil de antena ~9 m en el patio (mobiliario)"
+  },
+  {
+   "photo": "E06-E",
+   "region": "ver notas de la estación",
+   "note": "S4: amarillo limón #d8dc30; muro oeste ciego ~5,5 m (E08-E); mástil de antena ~9 m en el patio (mobiliario)"
+  },
+  {
+   "photo": "E07-E",
+   "region": "ver notas de la estación",
+   "note": "S4: amarillo limón #d8dc30; muro oeste ciego ~5,5 m (E08-E); mástil de antena ~9 m en el patio (mobiliario)"
+  },
+  {
+   "photo": "E09-N",
+   "region": "ver notas de la estación",
+   "note": "S4: amarillo limón #d8dc30; muro oeste ciego ~5,5 m (E08-E); mástil de antena ~9 m en el patio (mobiliario)"
   }
  ],
  "unknown": [
@@ -33,7 +53,8 @@
   "cantidad total de ventanas",
   "altura exacta de cumbrera",
   "orientación exacta del frente (foto-003 mira ~N, 15° E, estimado)",
-  "tipo de chimenea más allá de un caño metálico"
+  "tipo de chimenea más allá de un caño metálico",
+  "tapas de bronce, rejillas blancas, bajadas negras, cabios vistos y macetas de ventana vistos en fotos: sin modelar"
  ],
  "placement": {
   "px": [
@@ -72,7 +93,13 @@
    "ridge_dir": "caballete a lo largo de w, rumbo ENE-OSO (63 deg desde el N, eje sin sentido)",
    "note": "lateral con frontón y marquesina vista en foto-004 (a confirmar cuál ala)",
    "tentative": false,
-   "fit_residual_m_approx": 1.0
+   "fit_residual_m_approx": 1.0,
+   "shed_roof": {
+    "high_side_bearing_deg": 270,
+    "high_wall_m": 5.25,
+    "tentative": true,
+    "how": "muro ciego de 5-5,5 m con cubierta de una agua visto en foto; ala asignada por posición respecto de la estación"
+   }
   },
   {
    "name": "ala SO",
@@ -131,9 +158,9 @@
  "walls": {
   "material": "revoque grueso a la llana (estuco rústico)",
   "color_hex": [
-   "#c9cf3a",
-   "#b9c43c",
-   "#a8b030"
+   "#d8dc30",
+   "#cfd32c",
+   "#b9c43c"
   ],
   "texture": "rugosa, irregular, con 'mordidos' y parches; sombras de árboles en 003 (tonos más oscuros #a8b030 en sombra, #d6dc4a al sol)"
  },
@@ -150,8 +177,8 @@
   },
   "material": "chapa acanalada",
   "color_hex": [
-   "#2f3a52",
-   "#3a4558"
+   "#44474d",
+   "#33363b"
   ],
   "overhang_m": {
    "value": 0.5,
@@ -188,13 +215,13 @@
  "base": {
   "material": "laja rojiza (confirmado por el usuario: todas las casas)",
   "height_m": {
-   "value": 0.5,
+   "value": 0.7,
    "range": [
-    0.4,
-    0.7
+    0.6,
+    0.8
    ],
    "unit": "m",
-   "how": "foto-003, ~1/4 de puerta"
+   "how": "fotos de estación: laja multicolor con cuchilla de cemento ondulada"
   },
   "color_hex": [
    "#b0705a",
@@ -314,13 +341,13 @@
   "plinth": {
    "material": "piedra laja irregular poligonal, junta clara de mortero",
    "height_m": {
-    "value": 0.45,
+    "value": 0.7,
     "range": [
-     0.35,
-     0.55
+     0.6,
+     0.8
     ],
     "unit": "m",
-    "how": "foto-003: ~40 px con puerta 173 px = 2 m"
+    "how": "fotos de estación: laja multicolor con cuchilla de cemento ondulada"
    },
    "colors_hex": [
     "#b0705a",
@@ -522,5 +549,8 @@
   "method": "rectángulos rotados dibujados sobre bosque.png (library/aerial/casas-overlay.png, no versionado) y ajustados a ojo con zoom 4x",
   "tolerance_m": 1.0,
   "note": "rot_deg medido en px con y hacia abajo: eje w = (cos rot, sin rot); el caballete corre a lo largo de w"
- }
+ },
+ "photo_evidence": [
+  "S4: amarillo limón #d8dc30; muro oeste ciego ~5,5 m (E08-E); mástil de antena ~9 m en el patio (mobiliario)"
+ ]
 }

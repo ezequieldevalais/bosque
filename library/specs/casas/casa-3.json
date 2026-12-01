@@ -3,7 +3,7 @@
  "type": "casas",
  "name": "Casa 3",
  "status": "tentative",
- "confidence": 0.35,
+ "confidence": 0.45,
  "module": "S3 naranja claro",
  "sources": [
   {
@@ -20,6 +20,31 @@
    "photo": "foto-004-camino-desde-mi-casa",
    "region": "fondo izquierdo: volumen naranja con frente de ventanas bajo frontones, trampolín y juegos de niños en el jardín",
    "note": "foto-004: probablemente casa 3 o 5 de las del fondo; no se sabe cuál"
+  },
+  {
+   "photo": "E05-S",
+   "region": "ver notas de la estación",
+   "note": "S3: dos tonos (naranja #e08a2a y crema #e8c080); frontones 35-40°; muro norte ciego ~5 m (E05-S); caños sobre el techo NO modelados (pregunta pendiente)"
+  },
+  {
+   "photo": "E06-E",
+   "region": "ver notas de la estación",
+   "note": "S3: dos tonos (naranja #e08a2a y crema #e8c080); frontones 35-40°; muro norte ciego ~5 m (E05-S); caños sobre el techo NO modelados (pregunta pendiente)"
+  },
+  {
+   "photo": "E08-N",
+   "region": "ver notas de la estación",
+   "note": "S3: dos tonos (naranja #e08a2a y crema #e8c080); frontones 35-40°; muro norte ciego ~5 m (E05-S); caños sobre el techo NO modelados (pregunta pendiente)"
+  },
+  {
+   "photo": "E01-E",
+   "region": "ver notas de la estación",
+   "note": "S3: dos tonos (naranja #e08a2a y crema #e8c080); frontones 35-40°; muro norte ciego ~5 m (E05-S); caños sobre el techo NO modelados (pregunta pendiente)"
+  },
+  {
+   "photo": "E04-S",
+   "region": "ver notas de la estación",
+   "note": "S3: dos tonos (naranja #e08a2a y crema #e8c080); frontones 35-40°; muro norte ciego ~5 m (E05-S); caños sobre el techo NO modelados (pregunta pendiente)"
   }
  ],
  "unknown": [
@@ -27,7 +52,8 @@
   "cuál de las casas naranja de foto-004 es casa 3",
   "alturas y aberturas: solo por analogía con mi casa, no medidas",
   "chimenea no vista",
-  "módulo/color: ver unknown de color"
+  "módulo/color: ver unknown de color",
+  "tapas de bronce, rejillas blancas, bajadas negras, cabios vistos y macetas de ventana vistos en fotos: sin modelar"
  ],
  "placement": {
   "px": [
@@ -51,7 +77,13 @@
    "ridge_dir": "caballete a lo largo de w, rumbo SE-NO (125 deg desde el N, eje sin sentido)",
    "note": "",
    "tentative": true,
-   "fit_residual_m_approx": 1.0
+   "fit_residual_m_approx": 1.0,
+   "shed_roof": {
+    "high_side_bearing_deg": 0,
+    "high_wall_m": 5.25,
+    "tentative": true,
+    "how": "muro ciego de 5-5,5 m con cubierta de una agua visto en foto; ala asignada por posición respecto de la estación"
+   }
   },
   {
    "name": "ala E",
@@ -124,26 +156,26 @@
  "walls": {
   "material": "revoque grueso (por analogía con mi casa y foto-007)",
   "color_hex": [
-   "#f2b36b",
-   "#e0924a"
+   "#e08a2a",
+   "#e8c080"
   ],
   "texture": "naranja rugoso, revoque grueso; zócalo de piedra con juntas claras (foto-004)"
  },
  "roof": {
   "type": "dos aguas + faldones (cada ala con su cumbrera)",
   "pitch_deg": {
-   "value": 30,
+   "value": 36,
    "range": [
-    22,
-    38
+    35,
+    40
    ],
    "unit": "deg",
-   "how": "fotos 003/004/007: pendiente moderada, frontones ~60-65° de ángulo en cumbrera"
+   "how": "fotos de estación: frontones/faldones de 35-40° (el usuario había dicho ~30° para el techo principal: pregunta pendiente)"
   },
   "material": "chapa acanalada",
   "color_hex": [
-   "#2f3a52",
-   "#3a4558"
+   "#44474d",
+   "#33363b"
   ],
   "overhang_m": {
    "value": 0.5,
@@ -180,13 +212,13 @@
  "base": {
   "material": "laja rojiza (confirmado por el usuario: todas las casas)",
   "height_m": {
-   "value": 0.5,
+   "value": 0.7,
    "range": [
-    0.4,
-    0.7
+    0.6,
+    0.8
    ],
    "unit": "m",
-   "how": "foto-003, ~1/4 de puerta"
+   "how": "fotos de estación: laja multicolor con cuchilla de cemento ondulada"
   },
   "color_hex": [
    "#b0705a",
@@ -277,13 +309,13 @@
   "plinth": {
    "material": "piedra laja irregular poligonal, junta clara de mortero",
    "height_m": {
-    "value": 0.45,
+    "value": 0.7,
     "range": [
-     0.35,
-     0.55
+     0.6,
+     0.8
     ],
     "unit": "m",
-    "how": "foto-003: ~40 px con puerta 173 px = 2 m"
+    "how": "fotos de estación: laja multicolor con cuchilla de cemento ondulada"
    },
    "colors_hex": [
     "#b0705a",
@@ -467,5 +499,8 @@
   "method": "rectángulos rotados dibujados sobre bosque.png (library/aerial/casas-overlay.png, no versionado) y ajustados a ojo con zoom 4x",
   "tolerance_m": 1.0,
   "note": "rot_deg medido en px con y hacia abajo: eje w = (cos rot, sin rot); el caballete corre a lo largo de w"
- }
+ },
+ "photo_evidence": [
+  "S3: dos tonos (naranja #e08a2a y crema #e8c080); frontones 35-40°; muro norte ciego ~5 m (E05-S); caños sobre el techo NO modelados (pregunta pendiente)"
+ ]
 }
