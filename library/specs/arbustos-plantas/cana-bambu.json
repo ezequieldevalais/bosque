@@ -1,0 +1,98 @@
+{
+ "id": "cana-bambu",
+ "type": "arbustos-plantas",
+ "name": "Caña / bambú",
+ "status": "tentative",
+ "confidence": 0.4,
+ "sources": [
+  {
+   "photo": "E04-S",
+   "region": "ver notas de la estación",
+   "note": "matas de caña a ~4 m"
+  },
+  {
+   "photo": "E06-E",
+   "region": "ver notas de la estación",
+   "note": "macizo de caña a ~4 m"
+  }
+ ],
+ "unknown": [
+  "especie (el usuario no la nombró)"
+ ],
+ "placement": {
+  "points": [
+   {
+    "px": [
+     1612,
+     379
+    ],
+    "n": 3,
+    "spread_m": 6
+   },
+   {
+    "px": [
+     1668,
+     668
+    ],
+    "n": 3,
+    "spread_m": 6
+   }
+  ],
+  "note": "posiciones trianguladas desde estaciones (±5-8 m)"
+ },
+ "species": {
+  "common": "Caña",
+  "scientific": "Arundo / Phyllostachys sp.",
+  "confidence": 0.4,
+  "alternatives": [
+   "cortadera"
+  ],
+  "distinguishing_features": [
+   "matas altas de hojas lanceoladas finas"
+  ]
+ },
+ "form": "redondo",
+ "dimensions": {
+  "height_m": {
+   "value": 2,
+   "range": [
+    1.5,
+    2.5
+   ],
+   "unit": "m",
+   "how": "fotos de estación"
+  },
+  "crown_diameter_m": {
+   "value": 3,
+   "unit": "m",
+   "how": "fotos de estación"
+  },
+  "trunk_diameter_m": {
+   "value": 0.03,
+   "unit": "m",
+   "how": "estimado"
+  }
+ },
+ "foliage": {
+  "colors_hex": [
+   "#8aa84a",
+   "#a8b85a",
+   "#6f9a3a"
+  ],
+  "texture": "matas altas de hojas lanceoladas finas",
+  "density": "medio",
+  "season": "primavera"
+ },
+ "trunk": {
+  "color_hex": "#8a9a4a",
+  "bark": "no visible"
+ },
+ "render_hints": {
+  "technique": "instanced",
+  "lod": [
+   "3 niveles"
+  ],
+  "triangle_budget": 400,
+  "variations": 3
+ }
+}

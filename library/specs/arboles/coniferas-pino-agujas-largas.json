@@ -1,0 +1,125 @@
+{
+ "id": "coniferas-pino-agujas-largas",
+ "type": "arboles",
+ "name": "Pino de agujas largas",
+ "status": "tentative",
+ "confidence": 0.35,
+ "sources": [
+  {
+   "photo": "E02-S",
+   "region": "ver notas de la estación",
+   "note": "pino a ~10 m"
+  },
+  {
+   "photo": "E04-E",
+   "region": "ver notas de la estación",
+   "note": "pino a ~8 m"
+  },
+  {
+   "photo": "E04-N",
+   "region": "ver notas de la estación",
+   "note": "pinos de agujas largas"
+  },
+  {
+   "photo": "E09-O",
+   "region": "ver notas de la estación",
+   "note": "pino a la izquierda al fondo"
+  }
+ ],
+ "unknown": [
+  "especie exacta"
+ ],
+ "placement": {
+  "points": [
+   {
+    "px": [
+     1391,
+     592
+    ],
+    "n": 1,
+    "spread_m": 0
+   },
+   {
+    "px": [
+     1650,
+     339
+    ],
+    "n": 1,
+    "spread_m": 0
+   },
+   {
+    "px": [
+     1631,
+     297
+    ],
+    "n": 1,
+    "spread_m": 0
+   },
+   {
+    "px": [
+     1582,
+     910
+    ],
+    "n": 1,
+    "spread_m": 0
+   }
+  ],
+  "note": "posiciones trianguladas desde estaciones (±5-8 m)"
+ },
+ "species": {
+  "common": "Pino de agujas largas (fascículos de 5)",
+  "scientific": "Pinus sp.",
+  "confidence": 0.35,
+  "alternatives": [
+   "Pinus ponderosa",
+   "Pinus patula"
+  ],
+  "distinguishing_features": [
+   "agujas largas azul-verdosas en fascículos, conos"
+  ]
+ },
+ "form": "cónico irregular",
+ "dimensions": {
+  "height_m": {
+   "value": 12,
+   "range": [
+    10,
+    14
+   ],
+   "unit": "m",
+   "how": "fotos de estación"
+  },
+  "crown_diameter_m": {
+   "value": 6,
+   "unit": "m",
+   "how": "fotos de estación"
+  },
+  "trunk_diameter_m": {
+   "value": 0.35,
+   "unit": "m",
+   "how": "estimado"
+  }
+ },
+ "foliage": {
+  "colors_hex": [
+   "#4f7a5a",
+   "#3f6a5a",
+   "#6a8a6a"
+  ],
+  "texture": "agujas largas azul-verdosas en fascículos, conos",
+  "density": "medio",
+  "season": "primavera"
+ },
+ "trunk": {
+  "color_hex": "#5a4a3a",
+  "bark": "no visible"
+ },
+ "render_hints": {
+  "technique": "instanced",
+  "lod": [
+   "3 niveles"
+  ],
+  "triangle_budget": 400,
+  "variations": 3
+ }
+}

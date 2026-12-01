@@ -132,3 +132,16 @@ export function hedgePoints(road: any, c: Calibration, side: 1 | -1, spacing = 1
   }
   return out;
 }
+
+/** Regular row of points on the outer side of a ring road (away from `center`, local m), every `spacing` m at width/2+offset; points on top of other roads (`others`: discs) are skipped. */
+export function ringHedge(road: any, c: Calibration, center: [number, number], offset: number, spacing: number, others: { x: number; z: number; r: number }[] = []): { x: number; z: number; i: number }[] {
+  const wf = widthFn(road, c), out: { x: number; z: number; i: number }[] = [];
+  let i = 0;
+  for (const line of asLines(road.placement.polyline_px)) for (const run of runs(c, line, spacing)) for (const p of run) {
+    i++;
+    const off = wf(p.x, p.z) / 2 + offset, nx = p.tz, nz = -p.tx, sg = (p.x - center[0]) * nx + (p.z - center[1]) * nz >= 0 ? 1 : -1;
+    const x = p.x + nx * sg * off, z = p.z + nz * sg * off;
+    if (!others.some((o) => Math.hypot(o.x - x, o.z - z) < o.r)) out.push({ x, z, i });
+  }
+  return out;
+}

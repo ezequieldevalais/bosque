@@ -8,6 +8,21 @@
    "photo": "foto-006-parque-hacia-sur",
    "region": "[540,690,725,800] derecha; [310,690,420,770] izquierda con flores más tenues",
    "note": "montículos densos, flores amarillo intenso"
+  },
+  {
+   "photo": "E07-S",
+   "region": "ver notas de la estación",
+   "note": "retama en flor a 3-4 m al sur de E07 (el spec la ponía a ~23 m)"
+  },
+  {
+   "photo": "E08-O",
+   "region": "ver notas de la estación",
+   "note": "3 macizos de retama a ~25 m"
+  },
+  {
+   "photo": "E06-N",
+   "region": "ver notas de la estación",
+   "note": "retamas junto a las señales"
   }
  ],
  "species": {
@@ -65,10 +80,28 @@
  "placement": {
   "note": "al fondo del parque común; 2-3 montículos juntos al borde sur del parque",
   "px": [
-   1590,
-   810
+   1559,
+   709
   ],
-  "rot_deg": 0
+  "rot_deg": 0,
+  "points": [
+   {
+    "px": [
+     1569,
+     686
+    ],
+    "n": 3,
+    "spread_m": 6
+   },
+   {
+    "px": [
+     1585,
+     547
+    ],
+    "n": 2,
+    "spread_m": 6
+   }
+  ]
  },
  "unknown": [
   "especie (retama/tojo/otra)",

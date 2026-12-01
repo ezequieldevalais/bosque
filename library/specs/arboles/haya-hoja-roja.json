@@ -1,0 +1,85 @@
+{
+ "id": "haya-hoja-roja",
+ "type": "arboles",
+ "name": "Árbol de hoja rojo-vinosa",
+ "status": "tentative",
+ "confidence": 0.4,
+ "sources": [
+  {
+   "photo": "E06-S",
+   "region": "ver notas de la estación",
+   "note": "caducifolio de hoja rojo-vinosa a ~25 m"
+  }
+ ],
+ "unknown": [
+  "especie (haya o ciruelo purpúreo)"
+ ],
+ "placement": {
+  "points": [
+   {
+    "px": [
+     1626,
+     795
+    ],
+    "n": 1,
+    "spread_m": 0
+   }
+  ],
+  "note": "posiciones trianguladas desde estaciones (±5-8 m)"
+ },
+ "species": {
+  "common": "Haya purpúrea / ciruelo purpúreo",
+  "scientific": "Fagus sylvatica f. purpurea",
+  "confidence": 0.4,
+  "alternatives": [
+   "Prunus cerasifera atropurpurea"
+  ],
+  "distinguishing_features": [
+   "hoja entera rojo-vinosa"
+  ]
+ },
+ "form": "redondo",
+ "dimensions": {
+  "height_m": {
+   "value": 8,
+   "range": [
+    6,
+    10
+   ],
+   "unit": "m",
+   "how": "fotos de estación"
+  },
+  "crown_diameter_m": {
+   "value": 5,
+   "unit": "m",
+   "how": "fotos de estación"
+  },
+  "trunk_diameter_m": {
+   "value": 0.3,
+   "unit": "m",
+   "how": "estimado"
+  }
+ },
+ "foliage": {
+  "colors_hex": [
+   "#6a2a3a",
+   "#4a1f2c",
+   "#7d3a46"
+  ],
+  "texture": "hoja entera rojo-vinosa",
+  "density": "medio",
+  "season": "primavera"
+ },
+ "trunk": {
+  "color_hex": "#4a3a3a",
+  "bark": "no visible"
+ },
+ "render_hints": {
+  "technique": "instanced",
+  "lod": [
+   "3 niveles"
+  ],
+  "triangle_budget": 400,
+  "variations": 3
+ }
+}

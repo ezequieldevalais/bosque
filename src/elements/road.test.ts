@@ -50,3 +50,15 @@ it('hedge runs on the requested side at width/2 + gap', () => {
   expect(h.length).toBeGreaterThan(50);
   for (const p of h) expect(p.z - (500 - 500) ).toBeGreaterThan(0);
 });
+
+import { ringHedge } from './road';
+import { pxToLocal } from '../geo';
+it('ringHedge: points sit on the outer side of the ring, regularly spaced', () => {
+  const ring = { width_m: 4, placement: { polyline_px: [[400, 500], [500, 400], [600, 500], [500, 600], [400, 500]] } };
+  const mid = pxToLocal(c, [500, 500]), pts = ringHedge(ring, c, mid, 1, 2);
+  expect(pts.length).toBeGreaterThan(10);
+  const rRing = Math.hypot(...[0, 1].map((k) => pxToLocal(c, [400, 500])[k] - mid[k]));
+  for (const p of pts) expect(Math.hypot(p.x - mid[0], p.z - mid[1])).toBeGreaterThan(rRing * 0.7 + 2); // rhombus: diagonal sides are closer to the center than the vertices
+  const none = ringHedge(ring, c, mid, 1, 2, [{ x: mid[0], z: mid[1], r: 1e6 }]);
+  expect(none).toHaveLength(0);
+});

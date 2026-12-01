@@ -1,0 +1,96 @@
+{
+ "id": "laburno",
+ "type": "arboles",
+ "name": "Laburno (lluvia de oro)",
+ "status": "tentative",
+ "confidence": 0.4,
+ "sources": [
+  {
+   "photo": "E08-S",
+   "region": "ver notas de la estación",
+   "note": "laburno de ~5 m"
+  },
+  {
+   "photo": "E09-E",
+   "region": "ver notas de la estación",
+   "note": "laburno grande de ~6 m"
+  }
+ ],
+ "unknown": [
+  "si son 1 o 2 árboles (E08-S y E09-E distan ~7 m)"
+ ],
+ "placement": {
+  "points": [
+   {
+    "px": [
+     1708,
+     813
+    ],
+    "n": 1,
+    "spread_m": 0
+   },
+   {
+    "px": [
+     1723,
+     851
+    ],
+    "n": 1,
+    "spread_m": 0
+   }
+  ],
+  "note": "posiciones trianguladas desde estaciones (±5-8 m)"
+ },
+ "species": {
+  "common": "Laburno",
+  "scientific": "Laburnum anagyroides",
+  "confidence": 0.4,
+  "alternatives": [],
+  "distinguishing_features": [
+   "racimos amarillos colgantes, vainas secas"
+  ]
+ },
+ "form": "redondo",
+ "dimensions": {
+  "height_m": {
+   "value": 5.5,
+   "range": [
+    5,
+    6
+   ],
+   "unit": "m",
+   "how": "fotos de estación"
+  },
+  "crown_diameter_m": {
+   "value": 4.5,
+   "unit": "m",
+   "how": "fotos de estación"
+  },
+  "trunk_diameter_m": {
+   "value": 0.2,
+   "unit": "m",
+   "how": "estimado"
+  }
+ },
+ "foliage": {
+  "colors_hex": [
+   "#7bb050",
+   "#5f9a3c",
+   "#e8d030"
+  ],
+  "texture": "racimos amarillos colgantes, vainas secas",
+  "density": "medio",
+  "season": "primavera"
+ },
+ "trunk": {
+  "color_hex": "#5a4a3a",
+  "bark": "no visible"
+ },
+ "render_hints": {
+  "technique": "instanced",
+  "lod": [
+   "3 niveles"
+  ],
+  "triangle_budget": 400,
+  "variations": 3
+ }
+}

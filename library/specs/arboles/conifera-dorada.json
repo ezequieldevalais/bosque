@@ -8,6 +8,31 @@
    "photo": "foto-007-camino-hacia-sureste",
    "region": "[0,660,470,1262] primer plano izquierda; [480,690,700,880] al fondo derecha",
    "note": "ramillas planas verdes en el interior y amarillo-dorado en las puntas"
+  },
+  {
+   "photo": "E01-N",
+   "region": "ver notas de la estación",
+   "note": "seto continuo de cipreses dorados"
+  },
+  {
+   "photo": "E02-S",
+   "region": "ver notas de la estación",
+   "note": "seto continuo de cipreses dorados"
+  },
+  {
+   "photo": "E03-E",
+   "region": "ver notas de la estación",
+   "note": "seto continuo de cipreses dorados"
+  },
+  {
+   "photo": "E03-S",
+   "region": "ver notas de la estación",
+   "note": "seto continuo de cipreses dorados"
+  },
+  {
+   "photo": "E04-O",
+   "region": "ver notas de la estación",
+   "note": "seto continuo de cipreses dorados"
   }
  ],
  "species": {
@@ -81,7 +106,8 @@
  },
  "unknown": [
   "especie/cultivar",
-  "cantidad (hay 4-5 ejemplares en foto-007)"
+  "cantidad (hay 4-5 ejemplares en foto-007)",
+  "tramo de cipreses verdes al sur de S1 (E03-E: dorado-verdes) sin confirmar; alturas hasta 5 m con tramo verde"
  ],
  "render_hints": {
   "technique": "instanced",
@@ -94,6 +120,23 @@
  },
  "status": "tentative",
  "user_facts": [
-  "Usuario: recuerda que el nombre incluye 'limón' (probable ciprés limón, Cupressus macrocarpa 'Goldcrest'); son los cercanos al módulo verde (S1)."
- ]
+  "Usuario: recuerda que el nombre incluye 'limón' (probable ciprés limón, Cupressus macrocarpa 'Goldcrest'); son los cercanos al módulo verde (S1).",
+  "Usuario: los cipreses dorados son hileras plantadas (setos continuos), con espaciado regular."
+ ],
+ "hedges": {
+  "roads": [
+   "camino-anillo-S1",
+   "camino-anillo-S2"
+  ],
+  "side": "exterior del anillo",
+  "offset_m": 1.2,
+  "spacing_m": 1.2,
+  "height_m": {
+   "range": [
+    2.2,
+    4.2
+   ]
+  },
+  "how": "hileras plantadas (usuario): setos continuos de 2-5 m a lo largo del exterior del óvalo S1, del arco S2 y al sur de S1; espaciado regular ~1,2 m"
+ }
 }

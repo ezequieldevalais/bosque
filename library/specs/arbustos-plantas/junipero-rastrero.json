@@ -1,0 +1,95 @@
+{
+ "id": "junipero-rastrero",
+ "type": "arbustos-plantas",
+ "name": "Enebro / juníperos rastreros",
+ "status": "tentative",
+ "confidence": 0.4,
+ "sources": [
+  {
+   "photo": "E01-N",
+   "region": "ver notas de la estación",
+   "note": "conífera rastrera frente a la casa roja"
+  },
+  {
+   "photo": "E01-E",
+   "region": "ver notas de la estación",
+   "note": "junípero en el frente de S2"
+  },
+  {
+   "photo": "E02-E",
+   "region": "ver notas de la estación",
+   "note": "arbusto tendido en primer plano"
+  }
+ ],
+ "unknown": [
+  "posición ±5 m"
+ ],
+ "placement": {
+  "points": [
+   {
+    "px": [
+     1549,
+     459
+    ],
+    "n": 3,
+    "spread_m": 5
+   }
+  ],
+  "note": "posiciones trianguladas desde estaciones (±5-8 m)"
+ },
+ "species": {
+  "common": "Juníper rastrero",
+  "scientific": "Juniperus horizontalis",
+  "confidence": 0.4,
+  "alternatives": [
+   "Juniperus sabina"
+  ],
+  "distinguishing_features": [
+   "conífera rastrera verde oscura"
+  ]
+ },
+ "form": "redondo",
+ "dimensions": {
+  "height_m": {
+   "value": 0.8,
+   "range": [
+    0.5,
+    1.2
+   ],
+   "unit": "m",
+   "how": "fotos de estación"
+  },
+  "crown_diameter_m": {
+   "value": 3.5,
+   "unit": "m",
+   "how": "fotos de estación"
+  },
+  "trunk_diameter_m": {
+   "value": 0.05,
+   "unit": "m",
+   "how": "estimado"
+  }
+ },
+ "foliage": {
+  "colors_hex": [
+   "#3f6a4a",
+   "#4f7a55",
+   "#35604a"
+  ],
+  "texture": "conífera rastrera verde oscura",
+  "density": "medio",
+  "season": "primavera"
+ },
+ "trunk": {
+  "color_hex": "#5a4a3a",
+  "bark": "no visible"
+ },
+ "render_hints": {
+  "technique": "instanced",
+  "lod": [
+   "3 niveles"
+  ],
+  "triangle_budget": 400,
+  "variations": 3
+ }
+}

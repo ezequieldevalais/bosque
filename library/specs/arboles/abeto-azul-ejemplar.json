@@ -8,6 +8,21 @@
    "photo": "foto-004-camino-desde-mi-casa",
    "region": "[0,0,520,800] ejemplar grande a la izquierda; [880,380,1060,560] ejemplar chico en el medio",
    "note": "follaje gris-azulado, ramas en pisos"
+  },
+  {
+   "photo": "E08-S",
+   "region": "ver notas de la estación",
+   "note": "muro de abetos azules"
+  },
+  {
+   "photo": "E09-N",
+   "region": "ver notas de la estación",
+   "note": "muro de abetos azules"
+  },
+  {
+   "photo": "E09-O",
+   "region": "ver notas de la estación",
+   "note": "muro de abetos azules"
   }
  ],
  "species": {
@@ -112,6 +127,34 @@
  },
  "status": "tentative",
  "user_facts": [
-  "Usuario: posiblemente Picea pungens."
- ]
+  "Usuario: posiblemente Picea pungens.",
+  "Usuario: el muro de abetos azules al oeste del camino sur de S4 es una hilera plantada."
+ ],
+ "wall_row": {
+  "polyline_px": [
+   [
+    1652,
+    790
+   ],
+   [
+    1648,
+    815
+   ],
+   [
+    1642,
+    840
+   ],
+   [
+    1632,
+    862
+   ],
+   [
+    1618,
+    880
+   ]
+  ],
+  "spacing_m": 4.2,
+  "height_m": 11,
+  "how": "hilera plantada (usuario) de ~5 abetos azules de 10-12 m al oeste del camino al sur de S4 (E08-S/O, E09-N/E/O)"
+ }
 }

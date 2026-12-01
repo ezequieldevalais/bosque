@@ -1,0 +1,98 @@
+{
+ "id": "serbal",
+ "type": "arboles",
+ "name": "Serbal de cazadores",
+ "status": "tentative",
+ "confidence": 0.4,
+ "sources": [
+  {
+   "photo": "E05-E",
+   "region": "ver notas de la estación",
+   "note": "serbales a la izquierda"
+  },
+  {
+   "photo": "E05-N",
+   "region": "ver notas de la estación",
+   "note": "serbal a ~4 m"
+  }
+ ],
+ "unknown": [
+  "si es 1 o 2 ejemplares"
+ ],
+ "placement": {
+  "points": [
+   {
+    "px": [
+     1714,
+     456
+    ],
+    "n": 1,
+    "spread_m": 0
+   },
+   {
+    "px": [
+     1690,
+     444
+    ],
+    "n": 1,
+    "spread_m": 0
+   }
+  ],
+  "note": "posiciones trianguladas desde estaciones (±5-8 m)"
+ },
+ "species": {
+  "common": "Serbal de cazadores",
+  "scientific": "Sorbus aucuparia",
+  "confidence": 0.4,
+  "alternatives": [
+   "fresno"
+  ],
+  "distinguishing_features": [
+   "hoja compuesta pinnada, corimbos blancos"
+  ]
+ },
+ "form": "redondo",
+ "dimensions": {
+  "height_m": {
+   "value": 8,
+   "range": [
+    6,
+    9
+   ],
+   "unit": "m",
+   "how": "fotos de estación"
+  },
+  "crown_diameter_m": {
+   "value": 7,
+   "unit": "m",
+   "how": "fotos de estación"
+  },
+  "trunk_diameter_m": {
+   "value": 0.25,
+   "unit": "m",
+   "how": "estimado"
+  }
+ },
+ "foliage": {
+  "colors_hex": [
+   "#6f9a3c",
+   "#4f7f2e",
+   "#a8c870"
+  ],
+  "texture": "hoja compuesta pinnada, corimbos blancos",
+  "density": "medio",
+  "season": "primavera"
+ },
+ "trunk": {
+  "color_hex": "#6a5a4a",
+  "bark": "no visible"
+ },
+ "render_hints": {
+  "technique": "instanced",
+  "lod": [
+   "3 niveles"
+  ],
+  "triangle_budget": 400,
+  "variations": 3
+ }
+}

@@ -2,7 +2,7 @@ import { startScene } from './scene';
 import { placeHouses, type HouseSpec } from './houses';
 import { scatterTrees, inQuad } from './trees';
 import { rowTrees, type PlacedTree } from './elements/tree';
-import { hedgePoints, roadSamples, withClosedRings } from './elements/road';
+import { hedgePoints, ringHedge, roadSamples, withClosedRings } from './elements/road';
 import { islandCenter } from './elements/island';
 import { wingsOf } from './elements/house';
 import { specsOf, num } from './elements/specs';
@@ -43,6 +43,23 @@ for (const id of ['casa-2', 'casa-3']) if (w0(id)) near('arbusto-redondo-verde',
 
 const isla = specsOf('pasto-suelo')['isla-empalme-s4'];
 if (isla?.tree) { const [x, z] = islandCenter(isla, cal); planted.push({ x, z, h: num(isla.tree.height_m, 5), sp: isla.tree.species }); }
+
+// species with explicit points (placement.points: [{px, n, spread_m}]) from the station photos
+for (const sp of Object.values({ ...A, ...S }) as any[]) for (const q of sp.placement?.points ?? []) near(sp.id, q.n, q.spread_m, q.px);
+// user: planted rows -> regular spacing, no jitter. Blue spruce wall west of the southern road
+const wall = A['abeto-azul-ejemplar']?.wall_row;
+if (wall) planted.push(...rowTrees(cal, [wall.polyline_px], wall.spacing_m, 1, 0, { id: 'abeto-azul-ejemplar', h: wall.height_m }, 8, 0.2));
+// golden cypress hedges on the outer side of the S1 / S2 rings (continuous, 2-5 m)
+const hd = A['conifera-dorada']?.hedges, allRoads = withClosedRings(Object.values(specsOf('camino-terreno')), Object.values(casas));
+if (hd) for (const id of hd.roads as string[]) {
+  const road = allRoads.find((r) => r.id === id), n = /S(\d)$/.exec(id)![1];
+  const ws = Object.values(casas).find((h: any) => String(h.module ?? '').startsWith('S' + n))?.wings?.filter((w: any) => w.center_px?.[0] != null);
+  if (!road || !ws?.length) continue;
+  const mid = pxToLocal(cal, [ws.reduce((t: number, w: any) => t + w.center_px[0], 0) / ws.length, ws.reduce((t: number, w: any) => t + w.center_px[1], 0) / ws.length]);
+  const others = roadSamples(allRoads.filter((r) => r.id !== id), cal, 0.8);
+  const [lo, hi] = hd.height_m.range as [number, number];
+  for (const p of ringHedge(road, cal, mid, hd.offset_m, hd.spacing_m, others)) planted.push({ x: p.x, z: p.z, h: lo + (hi - lo) * (0.5 + 0.5 * Math.sin(p.i * 0.045 + n.charCodeAt(0))), sp: 'conifera-dorada' });
+}
 
 const roadSamplesAll = roadSamples(withClosedRings(Object.values(specsOf('camino-terreno')), Object.values(casas)), cal, 3, wingsOf(casas['galpon'] ?? {}, cal)); // whole gravel network
 // live hedge between camino-entrada and Campichuelo (spec camino-entrada.edges, south side); shrub species from the specs

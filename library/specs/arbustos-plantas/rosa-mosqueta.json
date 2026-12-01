@@ -1,0 +1,98 @@
+{
+ "id": "rosa-mosqueta",
+ "type": "arbustos-plantas",
+ "name": "Rosa mosqueta / espino con zarzas",
+ "status": "tentative",
+ "confidence": 0.4,
+ "sources": [
+  {
+   "photo": "E07-S",
+   "region": "ver notas de la estación",
+   "note": "espinos/rosa mosqueta y zarzas a ~5 m"
+  },
+  {
+   "photo": "E07-O",
+   "region": "ver notas de la estación",
+   "note": "matorral a ~8 m"
+  }
+ ],
+ "unknown": [
+  "el \"bosque denso\" del oeste del parque es en realidad este matorral"
+ ],
+ "placement": {
+  "points": [
+   {
+    "px": [
+     1550,
+     716
+    ],
+    "n": 2,
+    "spread_m": 6
+   },
+   {
+    "px": [
+     1521,
+     709
+    ],
+    "n": 2,
+    "spread_m": 6
+   }
+  ],
+  "note": "posiciones trianguladas desde estaciones (±5-8 m)"
+ },
+ "species": {
+  "common": "Rosa mosqueta",
+  "scientific": "Rosa rubiginosa",
+  "confidence": 0.4,
+  "alternatives": [
+   "Crataegus monogyna"
+  ],
+  "distinguishing_features": [
+   "matorral espinoso con zarzas"
+  ]
+ },
+ "form": "redondo",
+ "dimensions": {
+  "height_m": {
+   "value": 2.5,
+   "range": [
+    2,
+    3
+   ],
+   "unit": "m",
+   "how": "fotos de estación"
+  },
+  "crown_diameter_m": {
+   "value": 4,
+   "unit": "m",
+   "how": "fotos de estación"
+  },
+  "trunk_diameter_m": {
+   "value": 0.05,
+   "unit": "m",
+   "how": "estimado"
+  }
+ },
+ "foliage": {
+  "colors_hex": [
+   "#4f7a30",
+   "#6a8a3a",
+   "#d86a8a"
+  ],
+  "texture": "matorral espinoso con zarzas",
+  "density": "medio",
+  "season": "primavera"
+ },
+ "trunk": {
+  "color_hex": "#5a4a3a",
+  "bark": "no visible"
+ },
+ "render_hints": {
+  "technique": "instanced",
+  "lod": [
+   "3 niveles"
+  ],
+  "triangle_budget": 400,
+  "variations": 3
+ }
+}

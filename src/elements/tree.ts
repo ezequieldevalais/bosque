@@ -90,15 +90,15 @@ export function treeGeometry(spec: any, variant = 0, level: number | boolean = 0
 }
 
 /** Trees every `spacing` m along each polyline (px), `rows` parallel rows `rowGap` m apart, 1 m jitter. */
-export function rowTrees(c: Calibration, lines: [number, number][][], spacing: number, rows: number, rowGap: number, spec: { id: string; h: number }, seed = 5): PlacedTree[] {
+export function rowTrees(c: Calibration, lines: [number, number][][], spacing: number, rows: number, rowGap: number, spec: { id: string; h: number }, seed = 5, jitter = 1): PlacedTree[] {
   const rnd = mulberry32(seed), out: PlacedTree[] = [];
   for (const line of lines) {
     const pts = line.map((p) => pxToLocal(c, p));
     for (let i = 0; i + 1 < pts.length; i++) {
       const [x0, z0] = pts[i], [x1, z1] = pts[i + 1], len = Math.hypot(x1 - x0, z1 - z0), nx = -(z1 - z0) / len, nz = (x1 - x0) / len;
       for (let s = 0; s < len; s += spacing) for (let r = 0; r < rows; r++) {
-        const off = (r - (rows - 1) / 2) * rowGap + (rnd() - 0.5) * 2, t = s / len;
-        out.push({ x: x0 + (x1 - x0) * t + nx * off, z: z0 + (z1 - z0) * t + nz * off + (rnd() - 0.5), h: spec.h * (0.8 + rnd() * 0.4), sp: spec.id });
+        const off = (r - (rows - 1) / 2) * rowGap + (rnd() - 0.5) * 2 * jitter, t = s / len;
+        out.push({ x: x0 + (x1 - x0) * t + nx * off, z: z0 + (z1 - z0) * t + nz * off + (rnd() - 0.5) * jitter, h: spec.h * (0.8 + rnd() * 0.4), sp: spec.id });
       }
     }
   }
