@@ -8,18 +8,28 @@
    "photo": "aerial-008-satellites-pro-limpia-z19",
    "region": "traza sobre bosque.png (ver placement)",
    "note": "cenital, luz de verano, camino gris-beige claro entre el verde"
+  },
+  {
+   "photo": "E05-E",
+   "region": "ver notas de la estación",
+   "note": "cruce entre S2 y S3 ensanchado a ~8-9 m (E05-E/O)"
+  },
+  {
+   "photo": "E05-O",
+   "region": "ver notas de la estación",
+   "note": "cruce entre S2 y S3 ensanchado a ~8-9 m (E05-E/O)"
   }
  ],
  "material": "ripio (grava gris/beige fina con arena)",
  "surface": "ripio (grava gris/beige fina con arena)",
  "width_m": {
-  "value": 4.5,
+  "value": 3.75,
   "range": [
    3.5,
-   5.5
+   4
   ],
   "unit": "m",
-  "how": "mediana ~26 px / 5,3 m; ramal parcial, tomado de 6-24 puntos"
+  "how": "usuario: caminos secundarios que rodean las casas, pasa un solo auto (~3,5-4 m); fotos E01/E09-E daban 4,5-5 m"
  },
  "colors_hex": [
   "#b6ae98",
@@ -83,5 +93,19 @@
  ],
  "status": "tentative",
  "closed": true,
- "closed_note": "Usuario: todas las casas/módulos (S1–S6) tienen una calle que los rodea (anillo completo); el cierre fuera de lo visible es inferido."
+ "closed_note": "Usuario: todas las casas/módulos (S1–S6) tienen una calle que los rodea (anillo completo); el cierre fuera de lo visible es inferido.",
+ "width_zones": [
+  {
+   "center_px": [
+    1677,
+    483
+   ],
+   "radius_m": 12,
+   "width_m": 9,
+   "how": "cruce entre S2 y S3 ensanchado a ~8-9 m (E05-E/O)"
+  }
+ ],
+ "user_facts": [
+  "Usuario: los anillos son secundarios, ~3,5-4 m (un solo auto); el tronco E01-E09 es el más ancho (~7 m típico, 6,5-9 m)."
+ ]
 }

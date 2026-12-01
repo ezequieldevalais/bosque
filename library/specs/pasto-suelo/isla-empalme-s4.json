@@ -1,0 +1,19 @@
+{
+ "id": "isla-empalme-s4",
+ "type": "pasto-suelo",
+ "name": "Isla verde del empalme de S4 (abeto azul y cantos)",
+ "status": "tentative",
+ "confidence": 0.55,
+ "sources": [
+  {"photo": "E08-N", "region": "centro, a ~8-14 m", "note": "isla triangular de ~5x8 m con césped, cantos grandes (hasta 0,5 m) y un abeto azul de ~5 m; el camino se parte en dos ramas"},
+  {"photo": "E09-N", "region": "al fondo, a ~20-25 m", "note": "la misma isla vista desde el sur (confirma que el GPS de E08 era erróneo)"}
+ ],
+ "unknown": ["forma exacta (triangular vs elíptica)", "posición ±4 m (triangulada desde la posición planificada de E08)", "si el abeto azul es joven o viejo (5 m, copa 3,5-4 m)"],
+ "placement": {"px": [1682, 700], "rot_deg": 20, "note": "rot_deg: eje largo respecto del norte, horario"},
+ "size_m": {"length": 8, "width": 5},
+ "height_cm": 8,
+ "colors_hex": ["#6b8f3c", "#7a9a45"],
+ "stones": {"count": 16, "size_cm": [25, 55], "colors_hex": ["#c8c8c2", "#a0a09a", "#6a6560"]},
+ "tree": {"species": "abeto-azul-ejemplar", "height_m": 5},
+ "render_hints": {"technique": "mesh + instanced", "lod": [], "triangle_budget": 400, "variations": 1}
+}

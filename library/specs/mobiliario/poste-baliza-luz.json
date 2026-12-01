@@ -13,6 +13,26 @@
    "photo": "foto-004-camino-desde-mi-casa",
    "region": "[350,500,540,650]",
    "note": "varios postes iguales a lo largo del borde oeste del camino"
+  },
+  {
+   "photo": "E06-S",
+   "region": "ver notas de la estación",
+   "note": "separación vista 6-10 m"
+  },
+  {
+   "photo": "E07-E",
+   "region": "ver notas de la estación",
+   "note": "separación vista 6-10 m"
+  },
+  {
+   "photo": "E08-N",
+   "region": "ver notas de la estación",
+   "note": "separación vista 6-10 m"
+  },
+  {
+   "photo": "E09-N",
+   "region": "ver notas de la estación",
+   "note": "separación vista 6-10 m"
   }
  ],
  "dimensions_m": {
@@ -91,11 +111,12 @@
   "Usuario: todos iguales, separación aprox. 5 m."
  ],
  "spacing_m": {
-  "value": 5,
+  "value": 7,
   "range": [
-   4,
-   6
+   5,
+   10
   ],
-  "how": "usuario"
+  "unit": "m",
+  "how": "fotos E06-S/E07-E/E08-N: ~6-10 m entre postes; el usuario dijo ~5 m (se conserva en user_facts)"
  }
 }

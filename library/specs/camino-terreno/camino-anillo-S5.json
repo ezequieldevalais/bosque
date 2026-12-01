@@ -13,13 +13,13 @@
  "material": "ripio (grava gris/beige fina con arena)",
  "surface": "ripio (grava gris/beige fina con arena)",
  "width_m": {
-  "value": 4,
+  "value": 3.75,
   "range": [
-   3,
-   5
+   3.5,
+   4
   ],
   "unit": "m",
-  "how": "23-26 px / 5,3; tierra/ripio más angosto, pocas mediciones"
+  "how": "usuario: caminos secundarios que rodean las casas, pasa un solo auto (~3,5-4 m); fotos E01/E09-E daban 4,5-5 m"
  },
  "colors_hex": [
   "#b6ae98",
@@ -91,5 +91,8 @@
  ],
  "status": "tentative",
  "closed": true,
- "closed_note": "Usuario: todas las casas/módulos (S1–S6) tienen una calle que los rodea (anillo completo); el cierre fuera de lo visible es inferido."
+ "closed_note": "Usuario: todas las casas/módulos (S1–S6) tienen una calle que los rodea (anillo completo); el cierre fuera de lo visible es inferido.",
+ "user_facts": [
+  "Usuario: los anillos son secundarios, ~3,5-4 m (un solo auto); el tronco E01-E09 es el más ancho (~7 m típico, 6,5-9 m)."
+ ]
 }

@@ -8,18 +8,23 @@
    "photo": "aerial-008-satellites-pro-limpia-z19",
    "region": "traza sobre bosque.png (ver placement)",
    "note": "cenital, luz de verano, camino gris-beige claro entre el verde"
+  },
+  {
+   "photo": "E03-O",
+   "region": "ver notas de la estación",
+   "note": "ensanche tipo estacionamiento chico al sur de S1 con isla de cantos y roca (E03-O, ~9 m)"
   }
  ],
  "material": "ripio (grava gris/beige fina con arena)",
  "surface": "ripio (grava gris/beige fina con arena)",
  "width_m": {
-  "value": 4.5,
+  "value": 3.75,
   "range": [
    3.5,
-   5.5
+   4
   ],
   "unit": "m",
-  "how": "mediana ~26 px / 5,3 m; ramal parcial, tomado de 6-24 puntos"
+  "how": "usuario: caminos secundarios que rodean las casas, pasa un solo auto (~3,5-4 m); fotos E01/E09-E daban 4,5-5 m"
  },
  "colors_hex": [
   "#b6ae98",
@@ -159,5 +164,19 @@
   "no se asigna módulo a casas por este camino; el vínculo módulo-anillo viene de la posición de los marcadores de features.json"
  ],
  "status": "tentative",
- "closed": true
+ "closed": true,
+ "width_zones": [
+  {
+   "center_px": [
+    1442,
+    610
+   ],
+   "radius_m": 12,
+   "width_m": 9,
+   "how": "ensanche tipo estacionamiento chico al sur de S1 con isla de cantos y roca (E03-O, ~9 m)"
+  }
+ ],
+ "user_facts": [
+  "Usuario: los anillos son secundarios, ~3,5-4 m (un solo auto); el tronco E01-E09 es el más ancho (~7 m típico, 6,5-9 m)."
+ ]
 }

@@ -1,6 +1,6 @@
 import { BufferGeometry, CanvasTexture, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshLambertMaterial, RepeatWrapping, SRGBColorSpace } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import type { Calibration } from '../geo';
+import { pxToLocal, type Calibration } from '../geo';
 import { asLines, runs } from './polyline';
 import { pushOut, type Box } from '../houses';
 import { mulberry32, num } from './specs';
@@ -9,16 +9,27 @@ export const ROAD_LIFT = 0.12; // m above the terrain sample; polygonOffset hand
 export const TILE_M = 8; // texture repeat along the road
 export const END_FADE_M = 2.5; // free ends dissolve into the terrain; where another road overlaps, it hides the fade
 
+/** Width (m) at a local point: spec width_m, eased toward each `width_zones` entry {center_px, radius_m, width_m} (wider at junctions / small parking, photos E03/E05/E08/E09). */
+export function widthFn(spec: any, c: Calibration): (x: number, z: number) => number {
+  const base = num(spec.width_m, 4.5), zs = (spec.width_zones ?? []).map((z: any) => ({ p: pxToLocal(c, z.center_px), r: z.radius_m as number, w: z.width_m as number }));
+  return (x, z) => {
+    let w = base;
+    for (const q of zs) { const t = Math.min(1, Math.max(0, (Math.hypot(x - q.p[0], z - q.p[1]) / q.r - 0.5) * 2)); w = q.w + (w - q.w) * t * t * (3 - 2 * t); }
+    return w;
+  };
+}
+
 /** Ribbon geometry (+u across, +v along every TILE_M m) draped on the ground along the spec polyline(s). */
 export function roadGeometry(spec: any, c: Calibration, ground: (x: number, z: number) => number, avoid: Box[] = []): BufferGeometry {
-  const half = num(spec.width_m, 4.5) / 2, pos: number[] = [], uv: number[] = [], idx: number[] = [], col: number[] = [];
+  const wf = widthFn(spec, c), half0 = num(spec.width_m, 4.5) / 2, pos: number[] = [], uv: number[] = [], idx: number[] = [], col: number[] = [];
   for (const line of asLines(spec.placement.polyline_px)) for (const run0 of runs(c, line, 2)) {
-    const run = avoid.length ? routeAround(run0, avoid, half + 0.5) : run0;
+    const run = avoid.length ? routeAround(run0, avoid, half0 + 0.5) : run0;
     const base = pos.length / 3;
     let d = 0;
     const total = run.reduce((t, p, i) => t + (i ? Math.hypot(p.x - run[i - 1].x, p.z - run[i - 1].z) : 0), 0);
     run.forEach((p, i) => {
       if (i) d += Math.hypot(p.x - run[i - 1].x, p.z - run[i - 1].z);
+      const half = wf(p.x, p.z) / 2;
       for (const s of [1, -1]) { const x = p.x + p.tz * s * half, z = p.z - p.tx * s * half; pos.push(x, ground(x, z) + ROAD_LIFT, z); uv.push(s > 0 ? 0 : 1, d / TILE_M); col.push(1, 1, 1, Math.min(1, d / END_FADE_M, (total - d) / END_FADE_M)); }
       if (i) { const a = base + (i - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
     });
@@ -73,7 +84,7 @@ export function buildRoads(specs: any[], c: Calibration, ground: (x: number, z: 
 /** Disc samples (local m) covering every road, for keeping trees/grass off the gravel (margin m beyond each edge). */
 export function roadSamples(specs: any[], c: Calibration, margin = 3, avoid: Box[] = []): { x: number; z: number; r: number }[] {
   const out: { x: number; z: number; r: number }[] = [];
-  for (const s of specs) for (const line of asLines(s.placement.polyline_px)) for (const run0 of runs(c, line, 3)) for (const p of (avoid.length ? routeAround(run0, avoid, num(s.width_m, 4.5) / 2 + 0.5) : run0)) out.push({ x: p.x, z: p.z, r: num(s.width_m, 4.5) / 2 + margin });
+  for (const s of specs) { const wf = widthFn(s, c); for (const line of asLines(s.placement.polyline_px)) for (const run0 of runs(c, line, 3)) for (const p of (avoid.length ? routeAround(run0, avoid, num(s.width_m, 4.5) / 2 + 0.5) : run0)) out.push({ x: p.x, z: p.z, r: wf(p.x, p.z) / 2 + margin }); }
   return out;
 }
 

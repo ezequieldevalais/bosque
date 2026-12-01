@@ -18,18 +18,38 @@
    "photo": "foto-007-camino-hacia-sureste",
    "region": "camino",
    "note": "ripio claro y seco, borde de canto rodado"
+  },
+  {
+   "photo": "E06-S",
+   "region": "ver notas de la estación",
+   "note": "ancho del tronco 6,5-9 m"
+  },
+  {
+   "photo": "E08-N",
+   "region": "ver notas de la estación",
+   "note": "ancho del tronco 6,5-9 m"
+  },
+  {
+   "photo": "E09-N",
+   "region": "ver notas de la estación",
+   "note": "ancho del tronco 6,5-9 m"
+  },
+  {
+   "photo": "E09-O",
+   "region": "ver notas de la estación",
+   "note": "ancho del tronco 6,5-9 m"
   }
  ],
  "material": "ripio (grava gris/beige fina con arena)",
  "surface": "ripio (grava gris/beige fina con arena)",
  "width_m": {
-  "value": 4.5,
+  "value": 7,
   "range": [
-   3.5,
-   5.5
+   6.5,
+   9
   ],
   "unit": "m",
-  "how": "mediana de 26 px perpendiculares al eje en la cenital (24-30 px entre 10-26 puntos) / 5,3 px/m = 4,9 m incluyendo banquina de ripio suelto; sin banquina ~4,5 m; en foto-004 cabe un auto de 1,8 m con ~2 m libres a cada lado"
+  "how": "usuario: tronco E01-E09 más ancho, ~7 m típico; fotos E06-S 6,5 m, E08-N 9 m, E09-N 7,5 m"
  },
  "colors_hex": [
   "#b6ae98",
@@ -228,6 +248,36 @@
  ],
  "status": "tentative",
  "user_facts": [
-  "Usuario: el galpón no está sobre el camino."
+  "Usuario: el galpón no está sobre el camino.",
+  "Usuario: el camino principal E01-E09 (tronco) es el más ancho: 6,5-9 m, ~7 m típico; ya no es duda \"ensanche por uso\"."
+ ],
+ "width_zones": [
+  {
+   "center_px": [
+    1535,
+    510
+   ],
+   "radius_m": 22,
+   "width_m": 4,
+   "how": "norte de la bifurcación: ramas de anillos S1/S2 (~4,5-5 m, E01)"
+  },
+  {
+   "center_px": [
+    1690,
+    735
+   ],
+   "radius_m": 14,
+   "width_m": 9,
+   "how": "empalme S4 con isla (E08-N, E09-N)"
+  },
+  {
+   "center_px": [
+    1697,
+    830
+   ],
+   "radius_m": 12,
+   "width_m": 7.5,
+   "how": "E09-N: ~7,5 m"
+  }
  ]
 }

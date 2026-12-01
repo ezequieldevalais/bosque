@@ -3,6 +3,7 @@ import { placeHouses, type HouseSpec } from './houses';
 import { scatterTrees, inQuad } from './trees';
 import { rowTrees, type PlacedTree } from './elements/tree';
 import { hedgePoints, roadSamples, withClosedRings } from './elements/road';
+import { islandCenter } from './elements/island';
 import { wingsOf } from './elements/house';
 import { specsOf, num } from './elements/specs';
 import { pxToLocal } from './geo';
@@ -39,6 +40,9 @@ near('conifera-dorada', 3, 6); near('arbol-caducifolio-grande', 1, 0); near('esp
 const w0 = (id: string) => casas[id]?.wings?.[0]?.center_px as [number, number] | undefined;
 if (w0('mi-casa')) near('abedul-joven', 2, 3, [w0('mi-casa')![0] - 25, w0('mi-casa')![1] + 25]);
 for (const id of ['casa-2', 'casa-3']) if (w0(id)) near('arbusto-redondo-verde', 3, 4, [w0(id)![0] + 20, w0(id)![1] + 20]);
+
+const isla = specsOf('pasto-suelo')['isla-empalme-s4'];
+if (isla?.tree) { const [x, z] = islandCenter(isla, cal); planted.push({ x, z, h: num(isla.tree.height_m, 5), sp: isla.tree.species }); }
 
 const roadSamplesAll = roadSamples(withClosedRings(Object.values(specsOf('camino-terreno')), Object.values(casas)), cal, 3, wingsOf(casas['galpon'] ?? {}, cal)); // whole gravel network
 // live hedge between camino-entrada and Campichuelo (spec camino-entrada.edges, south side); shrub species from the specs

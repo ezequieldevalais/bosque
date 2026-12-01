@@ -18,35 +18,55 @@
    "photo": "foto-007-camino-hacia-sureste",
    "region": "[0,740,170,900]",
    "note": "hilera a la izquierda del ripio"
+  },
+  {
+   "photo": "E06-S",
+   "region": "ver notas de la estación",
+   "note": "cantos de borde 20-70 cm"
+  },
+  {
+   "photo": "E08-O",
+   "region": "ver notas de la estación",
+   "note": "cantos de borde 20-70 cm"
+  },
+  {
+   "photo": "E09-E",
+   "region": "ver notas de la estación",
+   "note": "cantos de borde 20-70 cm"
+  },
+  {
+   "photo": "E03-O",
+   "region": "ver notas de la estación",
+   "note": "cantos de borde 20-70 cm"
   }
  ],
  "size_cm": {
   "min": {
-   "value": 15,
+   "value": 20,
    "range": [
-    10,
-    20
+    15,
+    25
    ],
    "unit": "cm",
-   "how": "chicas del tramo izquierdo en foto-004"
+   "how": "fotos de estación"
   },
   "typical": {
-   "value": 35,
+   "value": 40,
    "range": [
-    25,
-    45
+    30,
+    50
    ],
    "unit": "cm",
-   "how": "ancho ~100 px en foto-006 con cámara a 1,5 m y ~1,5 m de distancia; compara con rueda del auto (0,65 m)"
+   "how": "E06-S, E08-O, E09: cantos grandes"
   },
   "max": {
-   "value": 55,
+   "value": 70,
    "range": [
-    45,
-    70
+    55,
+    80
    ],
    "unit": "cm",
-   "how": "grandes de la derecha en foto-004"
+   "how": "boulders sueltos de ~0,7 m (E03-O)"
   }
  },
  "shape": "elipsoides achatados, cantos redondeados, algunos angulosos-redondeados; apoyados en su cara más ancha",
@@ -84,7 +104,8 @@
  },
  "unknown": [
   "largo total de hilera",
-  "tramos donde faltan piedras"
+  "tramos donde faltan piedras",
+  "en S1 y S2 el borde es discontinuo o queda bajo el seto (fotos E01/E02); aquí se modela solo el tronco"
  ],
  "render_hints": {
   "technique": "instanced",

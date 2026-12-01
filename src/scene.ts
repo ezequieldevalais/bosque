@@ -11,6 +11,7 @@ import { buildRoads, roadSamples, withClosedRings } from './elements/road';
 import { buildStones, placeStones } from './elements/stones';
 import { sampleDem, type Dem } from './dem';
 import { latLngToLocal, type Calibration } from './geo';
+import { islandMesh, islandStones } from './elements/island';
 import { buildTrees, type PlacedTree } from './elements/tree';
 
 const EYE = 1.7;
@@ -44,6 +45,8 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   const camino = specsOf('camino-terreno')['camino-interno-ripio'];
   const piedras = specsOf('piedras-borde')['canto-rodado-camino-interno'];
   if (camino && piedras) scene.add(buildStones(placeStones(piedras, camino, c), ground));
+  const isla = specsOf('pasto-suelo')['isla-empalme-s4'];
+  if (isla) { scene.add(islandMesh(isla, c, ground)); scene.add(buildStones(islandStones(isla, c), ground)); }
   const poste = specsOf('mobiliario')['poste-baliza-luz'];
   if (poste && camino) scene.add(buildPoles(poste, camino, c, ground));
   const colliders: Box[] = casas.flatMap((s) => wingsOf(s, c));
