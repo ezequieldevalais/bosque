@@ -23,14 +23,15 @@ for (const f of fs.readdirSync('library/specs/casas')) {
   const dims = W.map((w) => [Math.max(w.w_m, w.d_m), Math.min(w.w_m, w.d_m)]);
   const near0 = stations.map(([x, z]) => Math.min(...W.map((w, j) => boxDist(x, z, ctr[j], w.w_m, w.d_m, w.rot_deg))));
   let best;
-  for (const lim of [3.5, 2.5, 1.5, 0.8, -9]) { if (best) break; // relax the camera clearance until a layout fits
+  for (const lim of [3.5, 2.5, 2, 1.5, 0.8, -9]) { if (best) break; // relax the camera clearance until a layout fits
   for (const mir of [1, -1]) {
     const order = [0, 1, 2, 3].sort((a, b) => mir * (ang[a] - ang[b])); // cycle order in the frame
     for (const th0 of W.flatMap((w) => [w.rot_deg, w.rot_deg + 90])) for (let k = 0; k < 4; k++) for (const extra of [0, 1, 2, 3, 4, 5, 6, 7, 8]) {
       const th = (th0 * Math.PI) / 180, sl = [0, 1, 2, 3].map((j) => order[(j + k) % 4]); // sl[slot] = wing
       const S = extra + Math.max(...[0, 1, 2, 3].map((j) => dims[sl[j]][0] + dims[sl[(j + 1) % 4]][1]));
       const w = [0, 1, 2, 3].map((j) => S - dims[sl[(j + 1) % 4]][1]), d = [0, 1, 2, 3].map((j) => dims[sl[j]][1]);
-      if (S - d[0] - d[2] < PATIO || S - d[1] - d[3] < PATIO) continue; // the patio must stay a patio
+      const PAT = lim >= 2.5 ? PATIO : 3.5; // a camera too close forces a smaller patio
+      if (S - d[0] - d[2] < PAT || S - d[1] - d[3] < PAT) continue; // the patio must stay a patio
       const fr = [[-S / 2 + w[0] / 2, -S / 2 + d[0] / 2], [S / 2 - d[1] / 2, -S / 2 + w[1] / 2], [S / 2 - w[2] / 2, S / 2 - d[2] / 2], [-S / 2 + d[3] / 2, S / 2 - w[3] / 2]];
       const wp = fr.map(([a, b]) => [c[0] + a * Math.cos(th) - mir * b * Math.sin(th), c[1] + a * Math.sin(th) + mir * b * Math.cos(th)]);
       if (stations.some(([x, z], q) => Math.min(...[0, 1, 2, 3].map((j) => boxDist(x, z, wp[j], w[j], d[j], th0 + (j % 2 ? 90 : 0)))) < Math.min(lim, near0[q]) - 0.5)) continue;
