@@ -201,7 +201,7 @@ export function buildConstrucciones(ctx: Ctx): { id: string; removable: boolean;
     const mesh = (g: BufferGeometry, m: any, order = 0) => { const q = new Mesh(g, m); q.renderOrder = order; grp.add(q); return q; };
     if (spec.id.startsWith('pasillo')) {
       const path = corridorPath(spec, ctx.c);
-      mesh(corridorGeometry(spec, path, ctx.ground), new MeshLambertMaterial({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), 2);
+      mesh(corridorGeometry(spec, path, ctx.ground), new MeshLambertMaterial({ vertexColors: true, side: DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), 2);
     } else {
       const f = footprintOf(spec, ctx.c)!, g0 = ctx.ground(f.x, f.z), cos = Math.cos(f.ry), sin = Math.sin(f.ry);
       const rel = (lx: number, lz: number) => ctx.ground(f.x + lx * cos + lz * sin, f.z - lx * sin + lz * cos) - g0;

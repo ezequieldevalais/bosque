@@ -149,7 +149,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   });
   addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
 
-  (window as any).__bosque = { renderer, scene, removibles, goPhoto, photos: () => photos }; // debugging / capture helper
+  (window as any).__bosque = { renderer, scene, removibles, persp, ortho, orbit, goPhoto, photos: () => photos }; // debugging / capture helper
   let last = performance.now();
   renderer.setAnimationLoop((now) => {
     const dt = Math.min((now - last) / 1000, 0.1); last = now;
