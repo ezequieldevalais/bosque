@@ -45,5 +45,7 @@
  "material": "concreto",
  "user_facts": [
   "Usuario: amarillo = un pozo redondo de 1 m de profundidad, de concreto."
- ]
+ ],
+ "modeled_as": "anillo de concreto (pared 0,3 m, borde 0,3 m sobre el terreno) con pared interior y fondo hasta 1 m bajo el centro; el terreno NO se excava, así que se ve un fondo oscuro a nivel del suelo dentro del anillo",
+ "doubt": "la marca amarilla mide ~10,4 m (rango real probable 3–10,4 m); se modeló con el diámetro del spec (10,4 m). Confirmar el diámetro real con el usuario."
 }

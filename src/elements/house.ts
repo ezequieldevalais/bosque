@@ -24,7 +24,7 @@ export function wingsOf(spec: any, c: Calibration): Wing[] {
 }
 
 type Shade = (x: number, y: number, z: number) => number;
-function paint(g: BufferGeometry, hex: string, m: Matrix4, shade?: Shade): BufferGeometry {
+export function paint(g: BufferGeometry, hex: string, m: Matrix4, shade?: Shade): BufferGeometry {
   g.applyMatrix4(m);
   const ng = g.index ? g.toNonIndexed() : g;
   ng.deleteAttribute('uv');
@@ -35,16 +35,16 @@ function paint(g: BufferGeometry, hex: string, m: Matrix4, shade?: Shade): Buffe
   return ng;
 }
 
-function beam(a: Vector3, b: Vector3, t: number): { g: BufferGeometry; m: Matrix4 } {
+export function beam(a: Vector3, b: Vector3, t: number): { g: BufferGeometry; m: Matrix4 } {
   const len = a.distanceTo(b);
   const q = new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), b.clone().sub(a).normalize());
   return { g: new BoxGeometry(t, t, len), m: new Matrix4().compose(a.clone().add(b).multiplyScalar(0.5), q, new Vector3(1, 1, 1)) };
 }
 
-const tri = (...p: number[]) => { const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute(p, 3)); g.computeVertexNormals(); return g; };
+export const tri = (...p: number[]) => { const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute(p, 3)); g.computeVertexNormals(); return g; };
 
 /** Ribbed sheet: quad p0-p1 (low edge) / p3-p2 (high edge) cut into strips along the edge; strips alternate in tone (corrugation lines run down the slope). */
-function ribbed(p0: number[], p1: number[], p2: number[], p3: number[], rib = 0.3): { g: BufferGeometry; tones: number[] } {
+export function ribbed(p0: number[], p1: number[], p2: number[], p3: number[], rib = 0.3): { g: BufferGeometry; tones: number[] } {
   const n = Math.max(1, Math.round(Math.hypot(p1[0] - p0[0], p1[2] - p0[2]) / rib)), pos: number[] = [], tones: number[] = [];
   const L = (a: number[], b: number[], t: number) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   for (let i = 0; i < n; i++) {

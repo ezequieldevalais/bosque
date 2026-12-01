@@ -5,6 +5,7 @@ import { rowTrees, type PlacedTree } from './elements/tree';
 import { hedgePoints, moduleOfRoad, ringHedge, roadSamples } from './elements/road';
 import { islandCenter } from './elements/island';
 import { wingsOf } from './elements/house';
+import { clearOf, obstacles, solids } from './elements/construcciones';
 import { specsOf, num } from './elements/specs';
 import { pxToLocal } from './geo';
 import type { Calibration } from './geo';
@@ -50,7 +51,7 @@ for (const sp of Object.values({ ...A, ...S }) as any[]) for (const q of sp.plac
 const wall = A['abeto-azul-ejemplar']?.wall_row;
 if (wall) planted.push(...rowTrees(cal, [wall.polyline_px], wall.spacing_m, 1, 0, { id: 'abeto-azul-ejemplar', h: wall.height_m }, 8, 0.2));
 // golden cypress hedges on the outer side of the rings of the modules listed in the spec (hedges.modules); rings are the `secundario` roads, assigned to their nearest module
-const hd = A['conifera-dorada']?.hedges, allRoads = Object.values(specsOf('camino-terreno')), shed = wingsOf(casas['galpon'] ?? {}, cal);
+const hd = A['conifera-dorada']?.hedges, allRoads = Object.values(specsOf('camino-terreno')), shed = [...wingsOf(casas['galpon'] ?? {}, cal), ...solids(cal)];
 const modCenter: Record<string, [number, number]> = {};
 for (const m of new Set(Object.values(casas).map((h: any) => /^S\d/.exec(h.module ?? '')?.[0]).filter(Boolean) as string[])) {
   const ws = Object.values(casas).filter((h: any) => h.module?.startsWith(m)).flatMap((h: any) => h.wings ?? []).filter((w: any) => w.center_px?.[0] != null);
@@ -76,6 +77,7 @@ for (const poly of (lw ? [lw.polygon_px, ...(lw.others ?? [])] : []) as [number,
   for (let x = Math.min(...xs); x <= Math.max(...xs); x += 20) for (let y = Math.min(...ys); y <= Math.max(...ys); y += 20) if (inQuad(poly, [x, y])) { const [lx, lz] = pxToLocal(cal, [x, y]); lawnAvoid.push({ x: lx, z: lz, r: 5 }); }
 }
 const avoid = [...lawnAvoid, ...houses.map((h) => ({ x: h.x, z: h.z, r: Math.max(h.w, h.d) / 2 + 3 })), ...roadSamplesAll, ...planted.map((t) => ({ x: t.x, z: t.z, r: 2.5 }))];
-const trees = [...planted, ...scatterTrees(cal, img, avoid, 1, 4, sizes)];
+const built = obstacles(cal); // user constructions + galpon + casa de tejas: no tree within 2.5 m
+const trees = [...planted, ...scatterTrees(cal, img, avoid, 1, 4, sizes)].filter((t) => clearOf(built, t.x, t.z, 2.5));
 
 startScene(document.getElementById('app')!, cal, dem, base + 'ground.png', houses, trees); // ground.png: ver scripts/make-ground.py

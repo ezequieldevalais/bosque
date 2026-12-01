@@ -13,6 +13,7 @@ import { buildStones, placeStones } from './elements/stones';
 import { sampleDem, type Dem } from './dem';
 import { latLngToLocal, type Calibration } from './geo';
 import { islandMesh, islandStones } from './elements/island';
+import { buildConstrucciones, discsOf, obstacles, solids } from './elements/construcciones';
 import { buildTrees, type PlacedTree } from './elements/tree';
 
 const EYE = 1.7;
@@ -37,10 +38,10 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   scene.add(new Mesh(geo, new MeshLambertMaterial({ map: tex, color: 0xb0b0b0 }))); // procedural spring ground (see scripts/make-ground.py)
 
   const casas = Object.values(specsOf('casas'));
-  const shed: Box[] = wingsOf(specsOf('casas')['galpon'] ?? {}, c); // no road, curb stone or post goes over the shed
+  const shed: Box[] = [...wingsOf(specsOf('casas')['galpon'] ?? {}, c), ...solids(c)]; // no road, curb stone or post goes over the shed or the new constructions
   const roads = Object.values(specsOf('camino-terreno')); // whole network, generic by role / surface
   const cesped = specsOf('pasto-suelo')['cesped-diente-de-leon'];
-  if (cesped) scene.add(buildGrass(cesped, c, geo, ground, roadSamples(roads, c, 0.17, shed)));
+  if (cesped) scene.add(buildGrass(cesped, c, geo, ground, [...roadSamples(roads, c, 0.17, shed), ...obstacles(c).flatMap((f) => discsOf(f, 0.5))]));
   casas.forEach((s) => scene.add(buildHouse(s, { c, ground })));
   scene.add(buildRoads(roads, c, ground, shed));
   // curbstones and light posts only on the main street (role from the spec), clear of the shed and of any other road's ribbon
@@ -54,8 +55,9 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   if (poste) scene.add(buildPoles(poste, mains(poste.applies_to_role ?? 'principal'), c, ground, shed, keepFor));
   const removibles = new Removibles(); // user: games / tables / benches / braziers / road signs can be removed (R toggles all)
   for (const sp of Object.values(specsOf('mobiliario'))) if (sp.placement?.items) buildProps(sp, c, ground).forEach((p) => (sp.removable === false ? scene.add(p.obj) : removibles.add(p.id, p.category, p.obj)));
+  for (const b of buildConstrucciones({ c, ground })) b.removable ? removibles.add(b.id, 'construcciones', b.obj) : scene.add(b.obj); // trailer = not fixed
   scene.add(removibles.group);
-  const colliders: Box[] = casas.flatMap((s) => wingsOf(s, c));
+  const colliders: Box[] = [...casas.flatMap((s) => wingsOf(s, c)), ...solids(c)];
 
   // labels (toggle with L): "módulo · casa"
   const labels = houses.map((h) => {

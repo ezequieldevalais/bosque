@@ -2,7 +2,7 @@
  "id": "tanque-agua",
  "type": "construcciones",
  "name": "Tanque de agua (con escalera)",
- "status": "confirmed",
+ "status": "tentative",
  "confidence": 0.7,
  "sources": [
   {
@@ -38,7 +38,18 @@
   "escalera para subir"
  ],
  "height_m": {
-  "value": null,
-  "how": "desconocida"
+  "value": 4.0,
+  "range": [
+   3,
+   6
+  ],
+  "how": "ASUMIDO (usuario: tanque cilíndrico elevado ~4 m sobre estructura simple con escalera vertical); altura total hasta la tapa",
+  "tentative": true
+ },
+ "assumed": {
+  "tentative": true,
+  "shape": "cilíndrico elevado, diámetro 3 m, 4 patas de acero con travesaños, plataforma",
+  "ladder": "escalera vertical por el lado +w (posición no conocida)",
+  "colors": "tanque #8a8f94, estructura #5d6166 (gris, único dato del usuario)"
  }
 }
