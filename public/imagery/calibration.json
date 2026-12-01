@@ -1,31 +1,31 @@
 {
   "image": "bosque.png",
   "imageSize": [
-    1126,
-    893
+    3044,
+    2098
   ],
   "cornersPx": [
     [
-      211,
-      399
+      706,
+      949
     ],
     [
-      598,
-      66
+      1627,
+      156
     ],
     [
-      945,
-      462
+      2453,
+      1099
     ],
     [
-      545,
-      786
+      1501,
+      1870
     ]
   ],
   "perimeterM": 920.85,
   "centerLatLng": [
-    -41.1498,
-    -71.32537
+    -41.149665,
+    -71.325305
   ],
-  "note": "centro calculado a partir de la casa del usuario (ver library/photos.json, no versionado)"
+  "note": "base satellites.pro z19 limpia (2 capturas N/S unidas). Esquinas de la regla de Maps registradas por template matching (escala 2.38, NCC 0.61). Centro = punto medio de las dos capturas."
 }
