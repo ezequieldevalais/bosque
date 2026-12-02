@@ -6,7 +6,10 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "dem": "node scripts/fetch-dem.mjs", "ground": "python3 scripts/make-ground.py"
+    "dem": "node scripts/fetch-dem.mjs",
+    "ground": "python3 scripts/make-ground.py",
+    "build:pages": "tsc --noEmit && PAGES_BASE=/bosque/ vite build && node scripts/check-dist.mjs",
+    "deploy:pages": "bash scripts/deploy-pages.sh"
   },
   "dependencies": {
     "three": "^0.187.0"
