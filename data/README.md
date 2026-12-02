@@ -8,7 +8,7 @@
   "saved_at": "2026-12-01T22:31:00.000Z",
   "ops": [
     { "op": "move",   "id": "abeto-azul-ejemplar:25", "x": 43.429, "z": -92.957, "px": [1803.3, 522.8], "g": 1 },
-    { "op": "rotate", "id": "mi-casa", "rot_deg": 20, "g": 2 },
+    { "op": "rotate", "id": "casa-4", "rot_deg": 20, "g": 2 },
     { "op": "scale",  "id": "poste-baliza-luz:3", "scale": 1.2, "g": 3 },
     { "op": "delete", "id": "mesa-madera-s2-s3", "g": 4 },
     { "op": "add", "id": "add-1", "category": "arboles", "species": "laburno", "x": 1, "z": 2, "px": [1500, 800], "rot_deg": 10, "scale": 1, "seed": 123456, "g": 5 }

@@ -5,7 +5,7 @@
  "confidence": 0.6,
  "sources": [
   {
-   "photo": "foto-004-camino-desde-mi-casa",
+   "photo": "foto-004-camino-desde-casa-4",
    "region": "izquierda [0,500,570,950] y derecha [1300,700,2250,1318]",
    "note": "hilera casi continua en ambos lados; piedras más chicas y hundidas a la izquierda"
   },
@@ -88,7 +88,7 @@
   "how": "casi en contacto formando cordón; algunos huecos de ~30 cm"
  },
  "along": "camino-interno-ripio",
- "side": "ambos (izquierda y derecha respecto de quien sube hacia el norte); tramo con mi casa tiene hilera a la derecha continua",
+ "side": "ambos (izquierda y derecha respecto de quien sube hacia el norte); tramo con casa 4 tiene hilera a la derecha continua",
  "embed_depth": {
   "value": 0.5,
   "range": [

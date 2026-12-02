@@ -5,7 +5,7 @@
  "confidence": 0.65,
  "sources": [
   {
-   "photo": "foto-004-camino-desde-mi-casa",
+   "photo": "foto-004-camino-desde-casa-4",
    "region": "[0,0,520,800] ejemplar grande a la izquierda; [880,380,1060,560] ejemplar chico en el medio",
    "note": "follaje gris-azulado, ramas en pisos"
   },
@@ -98,7 +98,7 @@
  "branching": "verticilos horizontales, ramillas péndulas; ramas inferiores largas y planas",
  "flowers_fruits": "no visible; posibles conos colgantes (no verificados)",
  "placement": {
-  "note": "el ejemplar grande está al lado oeste del camino interno, cerca del tramo de mi casa; el chico frente a casa naranja. Posición puntual aprox. (px sobre bosque.png) a ajustar por el constructor",
+  "note": "el ejemplar grande está al lado oeste del camino interno, cerca del tramo de casa 4; el chico frente a casa naranja. Posición puntual aprox. (px sobre bosque.png) a ajustar por el constructor",
   "px_candidates": [
    [
     1695,

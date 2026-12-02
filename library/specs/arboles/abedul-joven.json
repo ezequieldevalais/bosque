@@ -5,12 +5,12 @@
  "confidence": 0.55,
  "sources": [
   {
-   "photo": "foto-003-fachada-mi-casa",
+   "photo": "foto-003-fachada-casa-4",
    "region": "[30,330,180,640] a la izquierda de la fachada",
    "note": "tronco fino claro, follaje ralo verde-amarillento (brote de primavera)"
   },
   {
-   "photo": "foto-004-camino-desde-mi-casa",
+   "photo": "foto-004-camino-desde-casa-4",
    "region": "[2060,480,2260,750] junto a la casa",
    "note": "2-3 troncos finos blanquecinos con ramas desnudas"
   }
@@ -77,7 +77,7 @@
  "branching": "ramas finas ascendentes",
  "flowers_fruits": "no visible",
  "placement": {
-  "note": "pegado a la fachada frontal de mi casa (S4); 1-2 ejemplares; no se da px exacto por privacidad",
+  "note": "pegado a la fachada frontal de casa 4 (S4); 1-2 ejemplares; no se da px exacto por privacidad",
   "px": null,
   "rot_deg": 0
  },

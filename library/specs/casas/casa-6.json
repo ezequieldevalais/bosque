@@ -4,7 +4,7 @@
  "name": "Casa 6",
  "status": "tentative",
  "confidence": 0.25,
- "module": "S6 (tentativo: el usuario cree rojo por satelital; antes recordaba azul)",
+ "module": "S6 rojo",
  "sources": [
   {
    "photo": "aerial-005-cenital-alternativa",
@@ -20,7 +20,7 @@
  "unknown": [
   "COLOR: manchas rojizas en las paredes vistas desde arriba; podría ser S2 rojo oscuro, sin confirmar",
   "techo notablemente más oscuro (#3a2f2b en features.json): ¿otro material? no verificable",
-  "alturas y aberturas: solo por analogía con mi casa, no medidas",
+  "alturas y aberturas: solo por analogía con casa 4, no medidas",
   "chimenea no vista",
   "módulo/color: ver unknown de color",
   "tapas de bronce, rejillas blancas, bajadas negras, cabios vistos y macetas de ventana vistos en fotos: sin modelar",
@@ -119,7 +119,7 @@
   }
  },
  "walls": {
-  "material": "revoque grueso (por analogía con mi casa y foto-007)",
+  "material": "revoque grueso (por analogía con casa 4 y foto-007)",
   "color_hex": [
    "#8a2a26",
    "#7a1f1f"
@@ -254,7 +254,8 @@
   "Usuario cree que casa 6 es roja; sin confirmar. Registrado antes como S6 azul.",
   "Usuario: no hay chimenea en ninguna casa; zócalo de laja rojiza en todas; pendiente del techo principal ~30° correcta.",
   "Usuario: todas las casas tienen el mismo techo, chapa acanalada galvanizada gris (base ~#6b7078).",
-  "Usuario: las 4 casas del modulo comparten paredes y rodean un patio central; el patio esta cerrado (sin pasillo ni entrada)."
+  "Usuario: las 4 casas del modulo comparten paredes y rodean un patio central; el patio esta cerrado (sin pasillo ni entrada).",
+  "Usuario: el módulo S6 queda rojo (nombre confirmado: S6 rojo)."
  ],
  "facade_details": {
   "evidence_level": "analogía",
@@ -268,7 +269,7 @@
    ],
    "corners": "esquinas y jambas gruesas con aristas redondeadas (foto-003, jamba junto a la puerta)",
    "stains": "manchas verticales de humedad cerca de bajadas/puerta (foto-003); sombras de árbol aclaran/oscurecen el tono ~25 %",
-   "basis": "foto-003 (mi casa) y analogía en el resto"
+   "basis": "foto-003 (casa 4) y analogía en el resto"
   },
   "plinth": {
    "material": "piedra laja irregular poligonal, junta clara de mortero",
@@ -320,7 +321,7 @@
    ],
    "fill": "revoque del color de la pared (más claro por sol) con rejilla/ventilación cuadrada chica",
    "cap": "remate metálico oscuro en el vértice",
-   "basis": "foto-003 y foto-004 (mi casa); en foto-007 se ve igual en la casa verde; en 004 en la naranja; analogía en el resto"
+   "basis": "foto-003 y foto-004 (casa 4); en foto-007 se ve igual en la casa verde; en 004 en la naranja; analogía en el resto"
   },
   "canopies": {
    "kind": "marquesina/visera de chapa acanalada oscura sobre ménsulas de madera (puerta y ventana bajo el frontón)",
@@ -346,10 +347,10 @@
     "#4e5359",
     "#2f3a52"
    ],
-   "basis": "foto-004 (mi casa, derecha) y foto-007 (casa verde); resto analogía"
+   "basis": "foto-004 (casa 4, derecha) y foto-007 (casa verde); resto analogía"
   },
   "gutters_downspouts": "unknown: no se ven canaletas ni bajadas en 003/004/007",
-  "antennas": "mi casa: mástil blanco fino sobre el techo izquierdo (~1 m sobre el faldón) en foto-003; antena menor en foto-004. Otras casas: unknown",
+  "antennas": "casa 4: mástil blanco fino sobre el techo izquierdo (~1 m sobre el faldón) en foto-003; antena menor en foto-004. Otras casas: unknown",
   "windows": {
    "frame_color_hex": "#2a2a2a",
    "frame": "marco oscuro (marrón-negro) de ~6 cm, hoja doble o fija con travesaño central, vidrio oscuro",
@@ -377,12 +378,12 @@
   },
   "doors": {
    "main": "hueco retranqueado bajo el alero, ~1,3 m de ancho útil x 2,0 m de alto, puerta oscura abierta en foto-003; umbral con un escalón bajo",
-   "basis": "foto-003 (mi casa); resto unknown"
+   "basis": "foto-003 (casa 4); resto unknown"
   },
   "openings_per_wing": [
    {
     "wing": "todas las alas",
-    "what": "unknown; por analogía con mi casa: ventanas con cortinas, puerta retranqueada, frontón de entrada",
+    "what": "unknown; por analogía con casa 4: ventanas con cortinas, puerta retranqueada, frontón de entrada",
     "basis": "analogía",
     "tentative": true
    }

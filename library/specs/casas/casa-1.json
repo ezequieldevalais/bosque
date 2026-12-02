@@ -41,7 +41,7 @@
   "COLOR: se ve una pared ROJA desde el aire en el ala SO; podría ser S2 rojo oscuro, sin confirmar. En foto-004 la casa roja del fondo está al norte del punto de toma pero no se identificó cuál es",
   "módulo sin asignar por pedido del usuario",
   "paredes de las otras alas: no visibles",
-  "alturas y aberturas: solo por analogía con mi casa, no medidas",
+  "alturas y aberturas: solo por analogía con casa 4, no medidas",
   "chimenea no vista",
   "módulo/color: ver unknown de color",
   "zócalo: en fotos S1/S2 se ve más gris que rojizo; se mantiene laja rojiza (hecho del usuario) hasta que confirme"
@@ -170,12 +170,12 @@
   }
  },
  "walls": {
-  "material": "revoque grueso (por analogía con mi casa y foto-007)",
+  "material": "revoque grueso (por analogía con casa 4 y foto-007)",
   "color_hex": [
    "#8e2a26",
    "#7a1f1f"
   ],
-  "texture": "no visible; asumida rugosa como mi casa"
+  "texture": "no visible; asumida rugosa como casa 4"
  },
  "roof": {
   "type": "dos aguas + faldones (cada ala con su cumbrera)",
@@ -314,7 +314,7 @@
  "module_confirmed_by_user": true,
  "facade_details": {
   "evidence_level": "foto parcial",
-  "evidence_note": "foto-004 (lejos, ala roja al fondo izquierda: plano de pared rojo con remate oscuro, ventana pequeña) + cenital (franja roja en la pared interior); resto analogía con mi casa",
+  "evidence_note": "foto-004 (lejos, ala roja al fondo izquierda: plano de pared rojo con remate oscuro, ventana pequeña) + cenital (franja roja en la pared interior); resto analogía con casa 4",
   "plaster": {
    "kind": "revoque grueso rústico, pintado",
    "aspect": "rugoso rojo oscuro (foto-004: pared plana sin aleros visibles al fondo)",
@@ -325,7 +325,7 @@
    ],
    "corners": "esquinas y jambas gruesas con aristas redondeadas (foto-003, jamba junto a la puerta)",
    "stains": "manchas verticales de humedad cerca de bajadas/puerta (foto-003); sombras de árbol aclaran/oscurecen el tono ~25 %",
-   "basis": "foto-003 (mi casa) y analogía en el resto"
+   "basis": "foto-003 (casa 4) y analogía en el resto"
   },
   "plinth": {
    "material": "piedra laja irregular poligonal, junta clara de mortero",
@@ -377,7 +377,7 @@
    ],
    "fill": "revoque del color de la pared (más claro por sol) con rejilla/ventilación cuadrada chica",
    "cap": "remate metálico oscuro en el vértice",
-   "basis": "foto-003 y foto-004 (mi casa); en foto-007 se ve igual en la casa verde; en 004 en la naranja; analogía en el resto"
+   "basis": "foto-003 y foto-004 (casa 4); en foto-007 se ve igual en la casa verde; en 004 en la naranja; analogía en el resto"
   },
   "canopies": {
    "kind": "marquesina/visera de chapa acanalada oscura sobre ménsulas de madera (puerta y ventana bajo el frontón)",
@@ -403,10 +403,10 @@
     "#4e5359",
     "#2f3a52"
    ],
-   "basis": "foto-004 (mi casa, derecha) y foto-007 (casa verde); resto analogía"
+   "basis": "foto-004 (casa 4, derecha) y foto-007 (casa verde); resto analogía"
   },
   "gutters_downspouts": "unknown: no se ven canaletas ni bajadas en 003/004/007",
-  "antennas": "mi casa: mástil blanco fino sobre el techo izquierdo (~1 m sobre el faldón) en foto-003; antena menor en foto-004. Otras casas: unknown",
+  "antennas": "casa 4: mástil blanco fino sobre el techo izquierdo (~1 m sobre el faldón) en foto-003; antena menor en foto-004. Otras casas: unknown",
   "windows": {
    "frame_color_hex": "#2a2a2a",
    "frame": "marco oscuro (marrón-negro) de ~6 cm, hoja doble o fija con travesaño central, vidrio oscuro",
@@ -434,12 +434,12 @@
   },
   "doors": {
    "main": "hueco retranqueado bajo el alero, ~1,3 m de ancho útil x 2,0 m de alto, puerta oscura abierta en foto-003; umbral con un escalón bajo",
-   "basis": "foto-003 (mi casa); resto unknown"
+   "basis": "foto-003 (casa 4); resto unknown"
   },
   "openings_per_wing": [
    {
     "wing": "todas las alas",
-    "what": "unknown; por analogía con mi casa: ventanas con cortinas, puerta retranqueada, frontón de entrada",
+    "what": "unknown; por analogía con casa 4: ventanas con cortinas, puerta retranqueada, frontón de entrada",
     "basis": "analogía",
     "tentative": true
    }

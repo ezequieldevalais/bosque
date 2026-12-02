@@ -18,7 +18,7 @@ Sos el **reconstructor** del proyecto "Bosque de Abetos". Partís del trabajo de
 5. `npm run build` y `npx vitest run` verdes antes de cada commit.
 
 ## Reglas
-- Hechos del usuario (no los contradigas): S1 verde (casa 2), S2 rojo oscuro (casa 1), S3 naranja claro (casa 3), S4 amarillo (mi casa), S5 verde oscuro? (casa 5), S6 rojo? (casa 6); casa de tejas = una casa; cada módulo tiene calle que lo rodea; sin chimeneas; zócalo de laja rojiza; techo ~30°; ripio; primavera; sin carteles de contramano; galpón fuera del camino.
+- Hechos del usuario (no los contradigas): S1 verde (casa 2), S2 rojo oscuro (casa 1), S3 naranja claro (casa 3), S4 amarillo (casa 4), S5 verde (casa 5), S6 rojo (casa 6); casa de tejas = una casa; cada módulo tiene calle que lo rodea; sin chimeneas; zócalo de laja rojiza; techo ~30°; ripio; primavera; sin carteles de contramano; galpón fuera del camino.
 - **No modeles autos ni personas.**
 - Repo público: commitea solo código y specs; NO subas fotos, `library/photos.json`, `library/photo-notes/`, `library/plan-fotos/` ni coordenadas GPS exactas en archivos versionados. Commits con el autor configurado, SIN línea de coautor, un commit por bloque; `git push` si es seguro (si el sistema lo bloquea por datos sensibles, no lo fuerces y avisá).
 - Terminá con: qué cambió por tipo, evidencia usada, comparaciones foto/escena, presupuesto medido, lo que sigue incierto y preguntas para el usuario.

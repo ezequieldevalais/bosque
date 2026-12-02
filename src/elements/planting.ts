@@ -29,7 +29,7 @@ const near = (id: string, n: number, spread: number, at?: [number, number], hm?:
 near('conifera-dorada', 3, 6); near('arbol-caducifolio-grande', 1, 0); near('espino-rojo', 1, 0); near('retama-amarilla', 3, 4);
 // no px in spec: birches by the S4 front wing, round shrubs by S1/S3 (estimate: offsets from the first wing)
 const w0 = (id: string) => casas[id]?.wings?.[0]?.center_px as [number, number] | undefined;
-if (w0('mi-casa')) near('abedul-joven', 2, 3, [w0('mi-casa')![0] - 25, w0('mi-casa')![1] + 25]);
+if (w0('casa-4')) near('abedul-joven', 2, 3, [w0('casa-4')![0] - 25, w0('casa-4')![1] + 25]);
 for (const id of ['casa-2', 'casa-3']) if (w0(id)) near('arbusto-redondo-verde', 3, 4, [w0(id)![0] + 20, w0(id)![1] + 20]);
 
 const isla = specsOf('pasto-suelo')['isla-empalme-s4'];

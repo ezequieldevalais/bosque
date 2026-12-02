@@ -19,14 +19,14 @@
    "note": "módulo del usuario"
   },
   "S5": {
-   "color": "verde oscuro",
-   "hex": "#1f4a2b",
-   "provisional": true
+   "color": "verde",
+   "hex": "#3a8450",
+   "note": "confirmado por el usuario (color actual)"
   },
   "S6": {
-   "color": "azul",
-   "hex": "#2f5f9a",
-   "provisional": true
+   "color": "rojo",
+   "hex": "#8a2a26",
+   "note": "confirmado por el usuario (color actual)"
   },
   "tejas": {
    "note": "la casa grande de tejas cuenta como el 7° módulo"
@@ -79,7 +79,7 @@
    "roof": "#2f3a52"
   },
   {
-   "name": "mi casa",
+   "name": "casa 4",
    "module": "S4 amarillo",
    "px": [
     1780,
@@ -95,7 +95,7 @@
   },
   {
    "name": "casa 5",
-   "module": "S5 verde oscuro?",
+   "module": "S5 verde",
    "px": [
     1815,
     1010
@@ -110,7 +110,7 @@
   },
   {
    "name": "casa 6",
-   "module": "S6 (¿rojo?)",
+   "module": "S6 rojo",
    "px": [
     1984,
     1099
