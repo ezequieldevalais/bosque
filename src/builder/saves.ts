@@ -3,11 +3,12 @@ import type { Op } from './ops';
 import { compact } from './ops';
 import { parse, serialize, VERSION, type EditsFile } from './store';
 import { isSafeSlug } from './slug';
+import { DEV, url } from '../url';
 
 export type SaveFile = EditsFile & { name: string; note: string };
-export type SaveMeta = { slug: string; name: string; note: string; saved_at: string; count: number };
+export type SaveMeta = { slug: string; name: string; note: string; saved_at: string; count: number; published?: boolean };
 export interface Backend {
-  readonly mode: 'proyecto' | 'localStorage';
+  readonly mode: 'proyecto' | 'localStorage' | 'publicado';
   list(): Promise<SaveMeta[]>; get(slug: string): Promise<SaveFile | undefined>; put(slug: string, f: SaveFile): Promise<boolean>; del(slug: string): Promise<boolean>;
 }
 export const LS_SAVES = 'bosque.saves';
@@ -40,13 +41,27 @@ export function localBackend(store: Pick<Storage, 'getItem' | 'setItem'>): Backe
 /** Versions in data/saves/ through the dev-server middleware. */
 export const httpBackend = (c: Calibration): Backend => ({
   mode: 'proyecto',
-  list: async () => (await fetch('/__builder/saves')).json(),
-  get: async (s) => { const r = await fetch(`/__builder/saves/${s}`); return r.ok ? readSave(await r.text(), c) : undefined; },
-  put: (s, f) => fetch(`/__builder/saves/${s}`, { method: 'POST', body: JSON.stringify(f, null, 1) }).then((r) => r.ok, () => false),
-  del: (s) => fetch(`/__builder/saves/${s}`, { method: 'DELETE' }).then((r) => r.ok, () => false),
+  list: async () => (await fetch(url('__builder/saves'))).json(),
+  get: async (s) => { const r = await fetch(url(`__builder/saves/${s}`)); return r.ok ? readSave(await r.text(), c) : undefined; },
+  put: (s, f) => fetch(url(`__builder/saves/${s}`), { method: 'POST', body: JSON.stringify(f, null, 1) }).then((r) => r.ok, () => false),
+  del: (s) => fetch(url(`__builder/saves/${s}`), { method: 'DELETE' }).then((r) => r.ok, () => false),
 });
-/** Dev server when it answers the list endpoint (JSON array), else the browser's localStorage. */
+/** Published site: the author's versions (data/saves/, read-only) + the visitor's own in localStorage. `fetchJson` is injectable for tests. */
+export function publishedBackend(c: Calibration, local: Backend, get: (path: string) => Promise<string | undefined> = (p) => fetch(url(p)).then((r) => (r.ok ? r.text() : undefined), () => undefined)): Backend {
+  return {
+    mode: 'publicado',
+    list: async () => {
+      let pub: SaveMeta[] = []; try { pub = JSON.parse((await get('data/saves/index.json')) ?? '[]'); } catch { /* none published */ }
+      const mine = await local.list();
+      return [...pub.filter((p) => !mine.some((m) => m.slug === p.slug)).map((p) => ({ ...p, published: true })), ...mine];
+    },
+    get: async (s) => { const mine = await local.get(s); if (mine) return mine; const t = isSafeSlug(s) ? await get(`data/saves/${s}.json`) : undefined; return t ? readSave(t, c) : undefined; },
+    put: (s, f) => local.put(s, f), del: (s) => local.del(s),
+  };
+}
+/** Dev server when it answers the list endpoint (JSON array); the published site: published + local; else the browser's localStorage. */
 export async function detectBackend(c: Calibration): Promise<Backend> {
-  try { const r = await fetch('/__builder/saves'); if (r.ok && Array.isArray(await r.json())) return httpBackend(c); } catch { /* no dev server */ }
+  if (!DEV) return publishedBackend(c, localBackend(localStorage));
+  try { const r = await fetch(url('__builder/saves')); if (r.ok && Array.isArray(await r.json())) return httpBackend(c); } catch { /* no dev server */ }
   return localBackend(localStorage);
 }

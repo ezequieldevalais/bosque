@@ -1,4 +1,5 @@
 import type { Calibration } from '../geo';
+import { DEV, url } from '../url';
 import { normalizeOp, type Op } from './ops';
 
 export const VERSION = 1;
@@ -39,5 +40,6 @@ const tryDo = <T>(f: () => T): T | undefined => { try { return f(); } catch { re
 export const saveLocal = (f: EditsFile) => tryDo(() => localStorage.setItem(LS_KEY, JSON.stringify(f)));
 export const loadLocal = (c: Calibration): EditsFile | undefined => tryDo(() => { const t = localStorage.getItem(LS_KEY); return t ? parse(t, c).file : undefined; });
 /** dev server only (vite plugin): POST /__builder/save, GET /__builder/load; resolves false / undefined elsewhere. */
-export const saveProject = (f: EditsFile): Promise<boolean> => fetch('/__builder/save', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(f, null, 1) }).then((r) => r.ok, () => false);
-export const loadProject = (c: Calibration): Promise<EditsFile | undefined> => fetch('/__builder/load').then(async (r) => (r.ok ? parse(await r.text(), c).file : undefined), () => undefined);
+export const saveProject = (f: EditsFile): Promise<boolean> => !DEV ? Promise.resolve(false) : fetch(url('__builder/save'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(f, null, 1) }).then((r) => r.ok, () => false);
+export const loadProject = (c: Calibration): Promise<EditsFile | undefined> => /** dev: the project file through the dev server; published site: the copy the build put in data/. */
+fetch(DEV ? url('__builder/load') : url('data/user-edits.json')).then(async (r) => (r.ok ? parse(await r.text(), c).file : undefined), () => undefined);

@@ -10,6 +10,7 @@ import { buildCatalog, findItem, scaleForHeight, type CatItem, type Kind } from 
 import { emptyState, History, nextAddId, normalizeOp, reduceOps, signature, type AddOp, type EditState, type Op } from './ops';
 import { collides, detectBackend, makeSave, sortSaves, type Backend, type SaveMeta } from './saves';
 import { isSafeSlug, slugify } from './slug';
+import { DEV } from '../url';
 import { PATCH_RADIUS } from './patch';
 import { chooseSource, loadLocal, loadProject, parse, saveLocal, saveProject, serialize } from './store';
 import { createPanel, type Opts, type Row } from './ui';
@@ -33,7 +34,8 @@ export function createBuilder(d: BuilderDeps) {
   const kindOf = (e: Entity): Kind => (e.kind === 'casa' ? 'construccion' : (e.kind as Kind));
   const issueAt = (e: Entity, x: number, z: number): Issue => { for (const p of e.probes?.(x, z) ?? [{ x, z, r: e.probeR }]) { const i = placementIssue(guard, kindOf(e), p.x, p.z, p.r, [e.id]); if (i) return i; } return null; };
   const issueText = (i: Issue) => (i ? (i.kind === 'calle' ? `sobre la calle ${i.id}` : `dentro / junto a ${i.id}`) : '');
-  const rowOf = (e: Entity): Row => { const g = e.get(), px = localToPx(c, g.x, g.z); return { id: e.id, kind: e.kind, category: e.category, species: e.species, label: e.label, x: g.x, z: g.z, px, rot: g.rot, k: g.k, h: g.h, extra: e.extra(), movable: e.movable, rotatable: e.rotatable, scalable: e.scalable, added: e.added }; };
+  const rowOf = (e: Entity): Row => { const g = e.get(), px = localToPx(c, g.x, g.z); const pub = !DEV && e.kind === 'casa'; // public site: no personal names (id / species shown as the module)
+    return { id: pub ? e.label : e.id, kind: e.kind, category: e.category, species: pub ? e.label : e.species, label: e.label, x: g.x, z: g.z, px, rot: g.rot, k: g.k, h: g.h, extra: e.extra(), movable: e.movable, rotatable: e.rotatable, scalable: e.scalable, added: e.added }; };
   const panel = createPanel(catalog, {
     pick: (item) => startPlacing(item), undo: () => undo(), redo: () => redo(), exportJson: () => exportJson(), importText: (t) => importText(t), reset: () => reset(), saveProject: () => flush(true),
     saveVersion: (n, note) => saveVersion(n, note), loadVersion: (s) => loadVersion(s), overwriteVersion: (s) => overwriteVersion(s), deleteVersion: (s) => deleteVersion(s),
@@ -58,11 +60,11 @@ export function createBuilder(d: BuilderDeps) {
     await putVersion(slug, name.trim(), note.trim());
   }
   async function overwriteVersion(slug: string) {
-    const m = saves.find((s) => s.slug === slug); if (!m || !confirm(`¿Sobrescribir "${m.name}" con las ediciones actuales?`)) return;
+    const m = saves.find((s) => s.slug === slug); if (!m || m.published || !confirm(`¿Sobrescribir "${m.name}" con las ediciones actuales?`)) return;
     await putVersion(slug, m.name, m.note);
   }
   async function deleteVersion(slug: string) {
-    const m = saves.find((s) => s.slug === slug); if (!m || !confirm(`¿Borrar la versión "${m.name}"? No se puede deshacer.`)) return;
+    const m = saves.find((s) => s.slug === slug); if (!m || m.published || !confirm(`¿Borrar la versión "${m.name}"? No se puede deshacer.`)) return;
     if (!(await backend!.del(slug))) return panel.status('no se pudo borrar', true);
     if (loaded?.slug === slug) setLoaded(undefined);
     panel.status(`versión "${m.name}" borrada`); await refreshSaves();

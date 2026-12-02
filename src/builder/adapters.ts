@@ -119,7 +119,7 @@ export function createWorld(env: Env) {
       h.mesh.matrixWorldNeedsUpdate = true;
     };
     const spec = env.specs('casas')[id];
-    return base(id, 'casas', id, spec?.name ?? id, 'casa', {
+    return base(id, 'casas', id, import.meta.env.DEV ? spec?.name ?? id : spec?.module ?? 'casa', 'casa', {
       scalable: false, probeR: 0,
       get: () => ({ x: X, z: Z, rot: deg(TH), k: 1 }),
       set: (p) => { if (p.x !== undefined) X = p.x; if (p.z !== undefined) Z = p.z; if (p.rot !== undefined) TH = rad(p.rot); apply(); },

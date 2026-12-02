@@ -62,14 +62,14 @@ export function createPanel(catalog: CatItem[], h: Handlers) {
     source: (t: string) => { $('bsrc').textContent = t; },
     counts: (n: number, canUndo: boolean, canRedo: boolean) => { $('bcount').textContent = `${n} operaciones de edición`; $<HTMLButtonElement>('bund').disabled = !canUndo; $<HTMLButtonElement>('bred').disabled = !canRedo; },
     versions(list: SaveMeta[], mode: string, loaded: string | undefined, modified: boolean) {
-      $('bvmode').textContent = mode === 'proyecto' ? 'Se guardan en data/saves/ (dev server).' : 'Sin dev server: se guardan en el localStorage del navegador; usá Exportar / Importar para respaldo.';
+      $('bvmode').textContent = mode === 'proyecto' ? 'Se guardan en data/saves/ (dev server).' : mode === 'publicado' ? 'Sitio publicado: tus cambios se guardan solo en tu navegador (Exportar). Las versiones "publicadas" son del autor y solo se pueden cargar.' : 'Sin dev server: se guardan en el localStorage del navegador; usá Exportar / Importar para respaldo.';
       $('bvcur').innerHTML = loaded ? `Cargada: <b>${loaded}</b>${modified ? ' <span class="warn">· modificada</span>' : ' <span class="dim">· sin cambios</span>'}` : '<span class="dim">ninguna versión cargada</span>';
       const box = $('bvlist'); box.textContent = '';
       if (!list.length) { box.innerHTML = '<span class="dim">sin versiones guardadas</span>'; return; }
       for (const v of list) {
         const row = document.createElement('div'); row.style.cssText = 'border-top:1px solid #2c382a;padding:3px 0';
-        const t = document.createElement('div'); t.textContent = `${v.name} · ${v.saved_at.slice(0, 16).replace('T', ' ')} · ${v.count} ops${v.note ? ' · ' + v.note : ''}`; row.appendChild(t);
-        for (const [label, fn] of [['Cargar', h.loadVersion], ['Sobrescribir', h.overwriteVersion], ['Borrar', h.deleteVersion]] as const) { const b = document.createElement('button'); b.textContent = label; b.onclick = () => fn(v.slug); row.appendChild(b); }
+        const t = document.createElement('div'); t.textContent = `${v.name} · ${v.saved_at.slice(0, 16).replace('T', ' ')} · ${v.count} ops${v.note ? ' · ' + v.note : ''}${v.published ? ' · publicada' : ''}`; row.appendChild(t);
+        for (const [label, fn] of (v.published ? [['Cargar', h.loadVersion]] : [['Cargar', h.loadVersion], ['Sobrescribir', h.overwriteVersion], ['Borrar', h.deleteVersion]]) as [string, (s: string) => void][]) { const b = document.createElement('button'); b.textContent = label; b.onclick = () => fn(v.slug); row.appendChild(b); }
         box.appendChild(row);
       }
     },

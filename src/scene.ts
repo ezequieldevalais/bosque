@@ -18,6 +18,7 @@ import { sampleDem, type Dem } from './dem';
 import { imageBounds, latLngToLocal, type Calibration } from './geo';
 import { islandStones } from './elements/island';
 import { buildConstrucciones, pitsOf, discsOf, obstacles, solids, type Footprint } from './elements/construcciones';
+import { DEV, url } from './url';
 import { buildTrees, type PlacedTree } from './elements/tree';
 
 const EYE = 1.7;
@@ -87,7 +88,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
     const g = cv.getContext('2d')!;
     g.fillStyle = 'rgba(0,0,0,.65)'; g.fillRect(0, 0, 512, 96);
     g.fillStyle = '#fff'; g.font = 'bold 44px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText([h.module, h.name].filter(Boolean).join(' · '), 256, 48);
+    g.fillText((DEV ? [h.module, h.name] : [h.module]).filter(Boolean).join(' · '), 256, 48); // public site: only the module (S4 amarillo), no personal names
     const sp = new Sprite(new SpriteMaterial({ map: new CanvasTexture(cv), depthTest: false }));
     sp.scale.set(16, 3, 1);
     sp.position.set(h.x, ground(h.x, h.z) + h.wallH + h.roofH + 4, h.z);
@@ -158,7 +159,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   type Photo = { id: string; location?: { lat: number; lng: number }; heading_deg?: number | null; camera_height_m?: number | null };
   let photos: Photo[] = [];
   let photoIdx = -1, fixed = false;
-  fetch('/library/photos.json').then((r) => r.json()).then((j) => { photos = (j.photos as Photo[]).filter((p) => p.location && p.heading_deg != null && p.camera_height_m != null); }).catch(() => {});
+  if (DEV) fetch(url('library/photos.json')).then((r) => r.json()).then((j) => { photos = (j.photos as Photo[]).filter((p) => p.location && p.heading_deg != null && p.camera_height_m != null); }).catch(() => {});
   const goPhoto = (i: number) => {
     const p = photos[i];
     if (!p) { fixed = false; photoIdx = -1; orbit.enabled = true; persp.fov = 50; persp.updateProjectionMatrix(); return; }

@@ -1,7 +1,8 @@
 import { it, expect } from 'vitest';
 import calibration from '../../public/imagery/calibration.json';
 import { isSafeSlug, slugify } from './slug';
-import { collides, localBackend, makeSave, readSave, sortSaves, metaOf } from './saves';
+import { chooseSource } from './store';
+import { publishedBackend, collides, localBackend, makeSave, readSave, sortSaves, metaOf } from './saves';
 import { compact, History, reduceOps, signature, type Op } from './ops';
 import type { Calibration } from '../geo';
 
@@ -53,4 +54,23 @@ it('"modified" indicator: same state -> equal signature, any change differs; und
 it('version files keep the edits format (version) and refuse newer ones', () => {
   const s = makeSave('x', '', ops, cal); expect(s.version).toBe(1);
   expect(() => readSave({ ...s, version: 99 }, cal)).toThrow(/newer/);
+});
+
+it('published site: author versions are read-only, visitor versions go to localStorage, local edits win only when newer', async () => {
+  const pubFile = makeSave('Base', 'del autor', ops, cal, new Date('2026-03-01'));
+  const files: Record<string, string> = { 'data/saves/index.json': JSON.stringify([{ slug: 'base', name: 'Base', note: '', saved_at: pubFile.saved_at, count: 3 }]), 'data/saves/base.json': JSON.stringify(pubFile) };
+  const local = localBackend(mem()), b = publishedBackend(cal, local, async (p) => files[p]);
+  expect(b.mode).toBe('publicado');
+  expect((await b.list()).map((m) => [m.slug, !!m.published])).toEqual([['base', true]]);
+  expect((await b.get('base'))!.name).toBe('Base');
+  expect(await b.get('../x')).toBeUndefined();
+  await b.put('mia', makeSave('Mía', '', [], cal, new Date('2026-04-01')));
+  expect((await b.list()).map((m) => [m.slug, !!m.published])).toEqual([['base', true], ['mia', false]]);
+  expect(await b.del('base')).toBe(false);
+  await b.put('base', makeSave('Base mía', '', [], cal)); // a visitor copy shadows the published one
+  expect((await b.list()).filter((m) => m.slug === 'base').map((m) => !!m.published)).toEqual([false]);
+  expect((await b.get('base'))!.name).toBe('Base mía');
+  const pubEdits = { version: 1, saved_at: '2026-03-01T00:00:00Z', ops: [] }, mine = { version: 1, saved_at: '2026-05-01T00:00:00Z', ops: [] };
+  expect(chooseSource(pubEdits, mine).source).toBe('localStorage');
+  expect(chooseSource(pubEdits, { ...mine, saved_at: '2026-01-01T00:00:00Z' }).source).toBe('archivo del proyecto');
 });
