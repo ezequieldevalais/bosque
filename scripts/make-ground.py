@@ -1,9 +1,9 @@
-"""Builds public/imagery/ground.png: a spring-coloured ground texture derived from bosque.png.
+"""Builds public/imagery/ground.png: a spring-coloured ground texture derived from private/imagery/bosque.png (third-party satellite image, never published).
 Small objects (cars, baked labels) are removed with a median filter; each area is classified
 (ripio / césped / tierra / suelo de bosque) and repainted with the spec palette.
 Needs: pip install opencv-python-headless numpy. Same UV space as bosque.png."""
 import cv2, numpy as np
-src = cv2.imread('public/imagery/bosque.png')            # BGR
+src = cv2.imread('private/imagery/bosque.png')            # BGR
 h, w = src.shape[:2]
 # map-viewer leftovers outside the ruler cut-out: thin near-white bars (+ their chevron) and the "Online Map Service" box at the bottom right
 white = (src.min(axis=2) > 225).astype(np.uint8)

@@ -12,3 +12,6 @@ export function specsOf(type: string): Record<string, any> {
 export const num = (v: any, fallback: number): number => (typeof v === 'number' ? v : v && typeof v.value === 'number' ? v.value : fallback);
 
 export const mulberry32 = (a: number) => () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+/** Specs that shape the scattered forest (everything but furniture / stones), keyed by path: input of the tree-cache key. */
+export const scatterSpecs = (): Record<string, any> => Object.fromEntries(Object.entries(mods).filter(([k]) => !/\/specs\/(mobiliario|piedras-borde)\//.test(k)).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k.replace(/^.*\/specs\//, ''), v]));
