@@ -14,4 +14,4 @@ Single-context: one `GLOSSARY.md` + `docs/adr/` at the repo root. See `docs/agen
 
 ### Review
 
-Standards para el reviewer: `CODING_STANDARDS.md`. Config de la Carrera generada por `scripts/plan-race.mjs` (entrada `lugares.json` = 5 pares `[lat,lng]`) en `private/race/config.json`.
+Standards para el reviewer: `CODING_STANDARDS.md`. Config de la Carrera generada por `scripts/plan-race.mjs` (entrada: los 5 cofres `lugar-1..5` de `data/user-edits.json`, vía `src/race/lugares.ts`) en `private/race/config.json`.
