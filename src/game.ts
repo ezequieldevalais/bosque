@@ -25,14 +25,13 @@ const ui = document.getElementById('ui')!;
 const el = (html: string) => { ui.innerHTML = html; return ui; };
 let timer = 0;
 let topFor = ''; // equipo:Pistas con las que se volvió a la Vista cenital: solo se vuelve cuando cambian las propias
-let flash: { ok: boolean; text: string } | null = null; // último resultado de un escaneo, se muestra tras redibujar
 let checked = false; // chequeo previo hecho en esta sesión
 registerSW();
 
 function send(e: Event): string {
   const r = step(cfg, me.state, e);
   me.state = r.state;
-  if (r.outcome === 'reset') { me.arrived = false; flash = null; }
+  if (r.outcome === 'reset') me.arrived = false;
   save();
   void syncNow();
   return r.outcome;
@@ -81,7 +80,7 @@ function draw() {
     el(`<div class="full"><h2 id="who" style="color:${color}">Equipo ${name}</h2><div>Esperando al Administrador…</div><button id="scan">Escanear QR de inicio</button> <input id="code" placeholder="CÓDIGO DE INICIO" autocomplete="off"> <button id="ok">Enviar</button><video id="cam" playsinline muted hidden></video><div class="msg" id="msg"></div></div>`);
     hideReset(); addMenu();
     const msg = ui.querySelector('#msg') as HTMLElement;
-    const submit = (raw: string) => applyAdminCode(raw, msg);
+    const submit = (raw: string) => applyAdminCode(raw);
     ui.querySelector('#ok')?.addEventListener('click', () => submit((ui.querySelector('#code') as HTMLInputElement).value));
     ui.querySelector('#scan')?.addEventListener('click', () => scanCamera(submit, msg));
     return;
@@ -101,29 +100,39 @@ function draw() {
   tick(); timer = window.setInterval(tick, 500);
   ui.querySelector('#base')?.addEventListener('click', () => { me.arrived = true; save(); render(); });
   const msg = ui.querySelector('#msg') as HTMLElement | null;
-  if (msg && flash) { msg.textContent = flash.text; msg.style.color = flash.ok ? '#7CFC9A' : '#ff8a80'; msg.style.fontWeight = 'bold'; }
   const submit = (code: string) => {
-    if (!code.trim()) { flash = { ok: false, text: 'Escribí el código de 4 caracteres de tu QR.' }; return render(); }
+    if (!code.trim()) return popup(false, 'Escribí el código de 4 caracteres de tu QR.');
     const o = send({ type: 'scan', team: t, code, at: Date.now() });
     const n = me.state.reached[t].length;
     // No revela la causa de un rechazo (otro Equipo, fuera de orden o antes de iniciar): solo dice que no era el correcto.
-    flash = o === 'advanced' ? { ok: true, text: `¡Encontraron la Pista ${n}! Ahora toca la Pista ${n + 1}: ${n + 1 === 5 ? 'el Cofre' : 'una Bandera'}.` }
-      : o === 'finished' ? { ok: true, text: '¡Encontraron la última Pista! Volvé a la Base con el Cofre.' }
-      : o === 'repeated' ? { ok: false, text: 'Ese QR ya lo habían registrado. Buscá la Pista actual.' }
-      : { ok: false, text: 'Ese no es el QR correcto para tu Pista actual. Seguí buscando.' };
-    render();
+    const [ok, text] = o === 'advanced' ? [true, `¡Encontraron la Pista ${n}! Ahora toca la Pista ${n + 1}: ${n + 1 === 5 ? 'el Cofre' : 'una Bandera'}.`]
+      : o === 'finished' ? [true, '¡Encontraron la última Pista! Volvé a la Base con el Cofre.']
+      : o === 'repeated' ? [false, 'Ese QR ya lo habían registrado. Buscá la Pista actual.']
+      : [false, 'Ese no es el QR correcto para tu Pista actual. Seguí buscando.'];
+    render(); popup(ok, text);
   };
   const input = ui.querySelector('#code') as HTMLInputElement | null;
   ui.querySelector('#ok')?.addEventListener('click', () => submit(input!.value));
   ui.querySelector('#scan')?.addEventListener('click', () => scanCamera(submit, msg!));
 }
 
+// Aviso que hay que cerrar: deja claro el resultado de cada escaneo.
+function popup(ok: boolean, text: string) {
+  document.getElementById('popup')?.remove();
+  const o = document.createElement('div');
+  o.id = 'popup';
+  o.style.cssText = 'position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';
+  o.innerHTML = `<div style="background:#fff;color:#111;border-radius:12px;padding:20px;max-width:22em;text-align:center;border-top:8px solid ${ok ? '#2e7d32' : '#c62828'}"><div style="font-size:42px">${ok ? '✅' : '❌'}</div><p style="font-size:18px;font-weight:bold;margin:8px 0 16px">${text}</p><button style="font-size:18px;padding:8px 28px">Aceptar</button></div>`;
+  o.querySelector('button')!.addEventListener('click', () => o.remove());
+  document.body.appendChild(o);
+}
+
 // QR/código del Administrador (respaldo sin red): inicio o reinicio. Un reinicio permite volver a escanear todos los códigos.
-function applyAdminCode(raw: string, msg: HTMLElement) {
+function applyAdminCode(raw: string) {
   const rs = decodeReset(raw), st = decodeStart(raw);
-  if (rs !== null) { if (send({ type: 'reset', at: rs }) === 'reset') render(); else msg.textContent = 'Ese reinicio ya se aplicó.'; return; }
-  if (st !== null) { if (send({ type: 'start', at: st }) === 'started') render(); else msg.textContent = 'La Carrera ya estaba iniciada.'; return; }
-  msg.textContent = 'Ese no es un QR del Administrador.';
+  if (rs !== null) { if (send({ type: 'reset', at: rs }) === 'reset') render(); else popup(false, 'Ese reinicio ya se aplicó.'); return; }
+  if (st !== null) { if (send({ type: 'start', at: st }) === 'started') render(); else popup(false, 'La Carrera ya estaba iniciada.'); return; }
+  popup(false, 'Ese no es un QR del Administrador.');
 }
 
 // Menú siempre visible en las pantallas del jugador: salir del juego y aplicar un QR de inicio o reinicio del Administrador.
@@ -134,8 +143,8 @@ function addMenu() {
   m.innerHTML = `<div><button id="adm-scan">QR del Administrador</button> <button id="exit">Salir</button></div><div id="adm-msg" class="msg"></div>`;
   ui.appendChild(m);
   const msg = m.querySelector('#adm-msg') as HTMLElement;
-  m.querySelector('#adm-scan')!.addEventListener('click', () => scanCamera((raw) => applyAdminCode(raw, msg), msg));
-  m.querySelector('#exit')!.addEventListener('click', () => { if (confirm('¿Salir del juego? Vas a volver a elegir Equipo y se borra el progreso de este teléfono.')) { flash = null; me = { team: null, state: initial(), arrived: false }; save(); render(); } });
+  m.querySelector('#adm-scan')!.addEventListener('click', () => scanCamera((raw) => applyAdminCode(raw), msg));
+  m.querySelector('#exit')!.addEventListener('click', () => { if (confirm('¿Salir del juego? Vas a volver a elegir Equipo y se borra el progreso de este teléfono.')) { me = { team: null, state: initial(), arrived: false }; save(); render(); } });
 }
 
 function renderPicker() {
