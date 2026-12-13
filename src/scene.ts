@@ -16,6 +16,7 @@ import type { Env } from './builder/adapters';
 import { buildStones, placeStones, stoneGeometry } from './elements/stones';
 import { sampleDem, type Dem } from './dem';
 import { imageBounds, latLngToLocal, type Calibration } from './geo';
+import { gpsToMap } from './race/gps';
 import { islandStones } from './elements/island';
 import { buildConstrucciones, pitsOf, discsOf, obstacles, solids, type Footprint } from './elements/construcciones';
 import { DEV, url } from './url';
@@ -28,7 +29,7 @@ export const PERSON_H = 1.7;
 
 export type Clue = { x: number; z: number; kind: 'flag' | 'chest' };
 /** Game mode only: the single visible Pista (a light beam to the sky, see memory "banderas haz de luz") and the return to the Vista cenital. */
-export interface GameView { showClue(c: Clue | null): void; toTop(): void }
+export interface GameView { showClue(c: Clue | null): void; toTop(): void; showPosition(g: { latitude: number; longitude: number; accuracy: number } | null): void }
 
 export function startScene(container: HTMLElement, c: Calibration, dem: Dem | undefined, textureUrl: string, houses: House[], trees: PlacedTree[], game = false): GameView {
   const ground = (x: number, z: number) => (dem ? sampleDem(dem, x, z) : 0);
@@ -202,7 +203,17 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   if (!game) addEventListener('keyup', (e) => { keys.delete(e.key.toLowerCase()); if (e.key === 'Shift' && walking) setHud(); });
 
   const clue = new Group(); scene.add(clue);
+  const gps = new Group(); scene.add(gps); // punto GPS + círculo de precisión (informativo)
   const gameView: GameView = {
+    showPosition: (g) => {
+      gps.clear();
+      if (!g) return;
+      const { x, z, r } = gpsToMap(c, g), y = ground(x, z) + 0.3;
+      const mat = (o: number) => new MeshBasicMaterial({ color: 0x1e90ff, transparent: true, opacity: o, depthTest: false });
+      const ring = new Mesh(new CylinderGeometry(r, r, 0.1, 48), mat(0.25)), dot = new Mesh(new SphereGeometry(Math.max(1.5, r / 10), 16, 12), mat(1));
+      ring.position.set(x, y, z); dot.position.set(x, y, z); ring.renderOrder = dot.renderOrder = 10;
+      gps.add(ring, dot);
+    },
     showClue: (c) => {
       clue.clear();
       if (!c) return;
