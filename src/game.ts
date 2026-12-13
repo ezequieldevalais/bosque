@@ -25,13 +25,14 @@ const ui = document.getElementById('ui')!;
 const el = (html: string) => { ui.innerHTML = html; return ui; };
 let timer = 0;
 let topFor = ''; // equipo:Pistas con las que se volvió a la Vista cenital: solo se vuelve cuando cambian las propias
+let flash: { ok: boolean; text: string } | null = null; // último resultado de un escaneo, se muestra tras redibujar
 let checked = false; // chequeo previo hecho en esta sesión
 registerSW();
 
 function send(e: Event): string {
   const r = step(cfg, me.state, e);
   me.state = r.state;
-  if (r.outcome === 'reset') me.arrived = false;
+  if (r.outcome === 'reset') { me.arrived = false; flash = null; }
   save();
   void syncNow();
   return r.outcome;
@@ -90,7 +91,7 @@ function draw() {
   const key = `${t}:${me.state.reached[t].length}`;
   if (key !== topFor) { topFor = key; scene.toTop(); }
   el(`<div class="top"><span id="who" style="color:${color}">Equipo ${name}</span> · <span class="t" id="clock"></span>${partialsHtml(v.partials)}${rivalsHtml(me.state, t)}</div>
-  <div class="bot">${done ? `<div>Último Lugar alcanzado. ¡Volvé a la Base!</div><button id="base">Llegamos a la Base</button>`
+  <div class="bot">${done ? `<div>Último Lugar alcanzado. ¡Volvé a la Base!</div><button id="base">Llegamos a la Base</button><div class="msg" id="msg"></div>`
     : `<div>Pista ${me.state.reached[t].length + 1} de 5: ${v.clue!.kind === 'chest' ? 'Cofre' : 'Bandera'}</div>
        <video id="cam" playsinline muted hidden></video>
        <div><button id="scan">Escanear QR</button> <input id="code" maxlength="4" placeholder="CÓDIGO" autocomplete="off"> <button id="ok">Enviar</button></div><div class="msg" id="msg"></div>`}</div>`);
@@ -100,10 +101,17 @@ function draw() {
   tick(); timer = window.setInterval(tick, 500);
   ui.querySelector('#base')?.addEventListener('click', () => { me.arrived = true; save(); render(); });
   const msg = ui.querySelector('#msg') as HTMLElement | null;
+  if (msg && flash) { msg.textContent = flash.text; msg.style.color = flash.ok ? '#7CFC9A' : '#ff8a80'; msg.style.fontWeight = 'bold'; }
   const submit = (code: string) => {
+    if (!code.trim()) { flash = { ok: false, text: 'Escribí el código de 4 caracteres de tu QR.' }; return render(); }
     const o = send({ type: 'scan', team: t, code, at: Date.now() });
-    if (o === 'advanced' || o === 'finished') return;
-    if (msg) msg.textContent = o === 'repeated' ? 'Ese código ya estaba registrado.' : 'Código no válido. Seguí buscando tu Pista.'; // no revela la causa
+    const n = me.state.reached[t].length;
+    // No revela la causa de un rechazo (otro Equipo, fuera de orden o antes de iniciar): solo dice que no era el correcto.
+    flash = o === 'advanced' ? { ok: true, text: `¡Encontraron la Pista ${n}! Ahora toca la Pista ${n + 1}: ${n + 1 === 5 ? 'el Cofre' : 'una Bandera'}.` }
+      : o === 'finished' ? { ok: true, text: '¡Encontraron la última Pista! Volvé a la Base con el Cofre.' }
+      : o === 'repeated' ? { ok: false, text: 'Ese QR ya lo habían registrado. Buscá la Pista actual.' }
+      : { ok: false, text: 'Ese no es el QR correcto para tu Pista actual. Seguí buscando.' };
+    render();
   };
   const input = ui.querySelector('#code') as HTMLInputElement | null;
   ui.querySelector('#ok')?.addEventListener('click', () => submit(input!.value));
@@ -127,7 +135,7 @@ function addMenu() {
   ui.appendChild(m);
   const msg = m.querySelector('#adm-msg') as HTMLElement;
   m.querySelector('#adm-scan')!.addEventListener('click', () => scanCamera((raw) => applyAdminCode(raw, msg), msg));
-  m.querySelector('#exit')!.addEventListener('click', () => { if (confirm('¿Salir del juego? Vas a volver a elegir Equipo y se borra el progreso de este teléfono.')) { me = { team: null, state: initial(), arrived: false }; save(); render(); } });
+  m.querySelector('#exit')!.addEventListener('click', () => { if (confirm('¿Salir del juego? Vas a volver a elegir Equipo y se borra el progreso de este teléfono.')) { flash = null; me = { team: null, state: initial(), arrived: false }; save(); render(); } });
 }
 
 function renderPicker() {
