@@ -1,13 +1,14 @@
 // El juego: UI de la Carrera sobre el motor puro (src/race/engine.ts). Sin pruebas automáticas: se verifica a mano.
 import { bootWorld } from './world';
-import { initial, restoreState, step, view, type Config, type Event, type RaceState, type TeamId } from './race/engine';
+import { askAdmin, renderAdmin } from './admin-ui';
+import { decodeStart, initial, restoreState, step, view, type Config, type Event, type RaceState, type TeamId } from './race/engine';
 import { url } from './url';
 
 const KEY = 'carrera.v1';
 const COLORS: Record<TeamId, [string, string]> = { 1: ['Rojo', '#e5484d'], 2: ['Azul', '#3e63dd'], 3: ['Verde', '#30a46c'] };
-type Saved = { team: TeamId | null; state: RaceState; arrived: boolean }
+type Saved = { team: TeamId | null; state: RaceState; arrived: boolean; admin?: boolean }
 const load = (): Saved => {
-  try { const j = JSON.parse(localStorage.getItem(KEY) ?? 'null'); return { team: [1, 2, 3].includes(j?.team) ? j.team : null, state: restoreState(j?.state), arrived: !!j?.arrived }; } catch { return { team: null, state: initial(), arrived: false }; }
+  try { const j = JSON.parse(localStorage.getItem(KEY) ?? 'null'); return { team: [1, 2, 3].includes(j?.team) ? j.team : null, state: restoreState(j?.state), arrived: !!j?.arrived, admin: !!j?.admin }; } catch { return { team: null, state: initial(), arrived: false }; }
 };
 const save = () => localStorage.setItem(KEY, JSON.stringify(me));
 let me = load();
@@ -17,7 +18,6 @@ let me = load();
 const cfg: Config = await (await fetch(url('race.json'))).json();
 const scene = await bootWorld(true);
 const ui = document.getElementById('ui')!;
-const dev = new URLSearchParams(location.search).has('dev'); // el inicio real lo da el Administrador (otro ticket)
 const fmt = (ms: number) => { const s = Math.floor(ms / 1000); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
 const el = (html: string) => { ui.innerHTML = html; return ui; };
 let timer = 0;
@@ -30,6 +30,7 @@ function send(e: Event): string {
 
 function render() {
   clearInterval(timer);
+  if (me.admin) { scene.showClue(null); renderAdmin(ui, cfg, me.state, send, render, () => { me.admin = false; save(); render(); }); return; }
   const t = me.team;
   if (!t) return renderPicker();
   const v = view(cfg, me.state, t);
@@ -41,9 +42,12 @@ function render() {
   }
   if (v.waiting) {
     scene.showClue(null);
-    el(`<div class="full"><h2 id="who" style="color:${color}">Equipo ${name}</h2><div>Esperando al Administrador…</div>${dev ? '<button id="go">(desarrollo) Iniciar</button>' : ''}</div>`);
+    el(`<div class="full"><h2 id="who" style="color:${color}">Equipo ${name}</h2><div>Esperando al Administrador…</div><button id="scan">Escanear QR de inicio</button> <input id="code" placeholder="CÓDIGO DE INICIO" autocomplete="off"> <button id="ok">Enviar</button><video id="cam" playsinline muted hidden></video><div class="msg" id="msg"></div></div>`);
     hideReset();
-    ui.querySelector('#go')?.addEventListener('click', () => { send({ type: 'start', at: Date.now() }); render(); });
+    const msg = ui.querySelector('#msg') as HTMLElement;
+    const submit = (raw: string) => { const at = decodeStart(raw); if (at === null) { msg.textContent = 'Ese no es el QR de inicio.'; return; } send({ type: 'start', at }); render(); };
+    ui.querySelector('#ok')?.addEventListener('click', () => submit((ui.querySelector('#code') as HTMLInputElement).value));
+    ui.querySelector('#scan')?.addEventListener('click', () => scanCamera(submit, msg));
     return;
   }
   const done = v.totalMs !== null;
@@ -75,8 +79,9 @@ render();
 
 function renderPicker() {
   scene.showClue(null);
-  el(`<div class="full"><h2>Elegí tu Equipo</h2><p>Después no se puede cambiar.</p>${([1, 2, 3] as TeamId[]).map((t) => `<button data-t="${t}" style="background:${COLORS[t][1]};color:#fff;min-width:12em">${COLORS[t][0]}</button>`).join('')}</div>`);
-  ui.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { me = { team: Number((b as HTMLElement).dataset.t) as TeamId, state: initial(), arrived: false }; save(); render(); }));
+  el(`<div class="full"><h2>Elegí tu Equipo</h2><p>Después no se puede cambiar.</p>${([1, 2, 3] as TeamId[]).map((t) => `<button data-t="${t}" style="background:${COLORS[t][1]};color:#fff;min-width:12em">${COLORS[t][0]}</button>`).join('')}<button id="adm">Administrador</button></div>`);
+  ui.querySelector('#adm')?.addEventListener('click', () => { if (askAdmin()) { me = { ...me, admin: true }; save(); render(); } });
+  ui.querySelectorAll('button[data-t]').forEach((b) => b.addEventListener('click', () => { me = { team: Number((b as HTMLElement).dataset.t) as TeamId, state: initial(), arrived: false }; save(); render(); }));
 }
 
 // Reinicio escondido: mantener apretado el nombre del Equipo 3 s.
