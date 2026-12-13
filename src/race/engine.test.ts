@@ -1,0 +1,61 @@
+import { describe, expect, it } from 'vitest'
+import { Config, Event, initial, PLACES, ranking, step, TeamId, view } from './engine'
+
+const routes = { 1: [0, 1, 2, 3, 4], 3: [2, 3, 4, 0, 1], 2: [3, 2, 1, 4, 0] }
+const codes = Object.fromEntries([1, 2, 3].map((t) => [t, Object.fromEntries([0, 1, 2, 3, 4].map((p) => [p, `T${t}P${p}`]))])) as Config['codes']
+const cfg: Config = { routes, codes }
+const run = (evs: Event[]) => evs.reduce((s, e) => step(cfg, s, e).state, initial())
+const scan = (team: TeamId, place: number, at: number): Event => ({ type: 'scan', team, code: codes[team][place], at })
+const lap = (team: TeamId, t0: number, dt: number): Event[] => routes[team].map((p, i) => scan(team, p, t0 + dt * (i + 1)))
+
+describe('motor de la Carrera', () => {
+  it('antes de iniciar no acepta escaneos y no muestra Pista', () => {
+    const r = step(cfg, initial(), scan(1, 0, 5))
+    expect(r.outcome).toBe('rejected')
+    expect(r.state).toEqual(initial())
+    expect(view(cfg, initial(), 1)).toMatchObject({ waiting: true, clue: null })
+  })
+  it('al iniciar muestra la primera Pista como Bandera, sin escanear', () => {
+    const s = run([{ type: 'start', at: 100 }])
+    expect(view(cfg, s, 2).clue).toEqual({ kind: 'flag', place: 3 })
+  })
+  it('avanza por los 5 Lugares; la 5.ª Pista es Cofre y cierra el tiempo', () => {
+    let s = run([{ type: 'start', at: 0 }, ...lap(1, 0, 10).slice(0, 4)])
+    expect(view(cfg, s, 1).clue).toEqual({ kind: 'chest', place: 4 })
+    const r = step(cfg, s, scan(1, 4, 50))
+    expect(r.outcome).toBe('finished')
+    s = r.state
+    expect(view(cfg, s, 1)).toMatchObject({ clue: null, totalMs: 50, partials: [10, 10, 10, 10, 10].map((ms) => ({ ms, source: 'scan' })) })
+  })
+  it('rechaza QR de otro Equipo, fuera de orden y desconocido sin cambiar nada', () => {
+    const s = run([{ type: 'start', at: 0 }])
+    for (const e of [scan(2, 0, 5), scan(1, 3, 5), { type: 'scan', team: 1, code: 'ZZZZ', at: 5 } as Event])
+      expect(step(cfg, s, e)).toEqual({ state: s, outcome: 'rejected' })
+  })
+  it('un QR repetido no cambia nada', () => {
+    const s = run([{ type: 'start', at: 0 }, scan(1, 0, 5)])
+    expect(step(cfg, s, scan(1, 0, 9))).toEqual({ state: s, outcome: 'repeated' })
+  })
+  it('acepta el código escrito en minúsculas y con espacios', () => {
+    const s = run([{ type: 'start', at: 0 }])
+    expect(step(cfg, s, { type: 'scan', team: 1, code: ' t1p0 ', at: 3 }).outcome).toBe('advanced')
+  })
+  it('el avance manual queda marcado y no pasa del Lugar 5', () => {
+    let s = run([{ type: 'start', at: 0 }, { type: 'manual', team: 3, at: 7 }])
+    expect(view(cfg, s, 3).partials).toEqual([{ ms: 7, source: 'manual' }])
+    for (let i = 0; i < 6; i++) s = step(cfg, s, { type: 'manual', team: 3, at: 8 + i }).state
+    expect(s.reached[3]).toHaveLength(PLACES)
+    expect(step(cfg, run([{ type: 'manual', team: 3, at: 1 }]), { type: 'manual', team: 3, at: 2 }).outcome).toBe('rejected')
+  })
+  it('reinicio vuelve al estado inicial', () => {
+    expect(run([{ type: 'start', at: 0 }, scan(1, 0, 5), { type: 'reset' }])).toEqual(initial())
+  })
+  it('ranking: por tiempo del Lugar 5 y luego por Pistas alcanzadas', () => {
+    const s = run([{ type: 'start', at: 0 }, ...lap(1, 0, 20), ...lap(3, 0, 10), scan(2, 3, 5), scan(2, 2, 6)])
+    expect(ranking(s)).toEqual([
+      { team: 3, reached: 5, totalMs: 50 },
+      { team: 1, reached: 5, totalMs: 100 },
+      { team: 2, reached: 2, totalMs: null },
+    ])
+  })
+})
