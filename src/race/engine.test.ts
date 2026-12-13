@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { rivals, Config, decodeStart, encodeStart, Event, initial, merge, PLACES, ranking, restoreState, step, TeamId, view } from './engine'
+import { rivals, Config, decodeReset, decodeStart, encodeReset, encodeStart, Event, initial, merge, PLACES, ranking, restoreState, step, TeamId, view } from './engine'
 
 const routes = { 1: [0, 1, 2, 3, 4], 3: [2, 3, 4, 0, 1], 2: [3, 2, 1, 4, 0] }
 const codes = Object.fromEntries([1, 2, 3].map((t) => [t, Object.fromEntries([0, 1, 2, 3, 4].map((p) => [p, `T${t}P${p}`]))])) as Config['codes']
@@ -121,5 +121,23 @@ describe('motor de la Carrera', () => {
     expect(rivals(initial(), 1)[0]).toEqual({ team: 2, pista: null, partials: [] })
     const s = run([{ type: 'start', at: 0 }, ...lap(2, 0, 10)])
     expect(rivals(s, 1)[0]).toMatchObject({ team: 2, pista: null, partials: [10, 10, 10, 10, 10] })
+  })
+})
+
+describe('reinicio por QR (respaldo sin red)', () => {
+  it('encode/decode del QR de reinicio; no confunde con el de inicio', () => {
+    expect(decodeReset(encodeReset(1700000000000))).toBe(1700000000000)
+    expect(decodeReset(encodeStart(5))).toBeNull()
+    expect(decodeStart(encodeReset(5))).toBeNull()
+  })
+  it('tras un reinicio se pueden volver a escanear los códigos', () => {
+    const s = run([{ type: 'start', at: 0 }, ...lap(1, 0, 5), { type: 'reset', at: 100 }, { type: 'start', at: 200 }, scan(1, 0, 210)])
+    expect(s.reached[1].length).toBe(1)
+  })
+  it('un QR de reinicio ya aplicado no vuelve a borrar el progreso', () => {
+    const a = run([{ type: 'reset', at: 100 }, { type: 'start', at: 200 }, scan(1, 0, 210)])
+    const r = step(cfg, a, { type: 'reset', at: 100 })
+    expect(r.outcome).toBe('rejected')
+    expect(r.state).toEqual(a)
   })
 })

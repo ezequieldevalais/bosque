@@ -1,7 +1,7 @@
 // El juego: UI de la Carrera sobre el motor puro (src/race/engine.ts). Sin pruebas automáticas: se verifica a mano.
 import { bootWorld } from './world';
 import { askAdmin, renderAdmin } from './admin-ui';
-import { decodeStart, initial, ranking, restoreState, rivals, step, view, type Config, type Event, type RaceState, type TeamId } from './race/engine';
+import { decodeReset, decodeStart, initial, ranking, restoreState, rivals, step, view, type Config, type Event, type RaceState, type TeamId } from './race/engine';
 import { url } from './url';
 import { getJson, showError } from './errors';
 import { sync } from './sync';
@@ -72,15 +72,15 @@ function draw() {
   if (me.arrived) {
     scene.showClue(null);
     el(`<div class="full"><h1>¡Carrera terminada!</h1><div id="who">Equipo ${name}</div><div class="t">${fmt(v.totalMs ?? 0)}</div><ol>${ranking(me.state).map((r) => `<li style="color:${COLORS[r.team][1]}">${COLORS[r.team][0]} ${r.totalMs === null ? '(sin terminar)' : fmt(r.totalMs)}</li>`).join('')}</ol>${partialsHtml(v.partials)}</div>`);
-    hideReset();
+    hideReset(); addMenu();
     return;
   }
   if (v.waiting) {
     scene.showClue(null);
     el(`<div class="full"><h2 id="who" style="color:${color}">Equipo ${name}</h2><div>Esperando al Administrador…</div><button id="scan">Escanear QR de inicio</button> <input id="code" placeholder="CÓDIGO DE INICIO" autocomplete="off"> <button id="ok">Enviar</button><video id="cam" playsinline muted hidden></video><div class="msg" id="msg"></div></div>`);
-    hideReset();
+    hideReset(); addMenu();
     const msg = ui.querySelector('#msg') as HTMLElement;
-    const submit = (raw: string) => { const at = decodeStart(raw); if (at === null) { msg.textContent = 'Ese no es el QR de inicio.'; return; } send({ type: 'start', at }); render(); };
+    const submit = (raw: string) => applyAdminCode(raw, msg);
     ui.querySelector('#ok')?.addEventListener('click', () => submit((ui.querySelector('#code') as HTMLInputElement).value));
     ui.querySelector('#scan')?.addEventListener('click', () => scanCamera(submit, msg));
     return;
@@ -94,7 +94,7 @@ function draw() {
     : `<div>Pista ${me.state.reached[t].length + 1} de 5: ${v.clue!.kind === 'chest' ? 'Cofre' : 'Bandera'}</div>
        <video id="cam" playsinline muted hidden></video>
        <div><button id="scan">Escanear QR</button> <input id="code" maxlength="4" placeholder="CÓDIGO" autocomplete="off"> <button id="ok">Enviar</button></div><div class="msg" id="msg"></div>`}</div>`);
-  hideReset();
+  hideReset(); addMenu();
   const clock = ui.querySelector('#clock')!;
   const tick = () => (clock.textContent = fmt((v.totalMs !== null ? me.state.reached[t][4].at : Date.now()) - me.state.startedAt!));
   tick(); timer = window.setInterval(tick, 500);
@@ -108,6 +108,26 @@ function draw() {
   const input = ui.querySelector('#code') as HTMLInputElement | null;
   ui.querySelector('#ok')?.addEventListener('click', () => submit(input!.value));
   ui.querySelector('#scan')?.addEventListener('click', () => scanCamera(submit, msg!));
+}
+
+// QR/código del Administrador (respaldo sin red): inicio o reinicio. Un reinicio permite volver a escanear todos los códigos.
+function applyAdminCode(raw: string, msg: HTMLElement) {
+  const rs = decodeReset(raw), st = decodeStart(raw);
+  if (rs !== null) { if (send({ type: 'reset', at: rs }) === 'reset') render(); else msg.textContent = 'Ese reinicio ya se aplicó.'; return; }
+  if (st !== null) { if (send({ type: 'start', at: st }) === 'started') render(); else msg.textContent = 'La Carrera ya estaba iniciada.'; return; }
+  msg.textContent = 'Ese no es un QR del Administrador.';
+}
+
+// Menú siempre visible en las pantallas del jugador: salir del juego y aplicar un QR de inicio o reinicio del Administrador.
+function addMenu() {
+  const m = document.createElement('div');
+  m.className = 'menu';
+  m.style.cssText = 'position:fixed;top:6px;right:6px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:13px';
+  m.innerHTML = `<div><button id="adm-scan">QR del Administrador</button> <button id="exit">Salir</button></div><div id="adm-msg" class="msg"></div>`;
+  ui.appendChild(m);
+  const msg = m.querySelector('#adm-msg') as HTMLElement;
+  m.querySelector('#adm-scan')!.addEventListener('click', () => scanCamera((raw) => applyAdminCode(raw, msg), msg));
+  m.querySelector('#exit')!.addEventListener('click', () => { if (confirm('¿Salir del juego? Vas a volver a elegir Equipo y se borra el progreso de este teléfono.')) { me = { team: null, state: initial(), arrived: false }; save(); render(); } });
 }
 
 function renderPicker() {
@@ -129,16 +149,18 @@ function hideReset() {
 // shortcut: usa BarcodeDetector (Chrome/Android); sin él queda el campo escrito. Si hace falta en iPhone, sumar un decodificador JS y precachearlo.
 async function scanCamera(submit: (c: string) => void, msg: HTMLElement) {
   const BD = (window as any).BarcodeDetector;
-  const video = ui.querySelector('#cam') as HTMLVideoElement;
+  let video = ui.querySelector('#cam') as HTMLVideoElement | null;
+  if (!video) { video = document.createElement('video'); video.id = 'cam'; video.setAttribute('playsinline', ''); video.muted = true; video.hidden = true; ui.appendChild(video); }
+  const vid = video;
   if (!BD || !navigator.mediaDevices?.getUserMedia) { msg.textContent = 'La cámara no está disponible: escribí el código.'; return; }
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-    video.srcObject = stream; video.hidden = false; await video.play();
+    vid.srcObject = stream; vid.hidden = false; await vid.play();
     const det = new BD({ formats: ['qr_code'] });
-    const stop = () => { stream.getTracks().forEach((x) => x.stop()); video.hidden = true; };
+    const stop = () => { stream.getTracks().forEach((x) => x.stop()); vid.hidden = true; };
     const loop = async () => {
-      if (video.hidden) return;
-      const r = await det.detect(video).catch(() => []);
+      if (vid.hidden) return;
+      const r = await det.detect(vid).catch(() => []);
       if (r.length) { stop(); submit(r[0].rawValue); return; }
       setTimeout(loop, 250);
     };

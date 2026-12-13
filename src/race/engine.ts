@@ -35,7 +35,7 @@ export function restoreState(raw: unknown): RaceState {
 const norm = (s: string) => s.trim().toUpperCase()
 
 export function step(cfg: Config, s: RaceState, e: Event): { state: RaceState; outcome: Outcome } {
-  if (e.type === 'reset') return { state: { ...initial(), epoch: Math.max(s.epoch + 1, e.at) }, outcome: 'reset' }
+  if (e.type === 'reset') return e.at <= s.epoch ? { state: s, outcome: 'rejected' } : { state: { ...initial(), epoch: e.at }, outcome: 'reset' } // un reinicio ya aplicado (mismo QR) no borra de nuevo
   if (e.type === 'start') {
     if (s.startedAt !== null) return { state: s, outcome: 'repeated' }
     return { state: { ...s, startedAt: e.at }, outcome: 'started' }
@@ -109,6 +109,13 @@ export function ranking(s: RaceState): { team: TeamId; reached: number; totalMs:
 // QR de inicio de respaldo (sin red): lleva la hora común de arranque que fija el Administrador.
 const START = 'BOSQUE-START:'
 export const encodeStart = (at: number) => START + at
+const RESET = 'BOSQUE-RESET:'
+export const encodeReset = (at: number) => RESET + at
+export function decodeReset(raw: string): number | null {
+  const t = raw.trim().toUpperCase()
+  const at = Number(t.slice(RESET.length))
+  return t.startsWith(RESET) && t.length > RESET.length && Number.isFinite(at) && at > 0 ? at : null
+}
 export function decodeStart(raw: string): number | null {
   const t = raw.trim().toUpperCase()
   if (!t.startsWith(START)) return null
