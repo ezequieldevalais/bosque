@@ -3,7 +3,7 @@ import QRCode from 'qrcode';
 import { encodeStart, TEAMS, view, type Config, type Event, type RaceState, type TeamId } from './race/engine';
 
 // Contraseña única fija validada en el cliente (decisión del spec: no es seguridad real).
-export const ADMIN_PASSWORD = 'bosque';
+export const ADMIN_PASSWORD = 'panda123';
 export const askAdmin = () => prompt('Contraseña de Administrador') === ADMIN_PASSWORD;
 
 const NAMES: Record<TeamId, string> = { 1: 'Rojo', 2: 'Azul', 3: 'Verde' };
