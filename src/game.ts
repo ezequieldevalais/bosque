@@ -148,7 +148,7 @@ async function scanCamera(submit: (c: string) => void, msg: HTMLElement) {
 const lugares = lugaresFromEdits(await (await fetch(url('data/user-edits.json'))).json());
 
 // GPS solo informativo: sin permiso o sin señal el juego sigue igual.
-navigator.geolocation?.watchPosition((p) => scene.showPosition(p.coords), () => scene.showPosition(null), { enableHighAccuracy: true, maximumAge: 5000 });
+navigator.geolocation?.watchPosition((p) => scene.showPosition(p.coords), (e) => { if (e.code === e.PERMISSION_DENIED) scene.showPosition(null); }, { enableHighAccuracy: true, maximumAge: 5000 });
 
 render();
 void syncNow();

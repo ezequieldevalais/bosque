@@ -6,7 +6,9 @@ export const registerSW = () => { if (!DEV && 'serviceWorker' in navigator) navi
 
 // sw.js se activa solo cuando addAll() terminó: activo = juego completo descargado. En dev no hay SW.
 const downloaded = async () => DEV || (!!navigator.serviceWorker && (await navigator.serviceWorker.ready).active?.state === 'activated');
-const askGps = () => new Promise<boolean>((ok) => navigator.geolocation?.getCurrentPosition(() => ok(true), () => ok(false), { timeout: 15000 }) ?? ok(false));
+// Permitido = el usuario no lo negó: sin señal (timeout / position unavailable) el permiso igual está concedido.
+const askGps = () => new Promise<boolean>((ok) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(() => ok(true), (e) => ok(e.code !== e.PERMISSION_DENIED), { timeout: 15000 }) : ok(false));
+const granted = async (name: 'geolocation' | 'camera') => { try { return (await navigator.permissions.query({ name: name as PermissionName })).state === 'granted'; } catch { return false; } };
 const askCamera = async () => { try { (await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })).getTracks().forEach((t) => t.stop()); return true; } catch { return false; } };
 const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) && !(navigator as any).standalone;
 
@@ -26,6 +28,8 @@ export function showCheck(host: HTMLElement, onStart: () => void) {
   ask('gps', askGps); ask('camera', askCamera);
   host.querySelector('#c-start')!.addEventListener('click', onStart);
   paint();
+  // Si el permiso ya estaba concedido, los ticks arrancan en verde sin tocar el botón.
+  for (const [k, n] of [['gps', 'geolocation'], ['camera', 'camera']] as const) granted(n).then((g) => { if (g) { c[k] = true; paint(); } });
   const poll = async () => { c.downloaded = await downloaded(); paint(); if (!c.downloaded) setTimeout(poll, 1000); };
   poll();
 }
