@@ -91,7 +91,7 @@ function draw() {
   if (key !== topFor) { topFor = key; scene.toTop(); }
   el(`<div class="top"><span id="who" style="color:${color}">Equipo ${name}</span> · <span class="t" id="clock"></span>${partialsHtml(v.partials)}${rivalsHtml(me.state, t)}</div>
   <div class="bot">${done ? `<div>Último Lugar alcanzado. ¡Volvé a la Base!</div><button id="base">Llegamos a la Base</button><div class="msg" id="msg"></div>`
-    : `<div>Pista ${me.state.reached[t].length + 1} de 5: ${v.clue!.kind === 'chest' ? 'ir al Cofre' : 'ir a la siguiente baliza'}</div>
+    : `<div>Pista ${me.state.reached[t].length + 1} de 5: ${v.clue!.kind === 'chest' ? 'ir al Cofre' : 'ir a la siguiente baliza'}: <b>${LUGAR_NOMBRES[v.clue!.place]}</b></div>
        <video id="cam" playsinline muted hidden></video>
        <div><button id="scan">Escanear QR</button> <input id="code" maxlength="4" placeholder="CÓDIGO" autocomplete="off"> <button id="ok">Enviar</button></div><div class="msg" id="msg"></div>`}</div>`);
   hideReset(); addMenu();
@@ -105,7 +105,7 @@ function draw() {
     const o = send({ type: 'scan', team: t, code, at: Date.now() });
     const n = me.state.reached[t].length;
     // No revela la causa de un rechazo (otro Equipo, fuera de orden o antes de iniciar): solo dice que no era el correcto.
-    const [ok, text] = o === 'advanced' ? [true, `¡Encontraron la baliza ${n}: ${LUGAR_NOMBRES[cfg.routes[t][n - 1]]}! Ahora vayan a ${n + 1 === 5 ? 'el Cofre' : 'la siguiente baliza'}.`]
+    const [ok, text] = o === 'advanced' ? [true, `¡Encontraron la baliza ${n}: ${LUGAR_NOMBRES[cfg.routes[t][n - 1]]}! Ahora vayan a ${n + 1 === 5 ? 'el Cofre' : 'la siguiente baliza'}: ${LUGAR_NOMBRES[cfg.routes[t][n]]}.`]
       : o === 'finished' ? [true, `¡Encontraron el Cofre en ${LUGAR_NOMBRES[cfg.routes[t][n - 1]]}! Volvé a la Base con los caramelos.`]
       : o === 'repeated' ? [false, 'Ese QR ya lo habían registrado. Buscá la Pista actual.']
       : [false, 'Ese no es el QR correcto para tu Pista actual. Seguí buscando.'];
