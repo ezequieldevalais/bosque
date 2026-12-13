@@ -1,16 +1,16 @@
 // El juego: UI de la Carrera sobre el motor puro (src/race/engine.ts). Sin pruebas automáticas: se verifica a mano.
 import { bootWorld } from './world';
 import { askAdmin, renderAdmin } from './admin-ui';
-import { decodeStart, initial, restoreState, step, view, type Config, type Event, type RaceState, type TeamId } from './race/engine';
+import { decodeStart, initial, ranking, restoreState, rivals, step, view, type Config, type Event, type RaceState, type TeamId } from './race/engine';
 import { url } from './url';
 import { sync } from './sync';
 import { registerSW, showCheck } from './offline/check';
 
 const KEY = 'carrera.v1';
 const COLORS: Record<TeamId, [string, string]> = { 1: ['Rojo', '#e5484d'], 2: ['Azul', '#3e63dd'], 3: ['Verde', '#30a46c'] };
-type Saved = { team: TeamId | null; state: RaceState; arrived: boolean; admin?: boolean }
+type Saved = { team: TeamId | null; state: RaceState; arrived: boolean; admin?: boolean; syncedAt?: number }
 const load = (): Saved => {
-  try { const j = JSON.parse(localStorage.getItem(KEY) ?? 'null'); return { team: [1, 2, 3].includes(j?.team) ? j.team : null, state: restoreState(j?.state), arrived: !!j?.arrived, admin: !!j?.admin }; } catch { return { team: null, state: initial(), arrived: false }; }
+  try { const j = JSON.parse(localStorage.getItem(KEY) ?? 'null'); return { team: [1, 2, 3].includes(j?.team) ? j.team : null, state: restoreState(j?.state), arrived: !!j?.arrived, admin: !!j?.admin, syncedAt: Number.isFinite(j?.syncedAt) ? j.syncedAt : undefined }; } catch { return { team: null, state: initial(), arrived: false }; }
 };
 const save = () => localStorage.setItem(KEY, JSON.stringify(me));
 let me = load();
@@ -40,6 +40,7 @@ async function syncNow() {
   syncing = true;
   try {
     const m = await sync(me.state, me.team, !!me.admin);
+    if (m) { me.syncedAt = Date.now(); const e = document.getElementById('sync'); if (e) e.textContent = syncText(); }
     if (m && JSON.stringify(m) !== JSON.stringify(me.state)) {
       me.state = m; save();
       if (!(document.activeElement instanceof HTMLInputElement)) render();
@@ -48,6 +49,10 @@ async function syncNow() {
 }
 setInterval(syncNow, 10000);
 addEventListener('online', syncNow);
+
+const hhmm = (t: number) => new Date(t).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' });
+const syncText = () => (me.syncedAt ? `Sincronizado ${hhmm(me.syncedAt)}` : 'Sin sincronizar');
+const rivalsHtml = (s: RaceState, t: TeamId) => `<div class="riv">${rivals(s, t).map((r) => `<div style="color:${COLORS[r.team][1]}">${COLORS[r.team][0]}: ${r.pista ? `Pista ${r.pista}` : r.partials.length ? 'Terminó' : '-'}${r.partials.length ? ' · ' + r.partials.map(fmt).join(' ') : ''}</div>`).join('')}<small id="sync">${syncText()}</small></div>`;
 
 function render() {
   clearInterval(timer);
@@ -59,7 +64,7 @@ function render() {
   const [name, color] = COLORS[t];
   if (me.arrived) {
     scene.showClue(null);
-    el(`<div class="full"><h1>¡Carrera terminada!</h1><div>Equipo ${name}</div><div class="t">${fmt(v.totalMs ?? 0)}</div><ol>${v.partials.map((p) => `<li>${fmt(p.ms)}${p.source === 'manual' ? ' (manual)' : ''}</li>`).join('')}</ol></div>`);
+    el(`<div class="full"><h1>¡Carrera terminada!</h1><div>Equipo ${name}</div><div class="t">${fmt(v.totalMs ?? 0)}</div><ol>${ranking(me.state).map((r) => `<li style="color:${COLORS[r.team][1]}">${COLORS[r.team][0]} ${r.totalMs === null ? '(sin terminar)' : fmt(r.totalMs)}</li>`).join('')}</ol><ol>${v.partials.map((p) => `<li>${fmt(p.ms)}${p.source === 'manual' ? ' (manual)' : ''}</li>`).join('')}</ol></div>`);
     return;
   }
   if (v.waiting) {
@@ -75,7 +80,7 @@ function render() {
   const done = v.totalMs !== null;
   if (v.clue) { const p = cfg.routes[t][me.state.reached[t].length]; scene.showClue({ ...places[p], kind: v.clue.kind }); } else scene.showClue(null);
   scene.toTop();
-  el(`<div class="top"><span id="who" style="color:${color}">Equipo ${name}</span> · <span class="t" id="clock"></span><ol>${v.partials.map((p) => `<li>${fmt(p.ms)}${p.source === 'manual' ? ' (manual)' : ''}</li>`).join('')}</ol></div>
+  el(`<div class="top"><span id="who" style="color:${color}">Equipo ${name}</span> · <span class="t" id="clock"></span><ol>${v.partials.map((p) => `<li>${fmt(p.ms)}${p.source === 'manual' ? ' (manual)' : ''}</li>`).join('')}</ol>${rivalsHtml(me.state, t)}</div>
   <div class="bot">${done ? `<div>Último Lugar alcanzado. ¡Volvé a la Base!</div><button id="base">Llegamos a la Base</button>`
     : `<div>Pista ${me.state.reached[t].length + 1} de 5: ${v.clue!.kind === 'chest' ? 'Cofre' : 'Bandera'}</div>
        <video id="cam" playsinline muted hidden></video>

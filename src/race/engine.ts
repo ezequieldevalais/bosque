@@ -87,6 +87,15 @@ export function view(cfg: Config, s: RaceState, team: TeamId): TeamView {
   }
 }
 
+// Lo único que un Equipo puede saber de los otros: número de Pista (null si no inició o ya cerró) y tiempos parciales.
+export function rivals(s: RaceState, team: TeamId): { team: TeamId; pista: number | null; partials: number[] }[] {
+  return TEAMS.filter((t) => t !== team).map((t) => {
+    const r = s.reached[t]
+    const start = s.startedAt
+    return { team: t, pista: start === null || r.length === PLACES ? null : r.length + 1, partials: start === null ? [] : r.map((x, i) => x.at - (i ? r[i - 1].at : start)) }
+  })
+}
+
 // Primero quienes cerraron (menor tiempo), luego por Pistas alcanzadas.
 export function ranking(s: RaceState): { team: TeamId; reached: number; totalMs: number | null }[] {
   const rows = TEAMS.map((team) => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Config, decodeStart, encodeStart, Event, initial, merge, PLACES, ranking, restoreState, step, TeamId, view } from './engine'
+import { rivals, Config, decodeStart, encodeStart, Event, initial, merge, PLACES, ranking, restoreState, step, TeamId, view } from './engine'
 
 const routes = { 1: [0, 1, 2, 3, 4], 3: [2, 3, 4, 0, 1], 2: [3, 2, 1, 4, 0] }
 const codes = Object.fromEntries([1, 2, 3].map((t) => [t, Object.fromEntries([0, 1, 2, 3, 4].map((p) => [p, `T${t}P${p}`]))])) as Config['codes']
@@ -107,5 +107,19 @@ describe('motor de la Carrera', () => {
       const { epoch, ...old } = a
       expect(restoreState(old)).toEqual(a)
     })
+  })
+  it('rivales: solo Pista y tiempos parciales de los otros Equipos, nada de ubicacion ni Bandera', () => {
+    const s = run([{ type: 'start', at: 0 }, scan(1, 0, 10), scan(1, 1, 25), scan(2, 3, 7)])
+    const r = rivals(s, 1)
+    expect(r).toEqual([
+      { team: 2, pista: 2, partials: [7] },
+      { team: 3, pista: 1, partials: [] },
+    ])
+    expect(Object.keys(r[0]).sort()).toEqual(['partials', 'pista', 'team'])
+  })
+  it('rivales: sin iniciar no hay Pista; al cerrar el Lugar 5 la Pista es null', () => {
+    expect(rivals(initial(), 1)[0]).toEqual({ team: 2, pista: null, partials: [] })
+    const s = run([{ type: 'start', at: 0 }, ...lap(2, 0, 10)])
+    expect(rivals(s, 1)[0]).toMatchObject({ team: 2, pista: null, partials: [10, 10, 10, 10, 10] })
   })
 })
