@@ -5,7 +5,7 @@ export const TEAMS: TeamId[] = [1, 2, 3]
 export const PLACES = 5
 
 export interface Config {
-  routes: Record<TeamId, number[]> // Lugar por número de Pista
+  routes: Record<TeamId, number[]> // Lugar (1..5) por número de Pista
   codes: Record<TeamId, Record<number, string>> // Código QR de cada Equipo en cada Lugar
 }
 export interface Reach { at: number; source: Source }
