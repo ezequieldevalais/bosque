@@ -1,6 +1,8 @@
 import { defineConfig, type Plugin } from 'vite';
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync, readdirSync, rmSync, copyFileSync, existsSync } from 'node:fs';
 import { isSafeSlug } from './src/builder/slug.ts';
+import { precacheUrls } from './src/offline/precache.ts';
 
 const DIR = process.env.BUILDER_DATA ?? 'data'; // BUILDER_DATA=<dir> redirects the dev store (tests)
 const FILE = `${DIR}/user-edits.json`;
@@ -87,6 +89,28 @@ const raceConfig = (): Plugin => ({
   configureServer(server) { server.middlewares.use('/race.json', (_req, res) => { try { res.setHeader('content-type', 'application/json'); res.end(readFileSync('private/race/config.json')); } catch { res.statusCode = 404; res.end(); } }); },
   generateBundle() { if (existsSync('private/race/config.json')) this.emitFile({ type: 'asset', fileName: 'race.json', source: readFileSync('private/race/config.json', 'utf8') }); },
 });
-export default defineConfig({ base: '/', plugins: [builderStore(), devAssets(), publishData(), raceConfig()],
+/** Build only: emit sw.js with every file of dist/ (the whole game, ~7 MB) so it runs offline after the first load. Must run after the plugins that touch dist/. */
+const serviceWorker = (): Plugin => {
+  let out = 'dist';
+  const walk = (d: string, pre = ''): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`, `${pre}${e.name}/`) : [pre + e.name]));
+  return {
+    name: 'service-worker',
+    apply: 'build',
+    enforce: 'post',
+    configResolved(c) { out = c.build.outDir; },
+    closeBundle() {
+      const list = precacheUrls(walk(out));
+      const h = createHash('sha1').update(list.join());
+      for (const u of list) if (u !== './') h.update(readFileSync(`${out}/${u.slice(2)}`));
+      const version = h.digest('hex').slice(0, 10);
+      writeFileSync(`${out}/sw.js`, `const V='carrera-${version}',LIST=${JSON.stringify(list)};
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(LIST)))});
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)))});
+`);
+    },
+  };
+};
+export default defineConfig({ base: '/', plugins: [builderStore(), devAssets(), publishData(), raceConfig(), serviceWorker()],
   // two pages in one build: / (the game) and /constructor/ (map + builder)
   build: { rollupOptions: { input: { main: 'index.html', constructor: 'constructor/index.html' } } } });

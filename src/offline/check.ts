@@ -1,0 +1,31 @@
+// Pantalla de chequeo previo (UI, verificada a mano): tres ticks y "Comenzar". También registra el service worker.
+import { canStart, type Checks } from './precache';
+import { DEV, url } from '../url';
+
+export const registerSW = () => { if (!DEV && 'serviceWorker' in navigator) navigator.serviceWorker.register(url('sw.js')).catch(() => {}); };
+
+// sw.js se activa solo cuando addAll() terminó: activo = juego completo descargado. En dev no hay SW.
+const downloaded = async () => DEV || (!!navigator.serviceWorker && (await navigator.serviceWorker.ready).active?.state === 'activated');
+const askGps = () => new Promise<boolean>((ok) => navigator.geolocation?.getCurrentPosition(() => ok(true), () => ok(false), { timeout: 15000 }) ?? ok(false));
+const askCamera = async () => { try { (await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })).getTracks().forEach((t) => t.stop()); return true; } catch { return false; } };
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) && !(navigator as any).standalone;
+
+/** Shows the check inside `host` and calls `onStart` when the player taps "Comenzar" (only enabled with all ticks green). */
+export function showCheck(host: HTMLElement, onStart: () => void) {
+  const c: Checks = { downloaded: false, gps: false, camera: false };
+  host.innerHTML = `<div class="full"><h2>Chequeo previo</h2>
+    <div id="c-downloaded"></div><div id="c-gps"></div><div id="c-camera"></div>
+    <button id="c-gps-b">Permitir GPS</button> <button id="c-camera-b">Permitir cámara</button>
+    ${ios ? '<p>En iPhone: tocá Compartir y «Agregar a pantalla de inicio», y abrí el juego desde ahí, para que el sistema no borre tus datos.</p>' : ''}
+    <button id="c-start" disabled>Comenzar</button></div>`;
+  const paint = () => {
+    for (const [k, label] of [['downloaded', 'Juego descargado'], ['gps', 'GPS permitido'], ['camera', 'Cámara permitida']] as const) host.querySelector(`#c-${k}`)!.textContent = `${c[k] ? '✅' : '⬜'} ${label}`;
+    (host.querySelector('#c-start') as HTMLButtonElement).disabled = !canStart(c);
+  };
+  const ask = (k: 'gps' | 'camera', f: () => Promise<boolean>) => host.querySelector(`#c-${k}-b`)!.addEventListener('click', async () => { c[k] = await f(); paint(); });
+  ask('gps', askGps); ask('camera', askCamera);
+  host.querySelector('#c-start')!.addEventListener('click', onStart);
+  paint();
+  const poll = async () => { c.downloaded = await downloaded(); paint(); if (!c.downloaded) setTimeout(poll, 1000); };
+  poll();
+}

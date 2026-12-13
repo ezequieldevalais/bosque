@@ -3,6 +3,7 @@ import { bootWorld } from './world';
 import { askAdmin, renderAdmin } from './admin-ui';
 import { decodeStart, initial, restoreState, step, view, type Config, type Event, type RaceState, type TeamId } from './race/engine';
 import { url } from './url';
+import { registerSW, showCheck } from './offline/check';
 
 const KEY = 'carrera.v1';
 const COLORS: Record<TeamId, [string, string]> = { 1: ['Rojo', '#e5484d'], 2: ['Azul', '#3e63dd'], 3: ['Verde', '#30a46c'] };
@@ -21,6 +22,8 @@ const ui = document.getElementById('ui')!;
 const fmt = (ms: number) => { const s = Math.floor(ms / 1000); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
 const el = (html: string) => { ui.innerHTML = html; return ui; };
 let timer = 0;
+let checked = false; // chequeo previo hecho en esta sesión
+registerSW();
 
 function send(e: Event): string {
   const r = step(cfg, me.state, e);
@@ -33,6 +36,7 @@ function render() {
   if (me.admin) { scene.showClue(null); renderAdmin(ui, cfg, me.state, send, render, () => { me.admin = false; save(); render(); }); return; }
   const t = me.team;
   if (!t) return renderPicker();
+  if (!checked && !me.arrived && me.state.startedAt == null) { scene.showClue(null); return showCheck(ui, () => { checked = true; render(); }); }
   const v = view(cfg, me.state, t);
   const [name, color] = COLORS[t];
   if (me.arrived) {
