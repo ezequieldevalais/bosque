@@ -152,7 +152,7 @@ export function createBuilder(d: BuilderDeps) {
   function duplicate() {
     let id = nextAddId(history.ops); const ops: Op[] = [], made: string[] = [];
     for (const e of sel.map(ent)) {
-      const item = e && itemFor(e); if (!e || !item) continue;
+      const item = e && itemFor(e); if (!e || !item || item.kind === 'cofre') continue; // a Lugar number exists once
       const g = e.get(), s = item.kind === 'tree' ? g.h! / item.h!.typ : g.k;
       ops.push({ op: 'add', id, category: item.category, species: item.species, x: g.x + 1.5, z: g.z + 1.5, rot_deg: g.rot, scale: Math.round(s * 1000) / 1000, seed: Math.floor(Math.random() * 1e6) }); made.push(id);
       id = `add-${+id.slice(4) + 1}`;
@@ -234,7 +234,9 @@ export function createBuilder(d: BuilderDeps) {
   }
   function place(x: number, z: number, brush = false) {
     if (!placing) return;
-    const { item } = placing, r = item.kind === 'construccion' ? Math.min(specs('construcciones')[item.spec].placement.w_m, specs('construcciones')[item.spec].placement.d_m) / 2 : 0;
+    const { item } = placing;
+    if (item.kind === 'cofre' && [...cur.added.values()].some((a) => a.species === item.species)) return void panel.status(`${item.label} ya está colocado (movelo o borralo)`, true);
+    const r = item.kind === 'construccion' ? Math.min(specs('construcciones')[item.spec].placement.w_m, specs('construcciones')[item.spec].placement.d_m) / 2 : 0;
     if (placementIssue(guard, item.kind, x, z, r) && !opts.force) {
       if (opts.policy === 'rechazar') return void panel.status(`rechazado: ${issueText(placementIssue(guard, item.kind, x, z, r))}`, true);
       if (opts.policy === 'iman') { const m = magnetTo(guard, item.kind, x, z, r); if (!m) return void panel.status('sin lugar libre cerca', true); x = m.x; z = m.z; }

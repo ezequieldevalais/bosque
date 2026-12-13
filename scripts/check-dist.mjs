@@ -8,6 +8,7 @@ const BAD_NAME = /(^|\/)(bosque\.png|photos\.json|photo-notes|plan-fotos|aerial)
 const GPS = [/-41\.1[0-9]{4,}/, /-71\.3[0-9]{4,}/]; // exact coordinates of the plot area (3-decimal rounding is fine)
 const TEXT = /\.(json|js|css|html|map|txt|svg|mjs)$/i;
 const problems = [];
+for (const page of ['index.html', 'constructor/index.html']) if (!fs.existsSync(path.join(dist, page))) problems.push(`missing page: ${page}`);
 const walk = (d) => {
   for (const f of fs.readdirSync(d)) {
     const p = path.join(d, f), rel = path.relative(dist, p);

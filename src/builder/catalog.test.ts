@@ -29,3 +29,7 @@ it('species are unique per category; search and height scale', () => {
   const i = findItem(cat, 'arboles', 'abeto-azul-ejemplar')!;
   expect(scaleForHeight(i, 'max')).toBeCloseTo(12 / 9);
 });
+
+it('cofres: the 5 Lugares, numbered 1..5', () => {
+  expect(cat.filter((i) => i.category === 'cofre').map((i) => i.label)).toEqual([1, 2, 3, 4, 5].map((n) => `Lugar ${n}`));
+});

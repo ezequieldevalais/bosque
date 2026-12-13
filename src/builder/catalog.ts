@@ -1,9 +1,9 @@
 import { num } from '../elements/specs';
 
-export type Category = 'arboles' | 'arbustos' | 'piedras' | 'pasto' | 'mobiliario' | 'construcciones';
-export type Kind = 'tree' | 'stone' | 'patch' | 'prop' | 'pole' | 'construccion';
+export type Category = 'arboles' | 'arbustos' | 'piedras' | 'pasto' | 'mobiliario' | 'construcciones' | 'cofre';
+export type Kind = 'tree' | 'stone' | 'patch' | 'prop' | 'pole' | 'construccion' | 'cofre';
 export type CatItem = { category: Category; species: string; spec: string; kind: Kind; label: string; h?: { min: number; typ: number; max: number }; sizeCm?: number; removable?: boolean };
-export const CATEGORY_LABEL: Record<Category, string> = { arboles: 'Árboles', arbustos: 'Arbustos y plantas', piedras: 'Piedras', pasto: 'Pasto y flores (parche)', mobiliario: 'Mobiliario y removibles', construcciones: 'Construcciones' };
+export const CATEGORY_LABEL: Record<Category, string> = { arboles: 'Árboles', arbustos: 'Arbustos y plantas', piedras: 'Piedras', pasto: 'Pasto y flores (parche)', mobiliario: 'Mobiliario y removibles', construcciones: 'Construcciones', cofre: 'Cofres (Lugares de la Carrera)' };
 export const STONE_SIZES_CM = [20, 35, 55, 70];
 export const BUILDABLE = ['trailer', 'choza', 'cabana', 'invernadero', 'gimnasio', 'tanque']; // pozo / cancha / pasillo are tied to the terrain mesh
 
@@ -25,6 +25,7 @@ export function buildCatalog(get: (type: string) => Record<string, any>): CatIte
     else if (s.model_parts && s.placement?.items) out.push({ category: 'mobiliario', species: s.id, spec: s.id, kind: 'prop', label: s.name ?? s.id, removable: s.removable !== false });
   }
   for (const s of Object.values(get('construcciones'))) if (BUILDABLE.includes(s.kind) && s.placement?.w_m) out.push({ category: 'construcciones', species: s.id, spec: s.id, kind: 'construccion', label: s.name ?? s.id, removable: s.render_hints?.removable === true });
+  for (let n = 1; n <= 5; n++) out.push({ category: 'cofre', species: `lugar-${n}`, spec: `lugar-${n}`, kind: 'cofre', label: `Lugar ${n}` }); // Lugares numbered 1..5
   return out;
 }
 

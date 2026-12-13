@@ -6,7 +6,7 @@ export type Issue = { kind: 'calle' | 'edificio'; id: string } | null;
 export type Guard = { axes: Seg[]; feet: Footprint[] };
 type Rule = { extra: number; margin: boolean; foot: number };
 // plants keep the same clearances as the generator (plantAll); stones / posts live at the road edge so only the ribbon itself is forbidden
-const RULE: Record<Kind, Rule> = { tree: { extra: 0.5, margin: true, foot: 1.5 }, patch: { extra: 0, margin: false, foot: 0 }, stone: { extra: 0, margin: false, foot: 0.3 }, pole: { extra: 0, margin: false, foot: 0.3 }, prop: { extra: 1, margin: true, foot: 0.5 }, construccion: { extra: 0, margin: false, foot: 0 } };
+const RULE: Record<Kind, Rule> = { tree: { extra: 0.5, margin: true, foot: 1.5 }, patch: { extra: 0, margin: false, foot: 0 }, stone: { extra: 0, margin: false, foot: 0.3 }, pole: { extra: 0, margin: false, foot: 0.3 }, prop: { extra: 1, margin: true, foot: 0.5 }, construccion: { extra: 0, margin: false, foot: 0 }, cofre: { extra: 0, margin: false, foot: 0 } };
 
 /** Warning for a point (x, z): on a road ribbon (calle) or inside / too close to a house, construction or well (edificio). `r` = radius of the element itself (buildings), `self` = ids to ignore (its own footprint). */
 export function placementIssue(g: Guard, kind: Kind, x: number, z: number, r = 0, self: string[] = []): Issue {

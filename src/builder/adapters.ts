@@ -1,4 +1,4 @@
-import { Box3, Color, Matrix4, Mesh, Vector3, MeshLambertMaterial, DoubleSide, type BufferGeometry, type Intersection, type Object3D, type Scene } from 'three';
+import { Box3, BoxGeometry, Color, Matrix4, Mesh, Vector3, MeshLambertMaterial, DoubleSide, type BufferGeometry, type Intersection, type Object3D, type Scene } from 'three';
 import { localToPx, type Calibration } from '../geo';
 import type { Box } from '../houses';
 import type { Wing } from '../elements/house';
@@ -143,6 +143,17 @@ export function createWorld(env: Env) {
       setAlive: (v) => { m!.visible = v; }, restore: () => {}, bounds: () => around(x, z, PATCH_RADIUS * k, ground(x, z), ground(x, z) + 0.3) });
   };
 
+  // ---- chests: the 5 Lugares of the Carrera (one box each; the number is in the species `lugar-N`) ----
+  const chestMat = new MeshLambertMaterial({ color: 0x8a5a2b });
+  const chestEnt = (a: AddOp, item: CatItem): Entity => {
+    const m = new Mesh(chestGeo(), chestMat); m.name = a.id; env.scene.add(m); reg(a.id, m);
+    return base(a.id, 'cofre', item.species, item.label, 'cofre', { added: true, scalable: false,
+      get: () => ({ x: m.position.x, z: m.position.z, rot: deg(m.rotation.y), k: 1 }),
+      set: (p) => { const x = p.x ?? m.position.x, z = p.z ?? m.position.z; m.position.set(x, ground(x, z), z); if (p.rot !== undefined) m.rotation.y = rad(p.rot); },
+      setAlive: (v) => { m.visible = v; }, restore: () => {}, bounds: () => new Box3().setFromObject(m) });
+  };
+  const chestGeo = () => new BoxGeometry(0.9, 0.6, 0.6).translate(0, 0.3, 0);
+
   const geoCache = new Map<string, BufferGeometry>();
   const geo = (key: string, f: () => BufferGeometry) => geoCache.get(key) ?? (geoCache.set(key, f()), geoCache.get(key)!);
 
@@ -189,6 +200,7 @@ export function createWorld(env: Env) {
         env.scene.add(b.obj);
         e = buildEnt(a.id, true); if (e) e = { ...e, species: item.species, label: item.label };
       } else if (item.kind === 'patch') e = patchEnt(a, item);
+      else if (item.kind === 'cofre') e = chestEnt(a, item);
       if (!e) return undefined;
       cache.set(a.id, e);
       if (item.kind !== 'patch') e.set({ x: a.x, z: a.z, rot: a.rot_deg, k: a.scale });
@@ -200,6 +212,7 @@ export function createWorld(env: Env) {
       else if (e.kind === 'stone' || e.kind === 'pole') (e.kind === 'stone' ? env.stonesExtra : env.polesExtra).remove(id);
       else if (e.kind === 'prop') { const m = env.props.get(id)!; env.removibles.remove(id); m.parent?.remove(m); env.props.delete(id); unreg(m); }
       else if (e.kind === 'construccion') { const b = env.constr.get(id)!; if (b.fp) { live(env.feet, b.fp, false); live(env.colliders, b.fp, false); } b.obj.parent?.remove(b.obj); env.constr.delete(id); unreg(b.obj); }
+      else if (e.kind === 'cofre') { const m = [...roots].find((o) => owner.get(o) === id)!; m.parent?.remove(m); unreg(m); }
       else if (e.kind === 'patch') { const m = patches.get(id)!; m.parent?.remove(m); m.geometry.dispose(); patches.delete(id); unreg(m); }
     },
     /** visibility of the picked object up the chain (R hides the removibles) */
@@ -208,6 +221,7 @@ export function createWorld(env: Env) {
       const sp = (t: string) => env.specs(t)[item.spec];
       if (item.kind === 'stone') return stoneGeometry();
       if (item.kind === 'prop') return geo(`prop:${item.spec}`, () => propGeometry(sp('mobiliario')));
+      if (item.kind === 'cofre') return chestGeo();
       if (item.kind === 'pole') return geo('pole', () => poleGeometry(sp('mobiliario')));
       return undefined;
     },
