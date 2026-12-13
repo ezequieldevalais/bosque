@@ -48,7 +48,7 @@ describe('motor de la Carrera', () => {
     expect(step(cfg, run([{ type: 'manual', team: 3, at: 1 }]), { type: 'manual', team: 3, at: 2 }).outcome).toBe('rejected')
   })
   it('reinicio vuelve al estado inicial', () => {
-    expect(run([{ type: 'start', at: 0 }, scan(1, 0, 5), { type: 'reset' }])).toEqual({ ...initial(), epoch: 1 })
+    expect(run([{ type: 'start', at: 0 }, scan(1, 0, 5), { type: 'reset', at: 1 }])).toEqual({ ...initial(), epoch: 1 })
   })
   it('ranking: por tiempo del Lugar 5 y luego por Pistas alcanzadas', () => {
     const s = run([{ type: 'start', at: 0 }, ...lap(1, 0, 20), ...lap(3, 0, 10), scan(2, 3, 5), scan(2, 2, 6)])
@@ -76,7 +76,7 @@ describe('motor de la Carrera', () => {
     const s = run([{ type: 'start', at }])
     expect(s.startedAt).toBe(42)
     expect(step(cfg, s, { type: 'start', at: 99 }).outcome).toBe('repeated')
-    expect(run([{ type: 'start', at }, { type: 'reset' }, { type: 'start', at: 7 }]).startedAt).toBe(7)
+    expect(run([{ type: 'start', at }, { type: 'reset', at: 1 }, { type: 'start', at: 7 }]).startedAt).toBe(7)
   })
 
   describe('merge (sincronización)', () => {

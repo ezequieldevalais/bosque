@@ -4,10 +4,11 @@ import { askAdmin, renderAdmin } from './admin-ui';
 import { decodeStart, initial, ranking, restoreState, rivals, step, view, type Config, type Event, type RaceState, type TeamId } from './race/engine';
 import { url } from './url';
 import { sync } from './sync';
+import { COLORS, fmt } from './race/format';
+import { lugaresFromEdits } from './race/lugares';
 import { registerSW, showCheck } from './offline/check';
 
 const KEY = 'carrera.v1';
-const COLORS: Record<TeamId, [string, string]> = { 1: ['Rojo', '#e5484d'], 2: ['Azul', '#3e63dd'], 3: ['Verde', '#30a46c'] };
 type Saved = { team: TeamId | null; state: RaceState; arrived: boolean; admin?: boolean; syncedAt?: number }
 const load = (): Saved => {
   try { const j = JSON.parse(localStorage.getItem(KEY) ?? 'null'); return { team: [1, 2, 3].includes(j?.team) ? j.team : null, state: restoreState(j?.state), arrived: !!j?.arrived, admin: !!j?.admin, syncedAt: Number.isFinite(j?.syncedAt) ? j.syncedAt : undefined }; } catch { return { team: null, state: initial(), arrived: false }; }
@@ -20,15 +21,17 @@ let me = load();
 const cfg: Config = await (await fetch(url('race.json'))).json();
 const scene = await bootWorld(true);
 const ui = document.getElementById('ui')!;
-const fmt = (ms: number) => { const s = Math.floor(ms / 1000); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
 const el = (html: string) => { ui.innerHTML = html; return ui; };
 let timer = 0;
+let topFor = ''; // equipo:Pistas con las que se volvió a la Vista cenital: solo se vuelve cuando cambian las propias
 let checked = false; // chequeo previo hecho en esta sesión
 registerSW();
 
 function send(e: Event): string {
   const r = step(cfg, me.state, e);
-  me.state = r.state; save();
+  me.state = r.state;
+  if (r.outcome === 'reset') me.arrived = false;
+  save();
   void syncNow();
   return r.outcome;
 }
@@ -42,6 +45,7 @@ async function syncNow() {
     const m = await sync(me.state, me.team, !!me.admin);
     if (m) { me.syncedAt = Date.now(); const e = document.getElementById('sync'); if (e) e.textContent = syncText(); }
     if (m && JSON.stringify(m) !== JSON.stringify(me.state)) {
+      if (m.epoch > me.state.epoch) me.arrived = false; // reinicio del Administrador: sale de la pantalla final
       me.state = m; save();
       if (!(document.activeElement instanceof HTMLInputElement)) render();
     }
@@ -52,6 +56,7 @@ addEventListener('online', syncNow);
 
 const hhmm = (t: number) => new Date(t).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' });
 const syncText = () => (me.syncedAt ? `Sincronizado ${hhmm(me.syncedAt)}` : 'Sin sincronizar');
+const partialsHtml = (ps: { ms: number; source: string }[]) => `<ol>${ps.map((p) => `<li>${fmt(p.ms)}${p.source === 'manual' ? ' (manual)' : ''}</li>`).join('')}</ol>`;
 const rivalsHtml = (s: RaceState, t: TeamId) => `<div class="riv">${rivals(s, t).map((r) => `<div style="color:${COLORS[r.team][1]}">${COLORS[r.team][0]}: ${r.pista ? `Pista ${r.pista}` : r.partials.length ? 'Terminó' : '-'}${r.partials.length ? ' · ' + r.partials.map(fmt).join(' ') : ''}</div>`).join('')}<small id="sync">${syncText()}</small></div>`;
 
 function render() {
@@ -59,12 +64,13 @@ function render() {
   if (me.admin) { scene.showClue(null); renderAdmin(ui, cfg, me.state, send, render, () => { me.admin = false; save(); render(); }); return; }
   const t = me.team;
   if (!t) return renderPicker();
-  if (!checked && !me.arrived && me.state.startedAt == null) { scene.showClue(null); return showCheck(ui, () => { checked = true; render(); }); }
+  if (!checked && !me.arrived && me.state.startedAt == null) { scene.showClue(null); showCheck(ui, () => { checked = true; render(); }); return hideReset(); }
   const v = view(cfg, me.state, t);
   const [name, color] = COLORS[t];
   if (me.arrived) {
     scene.showClue(null);
-    el(`<div class="full"><h1>¡Carrera terminada!</h1><div>Equipo ${name}</div><div class="t">${fmt(v.totalMs ?? 0)}</div><ol>${ranking(me.state).map((r) => `<li style="color:${COLORS[r.team][1]}">${COLORS[r.team][0]} ${r.totalMs === null ? '(sin terminar)' : fmt(r.totalMs)}</li>`).join('')}</ol><ol>${v.partials.map((p) => `<li>${fmt(p.ms)}${p.source === 'manual' ? ' (manual)' : ''}</li>`).join('')}</ol></div>`);
+    el(`<div class="full"><h1>¡Carrera terminada!</h1><div id="who">Equipo ${name}</div><div class="t">${fmt(v.totalMs ?? 0)}</div><ol>${ranking(me.state).map((r) => `<li style="color:${COLORS[r.team][1]}">${COLORS[r.team][0]} ${r.totalMs === null ? '(sin terminar)' : fmt(r.totalMs)}</li>`).join('')}</ol>${partialsHtml(v.partials)}</div>`);
+    hideReset();
     return;
   }
   if (v.waiting) {
@@ -78,9 +84,10 @@ function render() {
     return;
   }
   const done = v.totalMs !== null;
-  if (v.clue) { const p = cfg.routes[t][me.state.reached[t].length]; scene.showClue({ ...places[p], kind: v.clue.kind }); } else scene.showClue(null);
-  scene.toTop();
-  el(`<div class="top"><span id="who" style="color:${color}">Equipo ${name}</span> · <span class="t" id="clock"></span><ol>${v.partials.map((p) => `<li>${fmt(p.ms)}${p.source === 'manual' ? ' (manual)' : ''}</li>`).join('')}</ol>${rivalsHtml(me.state, t)}</div>
+  if (v.clue) { const p = cfg.routes[t][me.state.reached[t].length]; const [x, z] = lugares[p - 1]; scene.showClue({ x, z, kind: v.clue.kind }); } else scene.showClue(null);
+  const key = `${t}:${me.state.reached[t].length}`;
+  if (key !== topFor) { topFor = key; scene.toTop(); }
+  el(`<div class="top"><span id="who" style="color:${color}">Equipo ${name}</span> · <span class="t" id="clock"></span>${partialsHtml(v.partials)}${rivalsHtml(me.state, t)}</div>
   <div class="bot">${done ? `<div>Último Lugar alcanzado. ¡Volvé a la Base!</div><button id="base">Llegamos a la Base</button>`
     : `<div>Pista ${me.state.reached[t].length + 1} de 5: ${v.clue!.kind === 'chest' ? 'Cofre' : 'Bandera'}</div>
        <video id="cam" playsinline muted hidden></video>
@@ -137,11 +144,8 @@ async function scanCamera(submit: (c: string) => void, msg: HTMLElement) {
   } catch { msg.textContent = 'No se pudo abrir la cámara: escribí el código.'; }
 }
 
-// Posición de cada Lugar (cofres lugar-1..5 de las ediciones del autor): data/user-edits.json, publicado por el build.
-const edits = await (await fetch(url('data/user-edits.json'))).json();
-const places: Record<number, { x: number; z: number }> = {};
-for (const o of edits.ops) if (o.op === 'add' && o.category === 'cofre') places[Number(String(o.species).slice(6))] = { x: o.x, z: o.z };
-// shortcut: no aplica mover/borrar sobre cofres (ops posteriores); upgrade cuando el constructor edite cofres ya colocados.
+// Posición de los Lugares 1..5 (cofres del constructor): data/user-edits.json, publicado por el build. lugares[p - 1] para el Lugar p.
+const lugares = lugaresFromEdits(await (await fetch(url('data/user-edits.json'))).json());
 
 // GPS solo informativo: sin permiso o sin señal el juego sigue igual.
 navigator.geolocation?.watchPosition((p) => scene.showPosition(p.coords), () => scene.showPosition(null), { enableHighAccuracy: true, maximumAge: 5000 });

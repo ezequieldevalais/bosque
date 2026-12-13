@@ -18,7 +18,7 @@ export type Event =
   | { type: 'start'; at: number }
   | { type: 'scan'; team: TeamId; code: string; at: number }
   | { type: 'manual'; team: TeamId; at: number }
-  | { type: 'reset'; at?: number } // at: marca de tiempo del reinicio (epoch); sin ella, epoch + 1
+  | { type: 'reset'; at: number } // at: marca de tiempo del reinicio (epoch)
 // 'rejected' no distingue la causa: no revela nada. 'repeated' no cambia el estado.
 export type Outcome = 'started' | 'advanced' | 'finished' | 'repeated' | 'rejected' | 'reset'
 
@@ -35,7 +35,7 @@ export function restoreState(raw: unknown): RaceState {
 const norm = (s: string) => s.trim().toUpperCase()
 
 export function step(cfg: Config, s: RaceState, e: Event): { state: RaceState; outcome: Outcome } {
-  if (e.type === 'reset') return { state: { ...initial(), epoch: Math.max(s.epoch + 1, e.at ?? 0) }, outcome: 'reset' }
+  if (e.type === 'reset') return { state: { ...initial(), epoch: Math.max(s.epoch + 1, e.at) }, outcome: 'reset' }
   if (e.type === 'start') {
     if (s.startedAt !== null) return { state: s, outcome: 'repeated' }
     return { state: { ...s, startedAt: e.at }, outcome: 'started' }

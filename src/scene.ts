@@ -134,7 +134,8 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   const hud = document.getElementById('hud') ?? document.createElement('div');
   const env: Env = { c, ground, specs: specsOf, scene, removibles, forest, stones: stoneSets, stonesExtra, poles, polesExtra, props: props3, constr: constr3, houses: houses3, feet, colliders };
   const builder = createBuilder({ renderer, scene, c, ground, getCam: () => cam, orbit, env, specs: specsOf, axes: roadAxes(roads, c), onMode: () => setHud() });
-  builder.load().then(() => { if (game) scene.traverse((o) => { if (o.userData.lugar) o.visible = false; }); }); // the game never shows the Lugares
+  let ready = !game; // game mode: no frame until the Lugar chests are hidden (they would flash)
+  builder.load().then(() => { if (game) scene.traverse((o) => { if (o.userData.lugar) o.visible = false; }); }).finally(() => { ready = true; }); // the game never shows the Lugares
   const setHud = () => (hud.textContent = builder.active ? builder.hudText : walking
     ? `caminata ${keys.has('shift') ? WALK_SPEED * RUN_FACTOR : WALK_SPEED} m/s: WASD (${WALK_SPEED} m/s) · Shift x${RUN_FACTOR} (${WALK_SPEED * RUN_FACTOR} m/s) · mouse mirar · H: persona 1,7 m · F/Esc salir`
     : 'F: caminar · T: cenital · G: grilla · L: etiquetas · R: removibles · H: persona 1,7 m · Q: contorno original · P: fotos');
@@ -247,7 +248,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
     placePerson();
     forest.userData.update(persp.position);
     builder.tick();
-    renderer.render(scene, cam);
+    if (ready) renderer.render(scene, cam);
   });
   return gameView;
 }

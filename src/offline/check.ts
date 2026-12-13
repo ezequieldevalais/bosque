@@ -13,7 +13,7 @@ const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) && !(navigator as any).
 /** Shows the check inside `host` and calls `onStart` when the player taps "Comenzar" (only enabled with all ticks green). */
 export function showCheck(host: HTMLElement, onStart: () => void) {
   const c: Checks = { downloaded: false, gps: false, camera: false };
-  host.innerHTML = `<div class="full"><h2>Chequeo previo</h2>
+  host.innerHTML = `<div class="full"><h2 id="who">Chequeo previo</h2>
     <div id="c-downloaded"></div><div id="c-gps"></div><div id="c-camera"></div>
     <button id="c-gps-b">Permitir GPS</button> <button id="c-camera-b">Permitir cámara</button>
     ${ios ? '<p>En iPhone: tocá Compartir y «Agregar a pantalla de inicio», y abrí el juego desde ahí, para que el sistema no borre tus datos.</p>' : ''}
