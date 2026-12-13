@@ -4,15 +4,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/check-dist.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm test",
     "prepare": "git config core.hooksPath .githooks || true",
     "dem": "node scripts/fetch-dem.mjs",
-    "ground": "python3 scripts/make-ground.py",
-    "build:pages": "tsc --noEmit && PAGES_BASE=/bosque/ vite build && node scripts/check-dist.mjs",
-    "deploy:pages": "bash scripts/deploy-pages.sh"
+    "ground": "python3 scripts/make-ground.py"
   },
   "dependencies": {
     "three": "^0.187.0"
