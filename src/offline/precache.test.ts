@@ -8,8 +8,8 @@ describe('precacheUrls', () => {
   });
 });
 describe('canStart', () => {
-  it('needs all three ticks', () => {
-    expect(canStart({ downloaded: true, gps: true, camera: true })).toBe(true);
-    for (const k of ['downloaded', 'gps', 'camera'] as const) expect(canStart({ downloaded: true, gps: true, camera: true, [k]: false })).toBe(false);
+  it('needs download and camera; GPS never blocks', () => {
+    expect(canStart({ downloaded: true, gps: false, camera: true })).toBe(true);
+    for (const k of ['downloaded', 'camera'] as const) expect(canStart({ downloaded: true, gps: true, camera: true, [k]: false })).toBe(false);
   });
 });

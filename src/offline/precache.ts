@@ -7,5 +7,5 @@ export function precacheUrls(files: string[]): string[] {
 }
 
 export type Checks = { downloaded: boolean; gps: boolean; camera: boolean };
-/** "Comenzar" is enabled only with the three ticks green. */
-export const canStart = (c: Checks): boolean => c.downloaded && c.gps && c.camera;
+/** "Comenzar" needs the game downloaded and the camera; GPS is informational only (spec), so it never blocks. */
+export const canStart = (c: Checks): boolean => c.downloaded && c.camera;

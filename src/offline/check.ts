@@ -21,7 +21,7 @@ export function showCheck(host: HTMLElement, onStart: () => void) {
     ${ios ? '<p>En iPhone: tocá Compartir y «Agregar a pantalla de inicio», y abrí el juego desde ahí, para que el sistema no borre tus datos.</p>' : ''}
     <button id="c-start" disabled>Comenzar</button></div>`;
   const paint = () => {
-    for (const [k, label] of [['downloaded', 'Juego descargado'], ['gps', 'GPS permitido'], ['camera', 'Cámara permitida']] as const) host.querySelector(`#c-${k}`)!.textContent = `${c[k] ? '✅' : '⬜'} ${label}`;
+    for (const [k, label] of [['downloaded', 'Juego descargado'], ['gps', 'GPS permitido (opcional)'], ['camera', 'Cámara permitida']] as const) host.querySelector(`#c-${k}`)!.textContent = `${c[k] ? '✅' : '⬜'} ${label}`;
     (host.querySelector('#c-start') as HTMLButtonElement).disabled = !canStart(c);
   };
   const ask = (k: 'gps' | 'camera', f: () => Promise<boolean>) => host.querySelector(`#c-${k}-b`)!.addEventListener('click', async () => { c[k] = await f(); paint(); });
