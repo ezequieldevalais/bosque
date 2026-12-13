@@ -22,7 +22,8 @@ npm run build && npx vite preview --port 4173
 ## What is published
 - The app (`dist/`), `imagery/ground.png`, `dem.json`, `features.json`, `trees-cache.json`, a sanitized `calibration.json` (centre rounded to 3 decimals, no source note).
 - `data/user-edits.json` and `data/saves/*.json` + `index.json` (read-only "publicadas" in the builder panel). Edit them in the dev server (`npx vite`), commit, push.
-- NOT published: `private/` (satellite image, race config), photos, `library/photos*`, notes.
+- `race.json` (from `private/race/config.json`): ALL Teams' routes and codes, so phones validate offline. Anyone can read it in dev tools; accepted tradeoff (see `src/game.ts`).
+- NOT published: the rest of `private/` (satellite image), photos, `library/photos*`, notes.
 
 ## The scattered forest (trees-cache.json)
 The scattered trees come from the private image. `public/imagery/trees-cache.json` (versioned) holds the result; production only reads it. The dev server recomputes it when its `key` no longer matches (specs / calibration / features / `ALGO_VERSION` in `src/elements/treecache.ts` changed). Commit the updated cache. Tree ids (`<species>:<n>`) depend on that order, so regenerate only when you accept that saved edits on scattered trees may shift.
