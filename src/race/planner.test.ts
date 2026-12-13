@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { TEAMS } from './engine'
+import { TEAMS, initial, step } from './engine'
 import { ALPHABET, generateCodes, planRoutes } from './planner'
 
 // 5 Lugares en pentágono de 100 m de radio
@@ -37,5 +37,17 @@ describe('generateCodes', () => {
   })
   it('cada Equipo tiene un código por Lugar 1..5', () => {
     for (const t of TEAMS) expect(Object.keys(codes[t]).map(Number)).toEqual([1, 2, 3, 4, 5])
+  })
+})
+
+describe('con el motor', () => {
+  it('un Equipo completa la Carrera con los Recorridos y códigos planificados', () => {
+    const cfg = { routes: planRoutes(pent).routes, codes: generateCodes() }
+    for (const t of TEAMS) {
+      let s = step(cfg, initial(), { type: 'start', at: 0 }).state
+      let out = ''
+      cfg.routes[t].forEach((place, i) => { const r = step(cfg, s, { type: 'scan', team: t, code: cfg.codes[t][place], at: i + 1 }); s = r.state; out = r.outcome })
+      expect(out).toBe('finished')
+    }
   })
 })

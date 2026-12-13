@@ -1,4 +1,4 @@
-// Uso: node scripts/plan-race.mjs lugares.json   (lugares.json = [[lat,lng] x5], Lugar 1..5 en ese orden)
+// Uso: node scripts/plan-race.mjs lugares.json [--force]   (lugares.json = [[lat,lng] x5], Lugar 1..5 en ese orden)
 // Emite en private/race/: recorridos.md (tabla de Recorridos y códigos) y qr.html (15 QR imprimibles).
 import fs from 'node:fs';
 import QRCode from 'qrcode';
@@ -7,7 +7,12 @@ import { generateCodes, planRoutes } from '../src/race/planner.ts';
 import { TEAMS } from '../src/race/engine.ts';
 
 const cal = JSON.parse(fs.readFileSync('public/imagery/calibration.json', 'utf8'));
-const latlng = JSON.parse(fs.readFileSync(process.argv[2] ?? '', 'utf8'));
+const [file, flag] = process.argv.slice(2);
+if (!file) { console.error('Uso: node scripts/plan-race.mjs lugares.json [--force]'); process.exit(1); }
+// Regenerar cambia todos los códigos: los QR ya impresos dejarían de servir.
+if (fs.existsSync('private/race/config.json') && flag !== '--force') { console.error('private/race/config.json ya existe: usá --force para regenerar los códigos.'); process.exit(1); }
+const latlng = JSON.parse(fs.readFileSync(file, 'utf8'));
+if (latlng.length !== 5 || latlng.some(([lat, lng]) => Math.abs(lat) > 90 || Math.abs(lng) > 180)) { console.error('Se esperan 5 pares [lat,lng] válidos.'); process.exit(1); }
 const { routes, minSeparation } = planRoutes(latlng.map(([lat, lng]) => latLngToLocal(cal, lat, lng)));
 const codes = generateCodes();
 
