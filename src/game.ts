@@ -62,7 +62,10 @@ function render() {
   const msg = ui.querySelector('#msg') as HTMLElement | null;
   const submit = (code: string) => {
     const o = send({ type: 'scan', team: t, code, at: Date.now() });
-    if (o === 'advanced' || o === 'finished') return render();
+    if (o === 'advanced' || o === 'finished') return // GPS solo informativo: sin permiso o sin señal el juego sigue igual.
+navigator.geolocation?.watchPosition((p) => scene.showPosition(p.coords), () => scene.showPosition(null), { enableHighAccuracy: true, maximumAge: 5000 });
+
+render();
     if (msg) msg.textContent = o === 'repeated' ? 'Ese código ya estaba registrado.' : 'Código no válido. Seguí buscando tu Pista.'; // no revela la causa
   };
   const input = ui.querySelector('#code') as HTMLInputElement | null;
@@ -110,5 +113,8 @@ const edits = await (await fetch(url('data/user-edits.json'))).json();
 const places: Record<number, { x: number; z: number }> = {};
 for (const o of edits.ops) if (o.op === 'add' && o.category === 'cofre') places[Number(String(o.species).slice(6))] = { x: o.x, z: o.z };
 // shortcut: no aplica mover/borrar sobre cofres (ops posteriores); upgrade cuando el constructor edite cofres ya colocados.
+
+// GPS solo informativo: sin permiso o sin señal el juego sigue igual.
+navigator.geolocation?.watchPosition((p) => scene.showPosition(p.coords), () => scene.showPosition(null), { enableHighAccuracy: true, maximumAge: 5000 });
 
 render();
