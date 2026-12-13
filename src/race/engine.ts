@@ -11,30 +11,31 @@ export interface Config {
 export interface Reach { at: number; source: Source }
 export interface RaceState {
   startedAt: number | null
+  epoch: number // generación: un reinicio la sube y gana sobre todo lo anterior al sincronizar
   reached: Record<TeamId, Reach[]> // monótono: una entrada por Pista alcanzada
 }
 export type Event =
   | { type: 'start'; at: number }
   | { type: 'scan'; team: TeamId; code: string; at: number }
   | { type: 'manual'; team: TeamId; at: number }
-  | { type: 'reset' }
+  | { type: 'reset'; at?: number } // at: marca de tiempo del reinicio (epoch); sin ella, epoch + 1
 // 'rejected' no distingue la causa: no revela nada. 'repeated' no cambia el estado.
 export type Outcome = 'started' | 'advanced' | 'finished' | 'repeated' | 'rejected' | 'reset'
 
-export const initial = (): RaceState => ({ startedAt: null, reached: { 1: [], 2: [], 3: [] } })
+export const initial = (): RaceState => ({ startedAt: null, epoch: 0, reached: { 1: [], 2: [], 3: [] } })
 
 // Estado guardado en el teléfono: cualquier cosa mal formada vuelve al inicio (no rompe el juego).
 export function restoreState(raw: unknown): RaceState {
   const r = raw as RaceState | null | undefined
   const ok = (x: Reach) => Number.isFinite(x?.at) && (x.source === 'scan' || x.source === 'manual')
   const valid = r && typeof r === 'object' && (r.startedAt === null || Number.isFinite(r.startedAt)) && TEAMS.every((t) => Array.isArray(r.reached?.[t]) && r.reached[t].length <= PLACES && r.reached[t].every(ok))
-  return valid ? { startedAt: r.startedAt, reached: { 1: r.reached[1], 2: r.reached[2], 3: r.reached[3] } } : initial()
+  return valid ? { startedAt: r.startedAt, epoch: Number.isFinite(r.epoch) ? r.epoch : 0, reached: { 1: r.reached[1], 2: r.reached[2], 3: r.reached[3] } } : initial()
 }
 
 const norm = (s: string) => s.trim().toUpperCase()
 
 export function step(cfg: Config, s: RaceState, e: Event): { state: RaceState; outcome: Outcome } {
-  if (e.type === 'reset') return { state: initial(), outcome: 'reset' }
+  if (e.type === 'reset') return { state: { ...initial(), epoch: Math.max(s.epoch + 1, e.at ?? 0) }, outcome: 'reset' }
   if (e.type === 'start') {
     if (s.startedAt !== null) return { state: s, outcome: 'repeated' }
     return { state: { ...s, startedAt: e.at }, outcome: 'started' }
@@ -54,6 +55,16 @@ export function step(cfg: Config, s: RaceState, e: Event): { state: RaceState; o
   if (done >= PLACES) return no
   const reached = { ...s.reached, [e.team]: [...s.reached[e.team], { at: e.at, source: e.type === 'scan' ? 'scan' : 'manual' } as Reach] }
   return { state: { ...s, reached }, outcome: done + 1 === PLACES ? 'finished' : 'advanced' }
+}
+
+// Une dos estados (de otro teléfono o del servidor): conmutativo, idempotente y monótono dentro de una epoch.
+// Gana la epoch mayor; en la misma, el inicio más temprano y, por Pista, la llegada más temprana (desempate por origen).
+const pick = (a: Reach, b: Reach) => (a.at !== b.at ? (a.at < b.at ? a : b) : a.source <= b.source ? a : b)
+export function merge(a: RaceState, b: RaceState): RaceState {
+  if (a.epoch !== b.epoch) return a.epoch > b.epoch ? a : b
+  const startedAt = a.startedAt === null ? b.startedAt : b.startedAt === null ? a.startedAt : Math.min(a.startedAt, b.startedAt)
+  const team = (t: TeamId) => Array.from({ length: Math.max(a.reached[t].length, b.reached[t].length) }, (_, i) => (a.reached[t][i] && b.reached[t][i] ? pick(a.reached[t][i], b.reached[t][i]) : a.reached[t][i] ?? b.reached[t][i]))
+  return { startedAt, epoch: a.epoch, reached: { 1: team(1), 2: team(2), 3: team(3) } }
 }
 
 export interface TeamView {

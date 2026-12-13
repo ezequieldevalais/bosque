@@ -29,3 +29,11 @@ The scattered trees come from the private image. `public/imagery/trees-cache.jso
 
 ## Retired
 GitHub Pages (`gh-pages` branch, workflow, deploy script). Disable it in Settings -> Pages manually if still on.
+
+## Sync backend (issue #10): provisioning still to do
+`api/sync.ts` is one Vercel function (GET = read all, POST = write one key) over a Redis REST store; it holds no game logic (the merge lives in `src/race/engine.ts`). Nothing is provisioned yet. Without it the game works offline as before (the client just fails silently).
+1. In the Vercel project: Storage / Marketplace -> add Upstash Redis and connect it to the project (Production + Preview).
+2. That sets `KV_REST_API_URL` and `KV_REST_API_TOKEN` (the function also accepts `UPSTASH_REDIS_REST_URL`/`_TOKEN`). Check with `npx vercel env ls`.
+3. Redeploy; check `curl <url>/api/sync` returns `{"admin":null,"1":null,...}`.
+4. To wipe the race state between events use the Administrator "Reiniciar" (bumps the epoch; no need to touch the store).
+Keys: `race:admin` (start time + epoch), `race:1..3` (Pistas reached per team). Plain `vite` dev has no `/api`: sync is skipped there.

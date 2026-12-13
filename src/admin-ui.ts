@@ -20,7 +20,7 @@ export async function renderAdmin(root: HTMLElement, cfg: Config, state: RaceSta
     ${rows}<div><button id="reset">Reiniciar</button> <button id="exit">Salir</button></div></div>`;
   if (started) (root.querySelector('#qr') as HTMLImageElement).src = await QRCode.toDataURL(encodeStart(state.startedAt!), { margin: 1, width: 240 });
   root.querySelector('#go')?.addEventListener('click', () => { send({ type: 'start', at: Date.now() }); rerender(); });
-  root.querySelector('#reset')?.addEventListener('click', () => { if (confirm('¿Reiniciar la Carrera?')) { send({ type: 'reset' }); rerender(); } });
+  root.querySelector('#reset')?.addEventListener('click', () => { if (confirm('¿Reiniciar la Carrera?')) { send({ type: 'reset', at: Date.now() }); rerender(); } });
   root.querySelector('#exit')?.addEventListener('click', exit);
   root.querySelectorAll<HTMLElement>('[data-m]').forEach((b) => b.addEventListener('click', () => { send({ type: 'manual', team: Number(b.dataset.m) as TeamId, at: Date.now() }); rerender(); }));
 }

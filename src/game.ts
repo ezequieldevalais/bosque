@@ -3,6 +3,7 @@ import { bootWorld } from './world';
 import { askAdmin, renderAdmin } from './admin-ui';
 import { decodeStart, initial, restoreState, step, view, type Config, type Event, type RaceState, type TeamId } from './race/engine';
 import { url } from './url';
+import { sync } from './sync';
 import { registerSW, showCheck } from './offline/check';
 
 const KEY = 'carrera.v1';
@@ -28,8 +29,25 @@ registerSW();
 function send(e: Event): string {
   const r = step(cfg, me.state, e);
   me.state = r.state; save();
+  void syncNow();
   return r.outcome;
 }
+
+// Oportunista: sin red no pasa nada. Si llegó algo nuevo, se guarda y se redibuja (salvo que el jugador esté escribiendo).
+let syncing = false;
+async function syncNow() {
+  if (syncing || (!me.admin && !me.team)) return;
+  syncing = true;
+  try {
+    const m = await sync(me.state, me.team, !!me.admin);
+    if (m && JSON.stringify(m) !== JSON.stringify(me.state)) {
+      me.state = m; save();
+      if (!(document.activeElement instanceof HTMLInputElement)) render();
+    }
+  } finally { syncing = false; }
+}
+setInterval(syncNow, 10000);
+addEventListener('online', syncNow);
 
 function render() {
   clearInterval(timer);
@@ -70,10 +88,7 @@ function render() {
   const msg = ui.querySelector('#msg') as HTMLElement | null;
   const submit = (code: string) => {
     const o = send({ type: 'scan', team: t, code, at: Date.now() });
-    if (o === 'advanced' || o === 'finished') return // GPS solo informativo: sin permiso o sin señal el juego sigue igual.
-navigator.geolocation?.watchPosition((p) => scene.showPosition(p.coords), () => scene.showPosition(null), { enableHighAccuracy: true, maximumAge: 5000 });
-
-render();
+    if (o === 'advanced' || o === 'finished') return;
     if (msg) msg.textContent = o === 'repeated' ? 'Ese código ya estaba registrado.' : 'Código no válido. Seguí buscando tu Pista.'; // no revela la causa
   };
   const input = ui.querySelector('#code') as HTMLInputElement | null;
@@ -127,3 +142,4 @@ for (const o of edits.ops) if (o.op === 'add' && o.category === 'cofre') places[
 navigator.geolocation?.watchPosition((p) => scene.showPosition(p.coords), () => scene.showPosition(null), { enableHighAccuracy: true, maximumAge: 5000 });
 
 render();
+void syncNow();

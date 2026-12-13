@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Config, decodeStart, encodeStart, Event, initial, PLACES, ranking, restoreState, step, TeamId, view } from './engine'
+import { Config, decodeStart, encodeStart, Event, initial, merge, PLACES, ranking, restoreState, step, TeamId, view } from './engine'
 
 const routes = { 1: [0, 1, 2, 3, 4], 3: [2, 3, 4, 0, 1], 2: [3, 2, 1, 4, 0] }
 const codes = Object.fromEntries([1, 2, 3].map((t) => [t, Object.fromEntries([0, 1, 2, 3, 4].map((p) => [p, `T${t}P${p}`]))])) as Config['codes']
@@ -48,7 +48,7 @@ describe('motor de la Carrera', () => {
     expect(step(cfg, run([{ type: 'manual', team: 3, at: 1 }]), { type: 'manual', team: 3, at: 2 }).outcome).toBe('rejected')
   })
   it('reinicio vuelve al estado inicial', () => {
-    expect(run([{ type: 'start', at: 0 }, scan(1, 0, 5), { type: 'reset' }])).toEqual(initial())
+    expect(run([{ type: 'start', at: 0 }, scan(1, 0, 5), { type: 'reset' }])).toEqual({ ...initial(), epoch: 1 })
   })
   it('ranking: por tiempo del Lugar 5 y luego por Pistas alcanzadas', () => {
     const s = run([{ type: 'start', at: 0 }, ...lap(1, 0, 20), ...lap(3, 0, 10), scan(2, 3, 5), scan(2, 2, 6)])
@@ -77,5 +77,35 @@ describe('motor de la Carrera', () => {
     expect(s.startedAt).toBe(42)
     expect(step(cfg, s, { type: 'start', at: 99 }).outcome).toBe('repeated')
     expect(run([{ type: 'start', at }, { type: 'reset' }, { type: 'start', at: 7 }]).startedAt).toBe(7)
+  })
+
+  describe('merge (sincronización)', () => {
+    const a = run([{ type: 'start', at: 10 }, scan(1, 0, 20), scan(1, 1, 30), scan(2, 3, 25)])
+    const b = run([{ type: 'start', at: 12 }, scan(1, 0, 22), { type: 'manual', team: 3, at: 40 }])
+    it('es conmutativo e idempotente', () => {
+      expect(merge(a, b)).toEqual(merge(b, a))
+      expect(merge(a, a)).toEqual(a)
+      expect(merge(merge(a, b), b)).toEqual(merge(a, b))
+    })
+    it('un teléfono nuevo se pone al día y la hora de inicio común es la más temprana', () => {
+      expect(merge(initial(), a)).toEqual(a)
+      expect(merge(a, b).startedAt).toBe(10)
+    })
+    it('crece sin retroceder: conserva lo más avanzado y el origen manual', () => {
+      const m = merge(a, b)
+      expect(m.reached[1]).toEqual(a.reached[1])
+      expect(m.reached[3]).toEqual([{ at: 40, source: 'manual' }])
+      expect(m.reached[2]).toHaveLength(1)
+    })
+    it('un reinicio posterior gana sobre el estado viejo, en cualquier orden', () => {
+      const r = step(cfg, a, { type: 'reset', at: 1000 }).state
+      expect(merge(a, r)).toEqual(r)
+      expect(merge(r, a)).toEqual(r)
+      expect(merge(r, { ...a, epoch: 0 }).startedAt).toBeNull()
+    })
+    it('un guardado viejo sin epoch se restaura como epoch 0', () => {
+      const { epoch, ...old } = a
+      expect(restoreState(old)).toEqual(a)
+    })
   })
 })
