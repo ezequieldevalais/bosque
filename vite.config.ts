@@ -81,6 +81,6 @@ const publishData = (): Plugin => {
     },
   };
 };
-export default defineConfig({ base: process.env.PAGES_BASE ?? '/', plugins: [builderStore(), devAssets(), publishData()],
+export default defineConfig({ base: '/', plugins: [builderStore(), devAssets(), publishData()],
   // two pages in one build: / (the game) and /constructor/ (map + builder)
   build: { rollupOptions: { input: { main: 'index.html', constructor: 'constructor/index.html' } } } });
