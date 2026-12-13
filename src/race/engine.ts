@@ -85,3 +85,13 @@ export function ranking(s: RaceState): { team: TeamId; reached: number; totalMs:
   rows.sort((a, b) => (a.totalMs ?? Infinity) - (b.totalMs ?? Infinity) || b.reached - a.reached || a.last - b.last)
   return rows.map(({ team, reached, totalMs }) => ({ team, reached, totalMs }))
 }
+
+// QR de inicio de respaldo (sin red): lleva la hora común de arranque que fija el Administrador.
+const START = 'BOSQUE-START:'
+export const encodeStart = (at: number) => START + at
+export function decodeStart(raw: string): number | null {
+  const t = raw.trim().toUpperCase()
+  if (!t.startsWith(START)) return null
+  const at = Number(t.slice(START.length))
+  return t.length > START.length && Number.isFinite(at) && at > 0 ? at : null
+}

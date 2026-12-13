@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Config, Event, initial, PLACES, ranking, restoreState, step, TeamId, view } from './engine'
+import { Config, decodeStart, encodeStart, Event, initial, PLACES, ranking, restoreState, step, TeamId, view } from './engine'
 
 const routes = { 1: [0, 1, 2, 3, 4], 3: [2, 3, 4, 0, 1], 2: [3, 2, 1, 4, 0] }
 const codes = Object.fromEntries([1, 2, 3].map((t) => [t, Object.fromEntries([0, 1, 2, 3, 4].map((p) => [p, `T${t}P${p}`]))])) as Config['codes']
@@ -65,5 +65,17 @@ describe('motor de la Carrera', () => {
   it('un guardado ausente o corrupto vuelve al estado inicial', () => {
     for (const bad of [null, undefined, 'x', 3, {}, { startedAt: 'a', reached: {} }, { startedAt: 1, reached: { 1: [{ at: 'x' }], 2: [], 3: [] } }])
       expect(restoreState(bad)).toEqual(initial())
+  })
+  it('QR de inicio: lleva la hora de arranque y se decodifica; lo ajeno se descarta', () => {
+    expect(encodeStart(1700000000000)).toBe('BOSQUE-START:1700000000000')
+    expect(decodeStart(' bosque-start:1700000000000 ')).toBe(1700000000000)
+    for (const bad of ['T1P0', 'BOSQUE-START:', 'BOSQUE-START:abc', 'BOSQUE-START:-5']) expect(decodeStart(bad)).toBeNull()
+  })
+  it('escanear el QR de inicio arranca con la hora del Administrador; reiniciar permite volver a iniciar', () => {
+    const at = decodeStart(encodeStart(42))!
+    const s = run([{ type: 'start', at }])
+    expect(s.startedAt).toBe(42)
+    expect(step(cfg, s, { type: 'start', at: 99 }).outcome).toBe('repeated')
+    expect(run([{ type: 'start', at }, { type: 'reset' }, { type: 'start', at: 7 }]).startedAt).toBe(7)
   })
 })
