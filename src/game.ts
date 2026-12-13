@@ -3,6 +3,7 @@ import { bootWorld } from './world';
 import { askAdmin, renderAdmin } from './admin-ui';
 import { decodeStart, initial, ranking, restoreState, rivals, step, view, type Config, type Event, type RaceState, type TeamId } from './race/engine';
 import { url } from './url';
+import { getJson, showError } from './errors';
 import { sync } from './sync';
 import { COLORS, fmt } from './race/format';
 import { lugaresFromEdits } from './race/lugares';
@@ -18,8 +19,8 @@ let me = load();
 
 // Código (rutas + códigos) para validar sin red. Compromiso: lo descarga el teléfono de cada Equipo, así que quien abra las
 // herramientas del navegador puede leer los de otros Equipos; el spec no pide seguridad más allá de los códigos únicos.
-const cfg: Config = await (await fetch(url('race.json'))).json();
-const scene = await bootWorld(true);
+const cfg: Config = await getJson(url('race.json'), 'la configuración de la Carrera (race.json)');
+const scene = await bootWorld(true).catch((e) => { showError('No se pudo cargar el mapa 3D.', e); throw e; });
 const ui = document.getElementById('ui')!;
 const el = (html: string) => { ui.innerHTML = html; return ui; };
 let timer = 0;
@@ -59,7 +60,8 @@ const syncText = () => (me.syncedAt ? `Sincronizado ${hhmm(me.syncedAt)}` : 'Sin
 const partialsHtml = (ps: { ms: number; source: string }[]) => `<ol>${ps.map((p) => `<li>${fmt(p.ms)}${p.source === 'manual' ? ' (manual)' : ''}</li>`).join('')}</ol>`;
 const rivalsHtml = (s: RaceState, t: TeamId) => `<div class="riv">${rivals(s, t).map((r) => `<div style="color:${COLORS[r.team][1]}">${COLORS[r.team][0]}: ${r.pista ? `Pista ${r.pista}` : r.partials.length ? 'Terminó' : '-'}${r.partials.length ? ' · ' + r.partials.map(fmt).join(' ') : ''}</div>`).join('')}<small id="sync">${syncText()}</small></div>`;
 
-function render() {
+function render() { try { draw(); } catch (e) { showError('No se pudo mostrar la pantalla.', e); } }
+function draw() {
   clearInterval(timer);
   if (me.admin) { scene.showClue(null); renderAdmin(ui, cfg, me.state, send, render, () => { me.admin = false; save(); render(); }); return; }
   const t = me.team;
@@ -145,7 +147,7 @@ async function scanCamera(submit: (c: string) => void, msg: HTMLElement) {
 }
 
 // Posición de los Lugares 1..5 (cofres del constructor): data/user-edits.json, publicado por el build. lugares[p - 1] para el Lugar p.
-const lugares = lugaresFromEdits(await (await fetch(url('data/user-edits.json'))).json());
+const lugares = lugaresFromEdits(await getJson(url('data/user-edits.json'), 'la posición de los Lugares'));
 
 // GPS solo informativo: sin permiso o sin señal el juego sigue igual.
 navigator.geolocation?.watchPosition((p) => scene.showPosition(p.coords), (e) => { if (e.code === e.PERMISSION_DENIED) scene.showPosition(null); }, { enableHighAccuracy: true, maximumAge: 5000 });
