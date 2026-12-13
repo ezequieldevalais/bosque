@@ -15,9 +15,9 @@ describe('motor de la Carrera', () => {
     expect(r.state).toEqual(initial())
     expect(view(cfg, initial(), 1)).toMatchObject({ waiting: true, clue: null })
   })
-  it('al iniciar muestra la primera Pista como Bandera, sin escanear', () => {
+  it('al iniciar muestra la primera Pista como baliza, sin escanear', () => {
     const s = run([{ type: 'start', at: 100 }])
-    expect(view(cfg, s, 2).clue).toEqual({ kind: 'flag', place: 3 })
+    expect(view(cfg, s, 2).clue).toEqual({ kind: 'beacon', place: 3 })
   })
   it('avanza por los 5 Lugares; la 5.ª Pista es Cofre y cierra el tiempo', () => {
     let s = run([{ type: 'start', at: 0 }, ...lap(1, 0, 10).slice(0, 4)])
@@ -108,7 +108,7 @@ describe('motor de la Carrera', () => {
       expect(restoreState(old)).toEqual(a)
     })
   })
-  it('rivales: solo Pista y tiempos parciales de los otros Equipos, nada de ubicacion ni Bandera', () => {
+  it('rivales: solo Pista y tiempos parciales de los otros Equipos, nada de ubicacion ni baliza', () => {
     const s = run([{ type: 'start', at: 0 }, scan(1, 0, 10), scan(1, 1, 25), scan(2, 3, 7)])
     const r = rivals(s, 1)
     expect(r).toEqual([

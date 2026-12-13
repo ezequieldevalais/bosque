@@ -18,3 +18,12 @@ export function lugaresFromEdits(edits: { ops: Op[] }): [number, number][] {
   }
   return out
 }
+
+/** Nombre de cada Lugar (índice 1..5), puesto por el autor. Se muestra solo al alcanzarlo, nunca antes. */
+export const LUGAR_NOMBRES: Record<number, string> = {
+  1: 'Cancha de fútbol',
+  2: 'Tanque de agua',
+  3: 'Casa del árbol abandonada',
+  4: 'Arena de gladiadores',
+  5: 'Pasillo de abetos secreto',
+}

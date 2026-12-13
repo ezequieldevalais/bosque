@@ -69,7 +69,7 @@ export function merge(a: RaceState, b: RaceState): RaceState {
 
 export interface TeamView {
   waiting: boolean
-  clue: { kind: 'flag' | 'chest'; place: number } | null // una sola Pista a la vez
+  clue: { kind: 'beacon' | 'chest'; place: number } | null // una sola Pista a la vez
   partials: { ms: number; source: Source }[]
   totalMs: number | null // se cierra con el Lugar 5
 }
@@ -81,7 +81,7 @@ export function view(cfg: Config, s: RaceState, team: TeamId): TeamView {
   const finished = r.length === PLACES
   return {
     waiting: start === null,
-    clue: start === null || finished ? null : { kind: r.length === PLACES - 1 ? 'chest' : 'flag', place: cfg.routes[team][r.length] },
+    clue: start === null || finished ? null : { kind: r.length === PLACES - 1 ? 'chest' : 'beacon', place: cfg.routes[team][r.length] },
     partials,
     totalMs: finished && start !== null ? r[PLACES - 1].at - start : null,
   }

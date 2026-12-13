@@ -27,8 +27,8 @@ export const WALK_SPEED = 6, RUN_FACTOR = 3; // m/s: base speed (was the old "ru
 const STEP_MAX = 0.3; // m per collision substep: at 18 m/s no wall is skipped
 export const PERSON_H = 1.7;
 
-export type Clue = { x: number; z: number; kind: 'flag' | 'chest' };
-/** Game mode only: the single visible Pista (a light beam to the sky, see memory "banderas haz de luz") and the return to the Vista cenital. */
+export type Clue = { x: number; z: number; kind: 'beacon' | 'chest' };
+/** Game mode only: the single visible Pista (a light beam to the sky, see memory "balizas haz de luz") and the return to the Vista cenital. */
 export interface GameView { showClue(c: Clue | null): void; toTop(): void; showPosition(g: { latitude: number; longitude: number; accuracy: number } | null): void }
 
 export function startScene(container: HTMLElement, c: Calibration, dem: Dem | undefined, textureUrl: string, houses: House[], trees: PlacedTree[], game = false): GameView {

@@ -6,7 +6,7 @@ import { url } from './url';
 import { getJson, showError } from './errors';
 import { sync } from './sync';
 import { COLORS, fmt } from './race/format';
-import { lugaresFromEdits } from './race/lugares';
+import { LUGAR_NOMBRES, lugaresFromEdits } from './race/lugares';
 import { registerSW, showCheck } from './offline/check';
 
 const KEY = 'carrera.v1';
@@ -91,7 +91,7 @@ function draw() {
   if (key !== topFor) { topFor = key; scene.toTop(); }
   el(`<div class="top"><span id="who" style="color:${color}">Equipo ${name}</span> · <span class="t" id="clock"></span>${partialsHtml(v.partials)}${rivalsHtml(me.state, t)}</div>
   <div class="bot">${done ? `<div>Último Lugar alcanzado. ¡Volvé a la Base!</div><button id="base">Llegamos a la Base</button><div class="msg" id="msg"></div>`
-    : `<div>Pista ${me.state.reached[t].length + 1} de 5: ${v.clue!.kind === 'chest' ? 'Cofre' : 'Bandera'}</div>
+    : `<div>Pista ${me.state.reached[t].length + 1} de 5: ${v.clue!.kind === 'chest' ? 'ir al Cofre' : 'ir a la siguiente baliza'}</div>
        <video id="cam" playsinline muted hidden></video>
        <div><button id="scan">Escanear QR</button> <input id="code" maxlength="4" placeholder="CÓDIGO" autocomplete="off"> <button id="ok">Enviar</button></div><div class="msg" id="msg"></div>`}</div>`);
   hideReset(); addMenu();
@@ -105,8 +105,8 @@ function draw() {
     const o = send({ type: 'scan', team: t, code, at: Date.now() });
     const n = me.state.reached[t].length;
     // No revela la causa de un rechazo (otro Equipo, fuera de orden o antes de iniciar): solo dice que no era el correcto.
-    const [ok, text] = o === 'advanced' ? [true, `¡Encontraron la Pista ${n}! Ahora toca la Pista ${n + 1}: ${n + 1 === 5 ? 'el Cofre' : 'una Bandera'}.`]
-      : o === 'finished' ? [true, '¡Encontraron la última Pista! Volvé a la Base con el Cofre.']
+    const [ok, text] = o === 'advanced' ? [true, `¡Encontraron la baliza ${n}: ${LUGAR_NOMBRES[cfg.routes[t][n - 1]]}! Ahora vayan a ${n + 1 === 5 ? 'el Cofre' : 'la siguiente baliza'}.`]
+      : o === 'finished' ? [true, `¡Encontraron el Cofre en ${LUGAR_NOMBRES[cfg.routes[t][n - 1]]}! Volvé a la Base con los caramelos.`]
       : o === 'repeated' ? [false, 'Ese QR ya lo habían registrado. Buscá la Pista actual.']
       : [false, 'Ese no es el QR correcto para tu Pista actual. Seguí buscando.'];
     render(); popup(ok, text);
