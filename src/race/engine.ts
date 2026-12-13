@@ -36,7 +36,7 @@ export function step(cfg: Config, s: RaceState, e: Event): { state: RaceState; o
   const done = s.reached[e.team].length
   if (e.type === 'scan') {
     const code = norm(e.code)
-    const place = Object.entries(cfg.codes[e.team]).find(([, c]) => c === code)?.[0]
+    const place = Object.entries(cfg.codes[e.team]).find(([, c]) => norm(c) === code)?.[0]
     if (place === undefined) return no // otro Equipo o código desconocido
     const route = cfg.routes[e.team]
     const idx = route.indexOf(Number(place))
