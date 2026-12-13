@@ -1,4 +1,4 @@
-import { ArrowHelper, BufferGeometry, InstancedMesh, CanvasTexture, CapsuleGeometry, Fog, Group, Line, LineBasicMaterial, SphereGeometry, Sprite, SpriteMaterial, Color, DirectionalLight, GridHelper, HemisphereLight, Mesh, MeshBasicMaterial, MeshLambertMaterial, OrthographicCamera, PerspectiveCamera, Scene, SRGBColorSpace, TextureLoader, Vector3, WebGLRenderer } from 'three';
+import { ArrowHelper, BoxGeometry, CylinderGeometry, BufferGeometry, InstancedMesh, CanvasTexture, CapsuleGeometry, Fog, Group, Line, LineBasicMaterial, SphereGeometry, Sprite, SpriteMaterial, Color, DirectionalLight, GridHelper, HemisphereLight, Mesh, MeshBasicMaterial, MeshLambertMaterial, OrthographicCamera, PerspectiveCamera, Scene, SRGBColorSpace, TextureLoader, Vector3, WebGLRenderer } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { PointerLockControls } from 'three/examples/jsm/controls/PointerLockControls.js';
 import { buildSkirtGeometry, buildTerrainGeometry, parcelOutline } from './parcel';
@@ -26,7 +26,11 @@ export const WALK_SPEED = 6, RUN_FACTOR = 3; // m/s: base speed (was the old "ru
 const STEP_MAX = 0.3; // m per collision substep: at 18 m/s no wall is skipped
 export const PERSON_H = 1.7;
 
-export function startScene(container: HTMLElement, c: Calibration, dem: Dem | undefined, textureUrl: string, houses: House[], trees: PlacedTree[]): void {
+export type Clue = { x: number; z: number; kind: 'flag' | 'chest' };
+/** Game mode only: the single visible Pista (a light beam to the sky, see memory "banderas haz de luz") and the return to the Vista cenital. */
+export interface GameView { showClue(c: Clue | null): void; toTop(): void }
+
+export function startScene(container: HTMLElement, c: Calibration, dem: Dem | undefined, textureUrl: string, houses: House[], trees: PlacedTree[], game = false): GameView {
   const ground = (x: number, z: number) => (dem ? sampleDem(dem, x, z) : 0);
   const renderer = new WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -126,10 +130,10 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   const look = new PointerLockControls(persp, renderer.domElement);
   const keys = new Set<string>();
   let walking = false;
-  const hud = document.getElementById('hud')!;
+  const hud = document.getElementById('hud') ?? document.createElement('div');
   const env: Env = { c, ground, specs: specsOf, scene, removibles, forest, stones: stoneSets, stonesExtra, poles, polesExtra, props: props3, constr: constr3, houses: houses3, feet, colliders };
   const builder = createBuilder({ renderer, scene, c, ground, getCam: () => cam, orbit, env, specs: specsOf, axes: roadAxes(roads, c), onMode: () => setHud() });
-  builder.load();
+  builder.load().then(() => { if (game) scene.traverse((o) => { if (o.userData.lugar) o.visible = false; }); }); // the game never shows the Lugares
   const setHud = () => (hud.textContent = builder.active ? builder.hudText : walking
     ? `caminata ${keys.has('shift') ? WALK_SPEED * RUN_FACTOR : WALK_SPEED} m/s: WASD (${WALK_SPEED} m/s) · Shift x${RUN_FACTOR} (${WALK_SPEED * RUN_FACTOR} m/s) · mouse mirar · H: persona 1,7 m · F/Esc salir`
     : 'F: caminar · T: cenital · G: grilla · L: etiquetas · R: removibles · H: persona 1,7 m · Q: contorno original · P: fotos');
@@ -179,7 +183,7 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
   };
   addEventListener('resize', resize); resize(); setHud();
 
-  addEventListener('keydown', (e) => {
+  if (!game) addEventListener('keydown', (e) => {
     if ((e.target as Element)?.closest?.('#builder')) return; // typing in the builder panel
     const k = e.key.toLowerCase();
     if (builder.active && builder.onKey(e)) { e.preventDefault(); return; }
@@ -195,8 +199,23 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
     if (k === 'p' && photos.length) goPhoto(photoIdx + 1 < photos.length ? photoIdx + 1 : -1);
     if (k === 'f') { fixed = false; persp.fov = 50; persp.updateProjectionMatrix(); (walking ? stopWalk : startWalk)(); }
   });
-  addEventListener('keyup', (e) => { keys.delete(e.key.toLowerCase()); if (e.key === 'Shift' && walking) setHud(); });
+  if (!game) addEventListener('keyup', (e) => { keys.delete(e.key.toLowerCase()); if (e.key === 'Shift' && walking) setHud(); });
 
+  const clue = new Group(); scene.add(clue);
+  const gameView: GameView = {
+    showClue: (c) => {
+      clue.clear();
+      if (!c) return;
+      const col = c.kind === 'chest' ? 0xffc83d : 0xff3b30, y = ground(c.x, c.z);
+      const beam = new Mesh(new CylinderGeometry(1.2, 1.2, 600, 16, 1, true), new MeshBasicMaterial({ color: col, transparent: true, opacity: 0.45, fog: false })); // haz hasta el cielo
+      beam.position.set(c.x, y + 300, c.z);
+      const cap = new Mesh(c.kind === 'chest' ? new BoxGeometry(3, 2, 2) : new CylinderGeometry(0.15, 0.15, 6), new MeshBasicMaterial({ color: col }));
+      cap.position.set(c.x, y + (c.kind === 'chest' ? 1 : 3), c.z);
+      clue.add(beam, cap);
+    },
+    toTop: () => { orbit.target.copy(center); persp.position.set(center.x, center.y + mosaic * 0.9, center.z + 1); cam = persp; orbit.update(); },
+  };
+  if (game) { orbit.enabled = true; gameView.toTop(); }
   (window as any).__bosque = { renderer, scene, person, outline, walkTo: (x: number, z: number) => { walking = true; orbit.enabled = false; cam = persp; persp.position.set(x, ground(x, z) + EYE, z); }, removibles, builder, persp, ortho, orbit, goPhoto, photos: () => photos }; // debugging / capture helper
   let last = performance.now();
   renderer.setAnimationLoop((now) => {
@@ -219,4 +238,5 @@ export function startScene(container: HTMLElement, c: Calibration, dem: Dem | un
     builder.tick();
     renderer.render(scene, cam);
   });
+  return gameView;
 }

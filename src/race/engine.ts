@@ -23,6 +23,14 @@ export type Outcome = 'started' | 'advanced' | 'finished' | 'repeated' | 'reject
 
 export const initial = (): RaceState => ({ startedAt: null, reached: { 1: [], 2: [], 3: [] } })
 
+// Estado guardado en el teléfono: cualquier cosa mal formada vuelve al inicio (no rompe el juego).
+export function restoreState(raw: unknown): RaceState {
+  const r = raw as RaceState | null | undefined
+  const ok = (x: Reach) => Number.isFinite(x?.at) && (x.source === 'scan' || x.source === 'manual')
+  const valid = r && typeof r === 'object' && (r.startedAt === null || Number.isFinite(r.startedAt)) && TEAMS.every((t) => Array.isArray(r.reached?.[t]) && r.reached[t].length <= PLACES && r.reached[t].every(ok))
+  return valid ? { startedAt: r.startedAt, reached: { 1: r.reached[1], 2: r.reached[2], 3: r.reached[3] } } : initial()
+}
+
 const norm = (s: string) => s.trim().toUpperCase()
 
 export function step(cfg: Config, s: RaceState, e: Event): { state: RaceState; outcome: Outcome } {

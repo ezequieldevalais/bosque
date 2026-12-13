@@ -81,6 +81,12 @@ const publishData = (): Plugin => {
     },
   };
 };
-export default defineConfig({ base: process.env.PAGES_BASE ?? '/', plugins: [builderStore(), devAssets(), publishData()],
+/** The game's offline validation data (routes + codes) comes from private/race/config.json: served as /race.json in dev, emitted into dist for the build. Private folder stays out of dist otherwise. */
+const raceConfig = (): Plugin => ({
+  name: 'race-config',
+  configureServer(server) { server.middlewares.use('/race.json', (_req, res) => { try { res.setHeader('content-type', 'application/json'); res.end(readFileSync('private/race/config.json')); } catch { res.statusCode = 404; res.end(); } }); },
+  generateBundle() { if (existsSync('private/race/config.json')) this.emitFile({ type: 'asset', fileName: 'race.json', source: readFileSync('private/race/config.json', 'utf8') }); },
+});
+export default defineConfig({ base: process.env.PAGES_BASE ?? '/', plugins: [builderStore(), devAssets(), publishData(), raceConfig()],
   // two pages in one build: / (the game) and /constructor/ (map + builder)
   build: { rollupOptions: { input: { main: 'index.html', constructor: 'constructor/index.html' } } } });

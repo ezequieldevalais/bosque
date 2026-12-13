@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Config, Event, initial, PLACES, ranking, step, TeamId, view } from './engine'
+import { Config, Event, initial, PLACES, ranking, restoreState, step, TeamId, view } from './engine'
 
 const routes = { 1: [0, 1, 2, 3, 4], 3: [2, 3, 4, 0, 1], 2: [3, 2, 1, 4, 0] }
 const codes = Object.fromEntries([1, 2, 3].map((t) => [t, Object.fromEntries([0, 1, 2, 3, 4].map((p) => [p, `T${t}P${p}`]))])) as Config['codes']
@@ -57,5 +57,13 @@ describe('motor de la Carrera', () => {
       { team: 1, reached: 5, totalMs: 100 },
       { team: 2, reached: 2, totalMs: null },
     ])
+  })
+  it('recargar conserva el progreso: guardar y restaurar da el mismo estado', () => {
+    const s = run([{ type: 'start', at: 0 }, scan(1, 0, 5), { type: 'manual', team: 1, at: 9 }])
+    expect(restoreState(JSON.parse(JSON.stringify(s)))).toEqual(s)
+  })
+  it('un guardado ausente o corrupto vuelve al estado inicial', () => {
+    for (const bad of [null, undefined, 'x', 3, {}, { startedAt: 'a', reached: {} }, { startedAt: 1, reached: { 1: [{ at: 'x' }], 2: [], 3: [] } }])
+      expect(restoreState(bad)).toEqual(initial())
   })
 })

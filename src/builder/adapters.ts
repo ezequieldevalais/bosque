@@ -146,7 +146,7 @@ export function createWorld(env: Env) {
   // ---- chests: the 5 Lugares of the Carrera (one box each; the number is in the species `lugar-N`) ----
   const chestMat = new MeshLambertMaterial({ color: 0x8a5a2b });
   const chestEnt = (a: AddOp, item: CatItem): Entity => {
-    const m = new Mesh(chestGeo(), chestMat); m.name = a.id; env.scene.add(m); reg(a.id, m);
+    const m = new Mesh(chestGeo(), chestMat); m.name = a.id; m.userData.lugar = true; env.scene.add(m); reg(a.id, m);
     return base(a.id, 'cofre', item.species, item.label, 'cofre', { added: true, scalable: false,
       get: () => ({ x: m.position.x, z: m.position.z, rot: deg(m.rotation.y), k: 1 }),
       set: (p) => { const x = p.x ?? m.position.x, z = p.z ?? m.position.z; m.position.set(x, ground(x, z), z); if (p.rot !== undefined) m.rotation.y = rad(p.rot); },

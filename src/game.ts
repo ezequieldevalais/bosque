@@ -1,0 +1,114 @@
+// El juego: UI de la Carrera sobre el motor puro (src/race/engine.ts). Sin pruebas automáticas: se verifica a mano.
+import { bootWorld } from './world';
+import { initial, restoreState, step, view, type Config, type Event, type RaceState, type TeamId } from './race/engine';
+import { url } from './url';
+
+const KEY = 'carrera.v1';
+const COLORS: Record<TeamId, [string, string]> = { 1: ['Rojo', '#e5484d'], 2: ['Azul', '#3e63dd'], 3: ['Verde', '#30a46c'] };
+type Saved = { team: TeamId | null; state: RaceState; arrived: boolean }
+const load = (): Saved => {
+  try { const j = JSON.parse(localStorage.getItem(KEY) ?? 'null'); return { team: [1, 2, 3].includes(j?.team) ? j.team : null, state: restoreState(j?.state), arrived: !!j?.arrived }; } catch { return { team: null, state: initial(), arrived: false }; }
+};
+const save = () => localStorage.setItem(KEY, JSON.stringify(me));
+let me = load();
+
+// Código (rutas + códigos) para validar sin red. Compromiso: lo descarga el teléfono de cada Equipo, así que quien abra las
+// herramientas del navegador puede leer los de otros Equipos; el spec no pide seguridad más allá de los códigos únicos.
+const cfg: Config = await (await fetch(url('race.json'))).json();
+const scene = await bootWorld(true);
+const ui = document.getElementById('ui')!;
+const dev = new URLSearchParams(location.search).has('dev'); // el inicio real lo da el Administrador (otro ticket)
+const fmt = (ms: number) => { const s = Math.floor(ms / 1000); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+const el = (html: string) => { ui.innerHTML = html; return ui; };
+let timer = 0;
+
+function send(e: Event): string {
+  const r = step(cfg, me.state, e);
+  me.state = r.state; save();
+  return r.outcome;
+}
+
+function render() {
+  clearInterval(timer);
+  const t = me.team;
+  if (!t) return renderPicker();
+  const v = view(cfg, me.state, t);
+  const [name, color] = COLORS[t];
+  if (me.arrived) {
+    scene.showClue(null);
+    el(`<div class="full"><h1>¡Carrera terminada!</h1><div>Equipo ${name}</div><div class="t">${fmt(v.totalMs ?? 0)}</div><ol>${v.partials.map((p) => `<li>${fmt(p.ms)}${p.source === 'manual' ? ' (manual)' : ''}</li>`).join('')}</ol></div>`);
+    return;
+  }
+  if (v.waiting) {
+    scene.showClue(null);
+    el(`<div class="full"><h2 id="who" style="color:${color}">Equipo ${name}</h2><div>Esperando al Administrador…</div>${dev ? '<button id="go">(desarrollo) Iniciar</button>' : ''}</div>`);
+    hideReset();
+    ui.querySelector('#go')?.addEventListener('click', () => { send({ type: 'start', at: Date.now() }); render(); });
+    return;
+  }
+  const done = v.totalMs !== null;
+  if (v.clue) { const p = cfg.routes[t][me.state.reached[t].length]; scene.showClue({ ...places[p], kind: v.clue.kind }); } else scene.showClue(null);
+  scene.toTop();
+  el(`<div class="top"><span id="who" style="color:${color}">Equipo ${name}</span> · <span class="t" id="clock"></span><ol>${v.partials.map((p) => `<li>${fmt(p.ms)}${p.source === 'manual' ? ' (manual)' : ''}</li>`).join('')}</ol></div>
+  <div class="bot">${done ? `<div>Último Lugar alcanzado. ¡Volvé a la Base!</div><button id="base">Llegamos a la Base</button>`
+    : `<div>Pista ${me.state.reached[t].length + 1} de 5: ${v.clue!.kind === 'chest' ? 'Cofre' : 'Bandera'}</div>
+       <video id="cam" playsinline muted hidden></video>
+       <div><button id="scan">Escanear QR</button> <input id="code" maxlength="4" placeholder="CÓDIGO" autocomplete="off"> <button id="ok">Enviar</button></div><div class="msg" id="msg"></div>`}</div>`);
+  hideReset();
+  const clock = ui.querySelector('#clock')!;
+  const tick = () => (clock.textContent = fmt((v.totalMs !== null ? me.state.reached[t][4].at : Date.now()) - me.state.startedAt!));
+  tick(); timer = window.setInterval(tick, 500);
+  ui.querySelector('#base')?.addEventListener('click', () => { me.arrived = true; save(); render(); });
+  const msg = ui.querySelector('#msg') as HTMLElement | null;
+  const submit = (code: string) => {
+    const o = send({ type: 'scan', team: t, code, at: Date.now() });
+    if (o === 'advanced' || o === 'finished') return render();
+    if (msg) msg.textContent = o === 'repeated' ? 'Ese código ya estaba registrado.' : 'Código no válido. Seguí buscando tu Pista.'; // no revela la causa
+  };
+  const input = ui.querySelector('#code') as HTMLInputElement | null;
+  ui.querySelector('#ok')?.addEventListener('click', () => submit(input!.value));
+  ui.querySelector('#scan')?.addEventListener('click', () => scanCamera(submit, msg!));
+}
+
+function renderPicker() {
+  scene.showClue(null);
+  el(`<div class="full"><h2>Elegí tu Equipo</h2><p>Después no se puede cambiar.</p>${([1, 2, 3] as TeamId[]).map((t) => `<button data-t="${t}" style="background:${COLORS[t][1]};color:#fff;min-width:12em">${COLORS[t][0]}</button>`).join('')}</div>`);
+  ui.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { me = { team: Number((b as HTMLElement).dataset.t) as TeamId, state: initial(), arrived: false }; save(); render(); }));
+}
+
+// Reinicio escondido: mantener apretado el nombre del Equipo 3 s.
+function hideReset() {
+  const who = ui.querySelector('#who');
+  let h = 0;
+  const stop = () => clearTimeout(h);
+  who?.addEventListener('pointerdown', () => { h = window.setTimeout(() => { if (confirm('¿Reiniciar la elección de Equipo y el progreso de este teléfono?')) { me = { team: null, state: initial(), arrived: false }; save(); render(); } }, 3000); });
+  who?.addEventListener('pointerup', stop); who?.addEventListener('pointerleave', stop);
+}
+
+// shortcut: usa BarcodeDetector (Chrome/Android); sin él queda el campo escrito. Si hace falta en iPhone, sumar un decodificador JS y precachearlo.
+async function scanCamera(submit: (c: string) => void, msg: HTMLElement) {
+  const BD = (window as any).BarcodeDetector;
+  const video = ui.querySelector('#cam') as HTMLVideoElement;
+  if (!BD || !navigator.mediaDevices?.getUserMedia) { msg.textContent = 'La cámara no está disponible: escribí el código.'; return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    video.srcObject = stream; video.hidden = false; await video.play();
+    const det = new BD({ formats: ['qr_code'] });
+    const stop = () => { stream.getTracks().forEach((x) => x.stop()); video.hidden = true; };
+    const loop = async () => {
+      if (video.hidden) return;
+      const r = await det.detect(video).catch(() => []);
+      if (r.length) { stop(); submit(r[0].rawValue); return; }
+      setTimeout(loop, 250);
+    };
+    loop();
+  } catch { msg.textContent = 'No se pudo abrir la cámara: escribí el código.'; }
+}
+
+// Posición de cada Lugar (cofres lugar-1..5 de las ediciones del autor): data/user-edits.json, publicado por el build.
+const edits = await (await fetch(url('data/user-edits.json'))).json();
+const places: Record<number, { x: number; z: number }> = {};
+for (const o of edits.ops) if (o.op === 'add' && o.category === 'cofre') places[Number(String(o.species).slice(6))] = { x: o.x, z: o.z };
+// shortcut: no aplica mover/borrar sobre cofres (ops posteriores); upgrade cuando el constructor edite cofres ya colocados.
+
+render();
